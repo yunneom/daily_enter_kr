@@ -2,111 +2,6 @@
   "version": 1,
   "entries": [
     {
-      "posted_at": "2026-07-31T12:35:07.620823+09:00",
-      "topic_id": "travel_30man",
-      "title": "30만원으로 해외여행 가기",
-      "style": "photo",
-      "seed": 2344,
-      "ig_media_id": "18009951128933215",
-      "youtube_id": "Xtysw5eeTuo",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
-      "posted_at": "2026-07-31T14:40:00.272769+09:00",
-      "topic_id": "fortune_saju_2026-07-31",
-      "title": "오늘의 띠별 운세 2026년 7월 31일",
-      "style": "fortune_carousel",
-      "seed": null,
-      "ig_media_id": "17904279225468746",
-      "youtube_id": null,
-      "threads_id": null,
-      "bgm": null
-    },
-    {
-      "posted_at": "2026-07-31T14:49:47.487257+09:00",
-      "topic_id": "eng_balance_2026-07-31",
-      "title": "밸런스게임 2026-07-31",
-      "style": "eng_balance",
-      "seed": null,
-      "ig_media_id": "18120761494877537",
-      "youtube_id": null,
-      "threads_id": null,
-      "bgm": null,
-      "meta": {
-        "q_idx": [
-          23,
-          4
-        ]
-      }
-    },
-    {
-      "posted_at": "2026-07-31T15:40:23.914574+09:00",
-      "topic_id": "child_pick_100man",
-      "title": "100만원으로 자식 만들기",
-      "style": "drawing",
-      "seed": 2347,
-      "ig_media_id": "17936253426339978",
-      "youtube_id": "Lcl8lbROU7k",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
-      "posted_at": "2026-07-31T20:29:22.044395+09:00",
-      "topic_id": "boygroup_4gen_tier1_10k",
-      "title": "만원으로 4세대 보이그룹 1티어편",
-      "style": "emblem",
-      "seed": 2352,
-      "ig_media_id": "17976899433118998",
-      "youtube_id": "nLWUFHzjtvo",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
-      "posted_at": "2026-08-01T12:35:38.912004+09:00",
-      "topic_id": "girlgroup_4gen_tier2_10k",
-      "title": "만원으로 4세대 걸그룹 2티어편",
-      "style": "emblem",
-      "seed": 2355,
-      "ig_media_id": "18358626424244963",
-      "youtube_id": "b1ObhroRZYY",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
-      "posted_at": "2026-08-01T14:41:35.236212+09:00",
-      "topic_id": "eng_pause_2026-08-01",
-      "title": "퍼즈 챌린지 2026-08-01",
-      "style": "eng_pause",
-      "seed": null,
-      "ig_media_id": "17889943065601098",
-      "youtube_id": "l99e2wy3dTc",
-      "threads_id": null,
-      "bgm": null
-    },
-    {
-      "posted_at": "2026-08-01T15:24:08.505962+09:00",
-      "topic_id": "girlgroup_allstar_photo_10k",
-      "title": "만원으로 걸그룹 올스타 만들기",
-      "style": "emblem",
-      "seed": 2358,
-      "ig_media_id": "18068646053709675",
-      "youtube_id": "yBWtuUXz9LY",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
-      "posted_at": "2026-08-01T19:38:59.543927+09:00",
-      "topic_id": "girlgroup_5gen_tier1_10k",
-      "title": "만원으로 5세대 걸그룹 1티어편",
-      "style": "emblem",
-      "seed": 2362,
-      "ig_media_id": "17930978478125693",
-      "youtube_id": "lsI-SCb2NoA",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
       "posted_at": "2026-08-02T12:34:21.016666+09:00",
       "topic_id": "girlgroup_4gen_tier1_10k",
       "title": "만원으로 4세대 걸그룹 1티어편",
@@ -2079,6 +1974,17 @@
       "seed": 3661,
       "ig_media_id": "18146514739524998",
       "youtube_id": "KZigsHl2bA8",
+      "threads_id": null,
+      "bgm": "daily_enter_theme_a.mp3"
+    },
+    {
+      "posted_at": "2026-11-29T20:09:59.438474+09:00",
+      "topic_id": "girlgroup_jyp_10k",
+      "title": "만원으로 JYP 걸그룹 만들기",
+      "style": "emblem",
+      "seed": 3683,
+      "ig_media_id": "18116676689608138",
+      "youtube_id": "sBHqu62nZJ4",
       "threads_id": null,
       "bgm": "daily_enter_theme_a.mp3"
     }
