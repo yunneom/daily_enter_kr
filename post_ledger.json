@@ -2,67 +2,6 @@
   "version": 1,
   "entries": [
     {
-      "posted_at": "2026-08-03T21:19:35.820749+09:00",
-      "topic_id": "girlgroup_4gen_tier3_10k",
-      "title": "만원으로 4세대 걸그룹 3티어편",
-      "style": "emblem",
-      "seed": 2386,
-      "ig_media_id": "17992078832826499",
-      "youtube_id": "HflzQgqlVMg",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
-      "posted_at": "2026-08-04T12:20:03.597811+09:00",
-      "topic_id": "girlgroup_allstar_photo_10k",
-      "title": "만원으로 걸그룹 올스타 만들기",
-      "style": "emblem",
-      "seed": 2388,
-      "ig_media_id": "18121373665833407",
-      "youtube_id": "Pk27rJT0eas",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
-      "posted_at": "2026-08-04T14:29:48.029954+09:00",
-      "topic_id": "eng_balance_2026-08-04",
-      "title": "밸런스게임 2026-08-04",
-      "style": "eng_balance",
-      "seed": null,
-      "ig_media_id": "17955613749193923",
-      "youtube_id": null,
-      "threads_id": null,
-      "bgm": null,
-      "meta": {
-        "q_idx": [
-          28,
-          9
-        ]
-      }
-    },
-    {
-      "posted_at": "2026-08-04T15:23:30.432334+09:00",
-      "topic_id": "girlgroup_4gen_tier2_10k",
-      "title": "만원으로 4세대 걸그룹 2티어편",
-      "style": "emblem",
-      "seed": 2391,
-      "ig_media_id": "18367361275232172",
-      "youtube_id": "Yc92dBW5jnY",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
-      "posted_at": "2026-08-04T20:22:38.355142+09:00",
-      "topic_id": "girlgroup_4gen_tier1_10k",
-      "title": "만원으로 4세대 걸그룹 1티어편",
-      "style": "emblem",
-      "seed": 2396,
-      "ig_media_id": "18467279173113046",
-      "youtube_id": "a6NH4NJ_qiI",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
       "posted_at": "2026-08-05T12:14:35.824805+09:00",
       "topic_id": "slot_girlgroup_5x3",
       "title": "🎰 슬롯머신 걸그룹 조합",
@@ -1949,6 +1888,26 @@
           "정채연",
           "지수",
           "윈터"
+        ],
+        "style": "photo"
+      }
+    },
+    {
+      "posted_at": "2026-12-03T02:21:54.053186+09:00",
+      "topic_id": "eng_pick3_2026-12-03",
+      "title": "딱 한 명 3지선다 2026-12-03",
+      "style": "eng_pick3",
+      "seed": null,
+      "ig_media_id": "17875972872646770",
+      "youtube_id": "69ZdlUX-xwU",
+      "threads_id": null,
+      "bgm": null,
+      "meta": {
+        "q": "시험 전날 밤샘 공부 메이트, 딱 한 명을 고른다면?",
+        "members": [
+          "제니",
+          "이채영",
+          "닝닝"
         ],
         "style": "photo"
       }
