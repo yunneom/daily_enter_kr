@@ -2,50 +2,6 @@
   "version": 1,
   "entries": [
     {
-      "posted_at": "2026-08-05T12:14:35.824805+09:00",
-      "topic_id": "slot_girlgroup_5x3",
-      "title": "🎰 슬롯머신 걸그룹 조합",
-      "style": "slot_machine",
-      "seed": 2399,
-      "ig_media_id": "18084953864211998",
-      "youtube_id": "ggJ-z4c8k7Q",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
-      "posted_at": "2026-08-05T14:29:04.198346+09:00",
-      "topic_id": "eng_pause_2026-08-05",
-      "title": "퍼즈 챌린지 2026-08-05",
-      "style": "eng_pause",
-      "seed": null,
-      "ig_media_id": "18121962434504230",
-      "youtube_id": "zfFhMxQ7H6Q",
-      "threads_id": null,
-      "bgm": null
-    },
-    {
-      "posted_at": "2026-08-05T15:25:05.123661+09:00",
-      "topic_id": "girlgroup_4gen_tier1_10k",
-      "title": "만원으로 4세대 걸그룹 1티어편",
-      "style": "emblem",
-      "seed": 2402,
-      "ig_media_id": "17879308902502855",
-      "youtube_id": "aAHnx4U_EX0",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
-      "posted_at": "2026-08-05T20:19:00.156907+09:00",
-      "topic_id": "girlgroup_5gen_tier1_10k",
-      "title": "만원으로 5세대 걸그룹 1티어편",
-      "style": "emblem",
-      "seed": 2407,
-      "ig_media_id": "17940317322321487",
-      "youtube_id": "sup9u3lUFAE",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
       "posted_at": "2026-08-06T12:18:57.725892+09:00",
       "topic_id": "girlgroup_4gen_tier3_10k",
       "title": "만원으로 4세대 걸그룹 3티어편",
@@ -1922,6 +1878,17 @@
       "youtube_id": "_8_SlC7C6pg",
       "threads_id": null,
       "bgm": "daily_enter_theme_a.mp3"
+    },
+    {
+      "posted_at": "2026-12-04T06:26:20.076417+09:00",
+      "topic_id": "eng_quiz_2026-12-04",
+      "title": "상식 등급전 2026-12-04",
+      "style": "eng_quiz",
+      "seed": null,
+      "ig_media_id": "17947161699369838",
+      "youtube_id": "on421hKRH_o",
+      "threads_id": null,
+      "bgm": null
     }
   ]
 }
