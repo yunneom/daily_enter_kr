@@ -2,58 +2,6 @@
   "version": 1,
   "entries": [
     {
-      "posted_at": "2026-08-06T12:18:57.725892+09:00",
-      "topic_id": "girlgroup_4gen_tier3_10k",
-      "title": "만원으로 4세대 걸그룹 3티어편",
-      "style": "emblem",
-      "seed": 2410,
-      "ig_media_id": "18096580862626824",
-      "youtube_id": "tC1UOgIqs7s",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
-      "posted_at": "2026-08-06T14:32:04.235754+09:00",
-      "topic_id": "eng_chemi_w202632",
-      "title": "케미 듀오 투표 2026-W32",
-      "style": "eng_chemi",
-      "seed": null,
-      "ig_media_id": "17911120761446166",
-      "youtube_id": null,
-      "threads_id": null,
-      "bgm": null,
-      "meta": {
-        "duos": [
-          "1. 우주소녀 연정·여름",
-          "2. 블랙핑크 제니·로제",
-          "3. 에스파 지젤·닝닝",
-          "4. 르세라핌 카즈하·김채원"
-        ]
-      }
-    },
-    {
-      "posted_at": "2026-08-06T15:26:15.439826+09:00",
-      "topic_id": "girlgroup_5gen_tier1_10k",
-      "title": "만원으로 5세대 걸그룹 1티어편",
-      "style": "emblem",
-      "seed": 2413,
-      "ig_media_id": "18003748166771962",
-      "youtube_id": "lP0-wGQ7L_E",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
-      "posted_at": "2026-08-06T20:20:20.734988+09:00",
-      "topic_id": "girlgroup_allstar_photo_10k",
-      "title": "만원으로 걸그룹 올스타 만들기",
-      "style": "emblem",
-      "seed": 2418,
-      "ig_media_id": "18050788556592818",
-      "youtube_id": "frmG8Pd9mXk",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
       "posted_at": "2026-08-07T11:58:33.366238+09:00",
       "topic_id": "girlgroup_4gen_tier1_10k",
       "title": "만원으로 4세대 걸그룹 1티어편",
@@ -1889,6 +1837,17 @@
       "youtube_id": "on421hKRH_o",
       "threads_id": null,
       "bgm": null
+    },
+    {
+      "posted_at": "2026-12-04T22:46:27.902857+09:00",
+      "topic_id": "girlgroup_2gen_legend_10k",
+      "title": "만원으로 2세대 걸그룹 레전드편",
+      "style": "emblem",
+      "seed": 3740,
+      "ig_media_id": "18039211826910407",
+      "youtube_id": "5rf9LIgTeeA",
+      "threads_id": null,
+      "bgm": "daily_enter_theme_a.mp3"
     }
   ]
 }
