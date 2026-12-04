@@ -72,7 +72,7 @@ _NEXT_TEASER = {
 def _follow_loop(date) -> str:
     """캡션 말미 공통 팔로우 루프 — 예고 + 저장 프레임."""
     teaser = _NEXT_TEASER.get(date.weekday(), "")
-    lines = ["🔔 일·월·수·금 18:00 만원 조합 · 화·목 12:00 딱 한 명 · 금 12:00 퀴즈"]
+    lines = ["🔔 일·월·수·금 18:00 만원 조합 · 화·목 딱 한 명 · 금 퀴즈 · 토 VS"]
     if teaser:
         lines.append(f"⏭ {teaser}")
     lines.append("🔖 저장해두면 다음 편 나왔을 때 비교하기 편해요")
@@ -1057,13 +1057,98 @@ def run_pick3(date, dry):
                       meta={"q": scenario["q"], "members": names, "style": style})
 
 
+# ──────────────────────── 10) 시즌 1:1 VS 대결 (2026-12, 크리스마스 시즌) ──
+# 레퍼런스: brakiioo '카리나 잡기 04 — 이중 누가 더 좋아?' (공유 4,281·투표 4,735).
+# 가져온 것: 1 vs 2 구도, 시즌 테마(버건디·골드), 시리즈 번호, '1 or 2' 댓글 투표.
+# 가져오지 않은 것: 실존 아이돌 AI 합성·노출 의상, 외모 맞대결 질문.
+VS_PATH = ROOT / "data" / "vs_scenarios.json"
+VS_CACHE = ROOT / "output_enter" / "vs_bg"
+
+
+def _cloud_bg(public_id: str, transform: str, cache: Path):
+    if cache.exists() and cache.stat().st_size > 5000:
+        return cache
+    cloud = os.environ.get("CLOUDINARY_CLOUD_NAME", "").strip()
+    if not cloud:
+        return None
+    import requests
+    url = f"https://res.cloudinary.com/{cloud}/image/upload/{transform}/{public_id}.jpg"
+    try:
+        r = requests.get(url, timeout=30)
+        if r.ok and len(r.content) > 5000:
+            cache.parent.mkdir(parents=True, exist_ok=True)
+            cache.write_bytes(r.content)
+            return cache
+        print(f"⚠️ 배경 HTTP {r.status_code}: {public_id}")
+    except Exception as e:
+        print(f"⚠️ 배경 다운로드 실패: {public_id} — {e}")
+    return None
+
+
+def run_vs(date, dry):
+    from datetime import date as _d
+    cfg = json.loads(VS_PATH.read_text(encoding="utf-8"))
+    sea = cfg["season"]
+    if not (_d.fromisoformat(sea["start"]) <= date <= _d.fromisoformat(sea["end"])):
+        print(f"📅 VS 시즌({sea['id']}) 기간 밖 — skip")
+        return 0
+    topic_id = f"eng_vs_{date.isoformat()}"
+    if not dry and _already_posted(topic_id):
+        print("✅ 오늘 VS 이미 게시 — skip")
+        return 0
+    from idol_photo import _adult_gate
+    from make_engagement_cards import make_vs_card
+    from make_video import make_motion_video
+    import post_ledger
+    rng = _seed_for(date, "vs")
+    past = [e for e in post_ledger.load_ledger().get("entries", [])
+            if (e.get("topic_id") or "").startswith("eng_vs_")]
+    recent_q = {(e.get("meta") or {}).get("q") for e in past[-6:]}
+    recent_m = {m for e in past[-6:] for m in (e.get("meta") or {}).get("members") or []}
+    qs = [q for q in cfg["questions"] if q["q"] not in recent_q] or cfg["questions"]
+    q = rng.choice(qs)
+    pool = [(r, n, g) for r, n, g in _load_pool()
+            if n not in cfg.get("exclude_members", []) and _adult_gate(n)]
+    fresh = [p for p in pool if p[1] not in recent_m] or pool
+    rng.shuffle(fresh)
+    picks, groups = [], set()
+    for r, n, g in fresh:
+        if g not in groups:
+            picks.append((r, n, g)); groups.add(g)
+        if len(picks) == 2:
+            break
+    fetched = _fetch_photos(picks)
+    _require_all_photos(fetched, "vs")
+    n = len(past) + 1
+    bg_id = sea["backgrounds"][(n - 1) % len(sea["backgrounds"])]
+    bg = _cloud_bg(f"manwon/vs_bg/{bg_id}", "c_fill,w_1080,h_1920,q_88", VS_CACHE / f"{bg_id}.jpg")
+    L, R = ({"num": i + 1, "name": f["name"], "group": f["group"], "photo_path": f["photo_path"]}
+            for i, f in enumerate(fetched))
+    title = f"{sea['title']} {n:02d}"
+    out = OUT / f"vs_{date.isoformat()}"
+    jpg = make_vs_card(title, q["q"], q.get("hl", ""), L, R, out / "vs.jpg",
+                       bg_path=str(bg) if bg else None)
+    mp4 = make_motion_video(image_path=jpg, output_path=out / "vs.mp4",
+                            duration=10.0, bgm_path=_bgm(date), motion="kenburns_in")
+    names = [L["name"], R["name"]]
+    attr = _attribution(names)
+    caption = (f"{title} 🎄 {q['q']}\n1. {L['name']}({L['group']}) vs 2. {R['name']}({R['group']})\n\n"
+               "1 or 2 댓글로 — 이유도 같이!\n👥 친구 태그해서 누구 편인지 대결\n\n"
+               f"{_follow_loop(date)}\n\n{HASHTAGS} #크리스마스 #VS #밸런스게임"
+               + (f"\n\n{attr}" if attr else "") + "\n배경 이미지: AI 생성")
+    return _post_reel(mp4, caption, "1 or 2? 이유도 댓글로! 🎄",
+                      topic_id, title, "eng_vs", dry,
+                      yt_title=f"{title} {q['q']} #걸그룹",
+                      meta={"q": q["q"], "members": names, "season": sea["id"], "n": n})
+
+
 # ──────────────────────────────────────────────────────────── main ──
 FORMATS = {
     "balance": run_balance, "pause": run_pause, "unit": run_unit,
     "chemi": run_chemi, "chemi_result": run_chemi_result, "brandrep": run_brandrep,
     "quiz": run_quiz, "calendar": run_calendar, "rookie": run_rookie,
     "emoji_quiz": run_emoji_quiz, "friday": run_friday, "bingo": run_bingo,
-    "pick3": run_pick3,
+    "pick3": run_pick3, "vs": run_vs,
 }
 # 2026-09 편성 축소 — 조회수 붕괴(계정 전체 20~30 조회) 대응.
 # 인사이트 누적(8/22~9/2): pause 27·7·22·0 조회, unit/balance/chemi 캐러셀 좋아요 0~1,
@@ -1073,7 +1158,7 @@ FORMATS = {
 # 되돌리기: 아래 dict 에 요일 항목 추가.
 # 2026-10 채널 재설정(만원 조합 올인): 정기 참여형은 금요일 퀴즈만. 빙고·캘린더·
 # 신인랭킹·브랜드평판은 코드 유지(--format 수동) 하되 자동 편성에서 제외.
-ROTATION = {1: "pick3", 3: "pick3", 4: "friday"}  # 화·목 12:00 딱 한 명 3지선다 / 금 퀴즈
+ROTATION = {1: "pick3", 3: "pick3", 4: "friday", 5: "vs"}  # 화·목 12:00 딱 한 명 3지선다 / 금 퀴즈
 MONTHLY_FORMATS_ENABLED = False
 _ROTATION_LEGACY = {0: "unit", 1: "balance", 2: "pause", 3: "chemi",
                     5: "pause", 6: "chemi_result"}  # 참고용 (미사용)

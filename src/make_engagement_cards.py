@@ -849,6 +849,102 @@ def _pick3_scene_body(img, draw, y, picks, scene_path, footer_q, out):
     return out
 
 
+def make_vs_card(title: str, question: str, highlight: str, left: dict, right: dict,
+                 out: Path, bg_path: Optional[str] = None) -> Path:
+    """시즌 1:1 VS 카드 (레퍼런스: 버건디·골드 리본 배너 + '1 vs 2' 대결 구도).
+
+    left/right = {num, name, group, photo_path}. 배경만 AI 이미지(인물 없음),
+    인물은 커먼즈 검증 실사만 받는다 — 실존 인물 AI 합성 금지.
+    """
+    W, H = CANVAS
+    BURG = (128, 18, 40)
+    GOLDC = (232, 190, 92)
+    if bg_path and Path(bg_path).exists():
+        try:
+            img = _cover_crop(Image.open(bg_path).convert("RGB"), W, H)
+        except Exception:
+            img = _vgrad(CANVAS, (90, 14, 30), (30, 6, 12))
+    else:
+        img = _vgrad(CANVAS, (90, 14, 30), (30, 6, 12))
+    shade = Image.new("RGB", CANVAS, (10, 4, 8))
+    img = Image.blend(img, shade, 0.28)
+    draw = ImageDraw.Draw(img)
+
+    # 상단 리본 배너
+    f_t = _font("Bold", 64)
+    tw = draw.textlength(title, font=f_t)
+    bx0, bx1 = (W - tw) / 2 - 70, (W + tw) / 2 + 70
+    draw.rounded_rectangle([bx0, 110, bx1, 220], radius=30, fill=BURG, outline=GOLDC, width=5)
+    draw.text(((W - tw) / 2, 128), title, font=f_t, fill=(255, 245, 230))
+
+    # 질문 (흰색 + 강조어 금색, 외곽선)
+    f_q = _font("Bold", 78)
+    lines = [x.strip() for x in question.split(",")]
+    lines = [lines[0] + ","] + lines[1:] if len(lines) > 1 else lines
+    y = 262
+    for ln in lines[:2]:
+        while draw.textlength(ln, font=f_q) > W - 70 and f_q.size > 54:
+            f_q = _font("Bold", f_q.size - 4)
+        lw = draw.textlength(ln, font=f_q)
+        x = (W - lw) / 2
+        parts = ln.split(highlight, 1) if highlight and highlight in ln else [ln]
+        segs = ([(parts[0], (255, 255, 255)), (highlight, GOLDC), (parts[1], (255, 255, 255))]
+                if len(parts) == 2 else [(ln, (255, 255, 255))])
+        for seg, col in segs:
+            if seg:
+                draw.text((x, y), seg, font=f_q, fill=col, stroke_width=5, stroke_fill=(30, 6, 12))
+                x += draw.textlength(seg, font=f_q)
+        y += int(f_q.size * 1.25)
+
+    # 좌우 사진 패널
+    top = max(y + 40, 520)
+    pw, ph, gap = 486, 820, 28
+    xs = [(W - pw * 2 - gap) // 2, (W - pw * 2 - gap) // 2 + pw + gap]
+    for x0, who in zip(xs, (left, right)):
+        tile = _photo_or_gradient(who.get("photo_path"), who.get("group", ""), (pw, ph))
+        mask = Image.new("L", (pw, ph), 0)
+        ImageDraw.Draw(mask).rounded_rectangle([0, 0, pw, ph], radius=34, fill=255)
+        img.paste(tile, (x0, top), mask)
+        draw.rounded_rectangle([x0, top, x0 + pw, top + ph], radius=34, outline=GOLDC, width=6)
+        # 이름판
+        f_n = _font("Bold", 58)
+        label = f"{who['num']}. {who['name']}"
+        while draw.textlength(label, font=f_n) > pw - 60 and f_n.size > 40:
+            f_n = _font("Bold", f_n.size - 4)
+        py0 = top + ph - 70
+        draw.rounded_rectangle([x0 + 20, py0, x0 + pw - 20, py0 + 150], radius=26,
+                               fill=BURG, outline=GOLDC, width=4)
+        lw = draw.textlength(label, font=f_n)
+        draw.text((x0 + (pw - lw) / 2, py0 + 18), label, font=f_n, fill=(255, 245, 230))
+        f_g = _font("Medium", 32)
+        g = who.get("group", "")
+        gw = draw.textlength(g, font=f_g)
+        draw.text((x0 + (pw - gw) / 2, py0 + 96), g, font=f_g, fill=GOLDC)
+
+    # 가운데 VS 배지
+    cx, cy = W // 2, top + ph // 2 - 40
+    draw.ellipse([cx - 92, cy - 92, cx + 92, cy + 92], fill=BURG, outline=GOLDC, width=7)
+    f_vs = _font("Bold", 96)
+    vw = draw.textlength("VS", font=f_vs)
+    draw.text((cx - vw / 2, cy - 62), "VS", font=f_vs, fill=(255, 245, 230),
+              stroke_width=3, stroke_fill=(30, 6, 12))
+
+    # 하단 CTA
+    f_c = _font("Bold", 58)
+    cta = "1 or 2 댓글로 — 이유도 같이!"
+    cw = draw.textlength(cta, font=f_c)
+    cyb = top + ph + 130
+    draw.text(((W - cw) / 2, cyb), cta, font=f_c, fill=(255, 255, 255),
+              stroke_width=4, stroke_fill=(30, 6, 12))
+    f_s = _font("Medium", 28)
+    note = f"배경: AI 생성 · 사진: Wikimedia Commons · {handle_tag()}"
+    nw = draw.textlength(note, font=f_s)
+    draw.text(((W - nw) / 2, H - 80), note, font=f_s, fill=(230, 215, 200))
+    out.parent.mkdir(parents=True, exist_ok=True)
+    img.save(out, quality=92)
+    return out
+
+
 def make_grade_card(out: Path) -> Path:
     """퀴즈 엔딩 등급 카드 — 맞은 개수 → 등급 안내."""
     img = _base()
