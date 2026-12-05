@@ -19,6 +19,8 @@
 (웹 월드컵 테마 #0b0b12 계열) — 피드에서 뉴스와 시각적으로 분리.
 """
 
+import math as _m
+import random as _rnd
 from pathlib import Path
 from typing import List, Optional, Tuple
 
@@ -849,99 +851,331 @@ def _pick3_scene_body(img, draw, y, picks, scene_path, footer_q, out):
     return out
 
 
+# ── VS 카드 장식 헬퍼 (화려한 프레임·글씨 효과) ────────────────────────────
+
+_VS_GOLD_STOPS = [(255, 246, 200), (255, 214, 102), (214, 150, 40), (255, 226, 140)]
+
+
+def _vs_lin_grad(size, stops, horizontal=False):
+    """여러 색 정지점의 선형 그라데이션 RGB 이미지."""
+    w, h = size
+    n = w if horizontal else h
+    col = Image.new("RGB", (n, 1) if horizontal else (1, n))
+    px = col.load()
+    segs = len(stops) - 1
+    for i in range(n):
+        t = i / max(n - 1, 1) * segs
+        k = min(int(t), segs - 1)
+        f = t - k
+        a, b = stops[k], stops[k + 1]
+        c = tuple(int(a[j] + (b[j] - a[j]) * f) for j in range(3))
+        px[(i, 0) if horizontal else (0, i)] = c
+    return col.resize((w, h))
+
+
+def _vs_glow(base, mask, color, radius, strength=1.0):
+    """mask(L) 모양대로 color 빛번짐을 base(RGBA) 위에 합성."""
+    g = mask.filter(ImageFilter.GaussianBlur(radius))
+    if strength != 1.0:
+        g = g.point(lambda v: min(255, int(v * strength)))
+    layer = Image.new("RGBA", base.size, color + (0,))
+    layer.putalpha(g)
+    base.alpha_composite(layer)
+
+
+def _vs_fancy_text(base, xy, text, font, fill_stops=None, fill=None, stroke=6,
+                   stroke_col=(40, 8, 16), glow_col=None, glow_r=14, shadow=6, glow_k=1.6):
+    """그림자 + 외곽 글로우 + 두꺼운 외곽선 + (그라데이션) 채움 글씨."""
+    x, y = xy
+    W, H = base.size
+    # 그림자
+    if shadow:
+        m = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(m).text((x + shadow, y + shadow), text, font=font, fill=255,
+                               stroke_width=stroke)
+        sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        sh.putalpha(m.filter(ImageFilter.GaussianBlur(4)).point(lambda v: int(v * 0.7)))
+        base.alpha_composite(sh)
+    # 글로우
+    if glow_col:
+        m = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(m).text((x, y), text, font=font, fill=255, stroke_width=stroke + 4)
+        _vs_glow(base, m, glow_col, glow_r, glow_k)
+    # 외곽선
+    d = ImageDraw.Draw(base)
+    d.text((x, y), text, font=font, fill=stroke_col + (255,), stroke_width=stroke,
+           stroke_fill=stroke_col + (255,))
+    # 채움
+    if fill_stops:
+        m = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(m).text((x, y), text, font=font, fill=255)
+        bb = m.getbbox()
+        if bb:
+            gw, gh = bb[2] - bb[0], bb[3] - bb[1]
+            grad = _vs_lin_grad((gw, gh), fill_stops).convert("RGBA")
+            grad.putalpha(m.crop(bb))
+            base.alpha_composite(grad, (bb[0], bb[1]))
+    else:
+        d.text((x, y), text, font=font, fill=(fill or (255, 255, 255)) + (255,))
+
+
+def _vs_sparkle(draw, cx, cy, r, color):
+    """4각 반짝이 별."""
+    t = r * 0.22
+    draw.polygon([(cx, cy - r), (cx + t, cy - t), (cx + r, cy), (cx + t, cy + t),
+                  (cx, cy + r), (cx - t, cy + t), (cx - r, cy), (cx - t, cy - t)], fill=color)
+
+
+def _vs_burst(cx, cy, r_out, r_in, n=16):
+    pts = []
+    for i in range(n * 2):
+        ang = _m.pi * i / n - _m.pi / 2
+        r = r_out if i % 2 == 0 else r_in
+        pts.append((cx + r * _m.cos(ang), cy + r * _m.sin(ang)))
+    return pts
+
+
 def make_vs_card(title: str, question: str, highlight: str, left: dict, right: dict,
                  out: Path, bg_path: Optional[str] = None) -> Path:
-    """시즌 1:1 VS 카드 (레퍼런스: 버건디·골드 리본 배너 + '1 vs 2' 대결 구도).
+    """시즌 1:1 VS 카드 — 화려한 버전 (2026-12-05 운영자 요청: 줌 효과 대신 정지 화면을
+    프레임·글씨 효과로 화려하게).
 
     left/right = {num, name, group, photo_path}. 배경만 AI 이미지(인물 없음),
-    인물은 커먼즈 검증 실사만 받는다 — 실존 인물 AI 합성 금지.
+    인물은 커먼즈 검증 실사만 받는다 — 실존 인물 AI 합성 금지. 사진 자체에는
+    필터·변형을 넣지 않고 장식은 프레임·텍스트·배경 레이어에만 둔다.
     """
     W, H = CANVAS
     BURG = (128, 18, 40)
-    GOLDC = (232, 190, 92)
+    DARK = (40, 8, 16)
+    CREAM = (255, 248, 232)
+    SIDE = [(255, 70, 120), (80, 170, 255)]  # 1번 핑크 / 2번 블루 네온
+    rng = _rnd.Random(f"{title}|{left.get('name')}|{right.get('name')}")
+
     if bg_path and Path(bg_path).exists():
         try:
-            img = _cover_crop(Image.open(bg_path).convert("RGB"), W, H)
+            bg = _cover_crop(Image.open(bg_path).convert("RGB"), W, H)
         except Exception:
-            img = _vgrad(CANVAS, (90, 14, 30), (30, 6, 12))
+            bg = _vgrad(CANVAS, (90, 14, 30), (30, 6, 12))
     else:
-        img = _vgrad(CANVAS, (90, 14, 30), (30, 6, 12))
-    shade = Image.new("RGB", CANVAS, (10, 4, 8))
-    img = Image.blend(img, shade, 0.28)
-    draw = ImageDraw.Draw(img)
+        bg = _vgrad(CANVAS, (90, 14, 30), (30, 6, 12))
+    bg = Image.blend(bg, Image.new("RGB", CANVAS, (12, 4, 10)), 0.35)
+    img = bg.convert("RGBA")
 
-    # 상단 리본 배너
-    f_t = _font("Bold", 64)
-    tw = draw.textlength(title, font=f_t)
-    bx0, bx1 = (W - tw) / 2 - 70, (W + tw) / 2 + 70
-    draw.rounded_rectangle([bx0, 110, bx1, 220], radius=30, fill=BURG, outline=GOLDC, width=5)
-    draw.text(((W - tw) / 2, 128), title, font=f_t, fill=(255, 245, 230))
-
-    # 질문 (흰색 + 강조어 금색, 외곽선)
-    f_q = _font("Bold", 78)
+    # 레이아웃 계산 먼저 (질문 줄 수에 따라 사진 위치 결정)
+    f_q = _font("Bold", 80)
     lines = [x.strip() for x in question.split(",")]
     lines = [lines[0] + ","] + lines[1:] if len(lines) > 1 else lines
-    y = 262
-    for ln in lines[:2]:
-        while draw.textlength(ln, font=f_q) > W - 70 and f_q.size > 54:
+    lines = lines[:2]
+    probe = ImageDraw.Draw(img)
+    for ln in lines:
+        while probe.textlength(ln, font=f_q) > W - 90 and f_q.size > 54:
             f_q = _font("Bold", f_q.size - 4)
+    q_top = 290
+    q_bottom = q_top + int(f_q.size * 1.28) * len(lines)
+    top = max(q_bottom + 50, 560)
+    pw, ph, gap = 470, 790, 44
+    xs = [(W - pw * 2 - gap) // 2, (W - pw * 2 - gap) // 2 + pw + gap]
+    cx, cy = W // 2, top + ph // 2 - 30
+
+    # ① 중앙 방사형 광선 (사진 뒤)
+    rays = Image.new("L", CANVAS, 0)
+    rd = ImageDraw.Draw(rays)
+    for i in range(24):
+        a0 = 2 * _m.pi * i / 24
+        a1 = a0 + _m.pi / 40
+        R = 1500
+        rd.polygon([(cx, cy), (cx + R * _m.cos(a0), cy + R * _m.sin(a0)),
+                    (cx + R * _m.cos(a1), cy + R * _m.sin(a1))], fill=70)
+    rays = rays.filter(ImageFilter.GaussianBlur(6))
+    _vs_glow(img, rays, (255, 220, 140), 1, 1.0)
+    # 중앙 후광
+    halo = Image.new("L", CANVAS, 0)
+    ImageDraw.Draw(halo).ellipse([cx - 360, cy - 360, cx + 360, cy + 360], fill=150)
+    _vs_glow(img, halo, (255, 200, 120), 120, 1.0)
+
+    # ② 보케 점 + 반짝이
+    bok = Image.new("RGBA", CANVAS, (0, 0, 0, 0))
+    bd = ImageDraw.Draw(bok)
+    for _ in range(46):
+        x, y = rng.randint(0, W), rng.randint(0, H)
+        r = rng.randint(4, 16)
+        c = rng.choice([(255, 225, 150), (255, 160, 190), (170, 210, 255)])
+        bd.ellipse([x - r, y - r, x + r, y + r], fill=c + (rng.randint(60, 140),))
+    img.alpha_composite(bok.filter(ImageFilter.GaussianBlur(2)))
+
+    draw = ImageDraw.Draw(img)
+
+    # ③ 상단 리본 배너 (꼬리 달린 리본 + 금색 이중 테두리 + 금박 글씨)
+    f_t = _font("Bold", 70)
+    tw = draw.textlength(title, font=f_t)
+    bx0, bx1, by0, by1 = (W - tw) / 2 - 80, (W + tw) / 2 + 80, 120, 240
+    tail = 70
+    for sgn, xe in ((-1, bx0), (1, bx1)):
+        xo = xe + sgn * tail
+        draw.polygon([(xe, by0 + 22), (xo, by0 + 22), (xo - sgn * 26, (by0 + by1) / 2 + 11),
+                      (xo, by1 + 22), (xe, by1 + 22)], fill=(92, 10, 26))
+    m = Image.new("L", CANVAS, 0)
+    ImageDraw.Draw(m).rounded_rectangle([bx0, by0, bx1, by1], radius=26, fill=255)
+    _vs_glow(img, m, (255, 210, 120), 22, 1.2)
+    rib = _vs_lin_grad((int(bx1 - bx0), by1 - by0), [(176, 30, 58), (120, 14, 36), (90, 8, 26)])
+    rm = Image.new("L", rib.size, 0)
+    ImageDraw.Draw(rm).rounded_rectangle([0, 0, rib.size[0] - 1, rib.size[1] - 1], radius=26, fill=255)
+    img.paste(rib, (int(bx0), by0), rm)
+    draw.rounded_rectangle([bx0, by0, bx1, by1], radius=26, outline=(255, 214, 102), width=6)
+    draw.rounded_rectangle([bx0 + 12, by0 + 12, bx1 - 12, by1 - 12], radius=18,
+                           outline=(255, 236, 170), width=2)
+    _vs_fancy_text(img, ((W - tw) / 2, by0 + 16), title, f_t, fill_stops=_VS_GOLD_STOPS,
+                   stroke=4, stroke_col=DARK, shadow=4)
+    draw = ImageDraw.Draw(img)
+    for sx in (bx0 - tail - 30, bx1 + tail + 30):
+        _vs_sparkle(draw, sx, by0 + 30, 22, (255, 240, 190))
+
+    # ④ 질문 — 흰 글씨 + 강조어 금박 그라데이션, 굵은 외곽선·글로우
+    y = q_top
+    for ln in lines:
         lw = draw.textlength(ln, font=f_q)
         x = (W - lw) / 2
         parts = ln.split(highlight, 1) if highlight and highlight in ln else [ln]
-        segs = ([(parts[0], (255, 255, 255)), (highlight, GOLDC), (parts[1], (255, 255, 255))]
-                if len(parts) == 2 else [(ln, (255, 255, 255))])
-        for seg, col in segs:
+        segs = ([(parts[0], False), (highlight, True), (parts[1], False)]
+                if len(parts) == 2 else [(ln, False)])
+        for seg, is_hl in segs:
             if seg:
-                draw.text((x, y), seg, font=f_q, fill=col, stroke_width=5, stroke_fill=(30, 6, 12))
+                if is_hl:
+                    _vs_fancy_text(img, (x, y), seg, f_q, fill_stops=_VS_GOLD_STOPS, stroke=7,
+                                   stroke_col=DARK, glow_col=(255, 190, 80), glow_r=16)
+                else:
+                    _vs_fancy_text(img, (x, y), seg, f_q, fill=(255, 255, 255), stroke=7,
+                                   stroke_col=DARK, glow_col=(255, 210, 140), glow_r=18,
+                                   glow_k=0.7)
                 x += draw.textlength(seg, font=f_q)
-        y += int(f_q.size * 1.25)
+        y += int(f_q.size * 1.28)
+    draw = ImageDraw.Draw(img)
 
-    # 좌우 사진 패널
-    top = max(y + 40, 520)
-    pw, ph, gap = 486, 820, 28
-    xs = [(W - pw * 2 - gap) // 2, (W - pw * 2 - gap) // 2 + pw + gap]
-    for x0, who in zip(xs, (left, right)):
+    # ⑤ 좌우 사진 패널 — 네온 글로우 + 금색 그라데이션 이중 프레임 + 모서리 장식
+    for idx, (x0, who) in enumerate(zip(xs, (left, right))):
+        side = SIDE[idx]
+        fm = Image.new("L", CANVAS, 0)
+        ImageDraw.Draw(fm).rounded_rectangle([x0 - 8, top - 8, x0 + pw + 8, top + ph + 8],
+                                             radius=40, fill=255)
+        _vs_glow(img, fm, side, 34, 1.3)
+        # 금색 그라데이션 프레임 (사진 바깥 14px)
+        fr = 14
+        gold = _vs_lin_grad((pw + fr * 2, ph + fr * 2), _VS_GOLD_STOPS + [(190, 130, 30)])
+        gm = Image.new("L", gold.size, 0)
+        ImageDraw.Draw(gm).rounded_rectangle([0, 0, gold.size[0] - 1, gold.size[1] - 1],
+                                             radius=44, fill=255)
+        img.paste(gold, (x0 - fr, top - fr), gm)
         tile = _photo_or_gradient(who.get("photo_path"), who.get("group", ""), (pw, ph))
-        mask = Image.new("L", (pw, ph), 0)
-        ImageDraw.Draw(mask).rounded_rectangle([0, 0, pw, ph], radius=34, fill=255)
-        img.paste(tile, (x0, top), mask)
-        draw.rounded_rectangle([x0, top, x0 + pw, top + ph], radius=34, outline=GOLDC, width=6)
-        # 이름판
-        f_n = _font("Bold", 58)
-        label = f"{who['num']}. {who['name']}"
-        while draw.textlength(label, font=f_n) > pw - 60 and f_n.size > 40:
+        pm = Image.new("L", (pw, ph), 0)
+        ImageDraw.Draw(pm).rounded_rectangle([0, 0, pw - 1, ph - 1], radius=32, fill=255)
+        img.paste(tile, (x0, top), pm)
+        draw = ImageDraw.Draw(img)
+        draw.rounded_rectangle([x0 + 6, top + 6, x0 + pw - 6, top + ph - 6], radius=28,
+                               outline=(255, 244, 200), width=2)
+        # 모서리 다이아 장식
+        for (qx, qy) in ((x0 - fr, top - fr), (x0 + pw + fr, top - fr),
+                         (x0 - fr, top + ph + fr), (x0 + pw + fr, top + ph + fr)):
+            draw.polygon([(qx, qy - 22), (qx + 22, qy), (qx, qy + 22), (qx - 22, qy)],
+                         fill=(255, 226, 140), outline=DARK)
+            draw.ellipse([qx - 6, qy - 6, qx + 6, qy + 6], fill=side)
+        # 번호 메달 (좌상단/우상단)
+        mx = x0 + 62 if idx == 0 else x0 + pw - 62
+        my = top + 62
+        draw.ellipse([mx - 52, my - 52, mx + 52, my + 52], fill=side, outline=(255, 236, 170), width=6)
+        f_num = _font("Bold", 70)
+        ns = str(who["num"])
+        nw = draw.textlength(ns, font=f_num)
+        _vs_fancy_text(img, (mx - nw / 2, my - 46), ns, f_num, fill=(255, 255, 255), stroke=4,
+                       stroke_col=DARK, shadow=3)
+        draw = ImageDraw.Draw(img)
+        # 이름판 — 그라데이션 리본 + 금 테두리 + 네온 밑줄
+        py0 = top + ph - 60
+        plate_w, plate_h = pw - 20, 150
+        px0 = x0 + 10
+        pg = _vs_lin_grad((plate_w, plate_h), [(170, 26, 56), (110, 12, 34)])
+        plm = Image.new("L", (plate_w, plate_h), 0)
+        ImageDraw.Draw(plm).rounded_rectangle([0, 0, plate_w - 1, plate_h - 1], radius=28, fill=255)
+        img.paste(pg, (px0, py0), plm)
+        draw = ImageDraw.Draw(img)
+        draw.rounded_rectangle([px0, py0, px0 + plate_w, py0 + plate_h], radius=28,
+                               outline=(255, 214, 102), width=5)
+        draw.line([px0 + 60, py0 + plate_h - 18, px0 + plate_w - 60, py0 + plate_h - 18],
+                  fill=side, width=5)
+        f_n = _font("Bold", 62)
+        name = who["name"]
+        while draw.textlength(name, font=f_n) > plate_w - 60 and f_n.size > 40:
             f_n = _font("Bold", f_n.size - 4)
-        py0 = top + ph - 70
-        draw.rounded_rectangle([x0 + 20, py0, x0 + pw - 20, py0 + 150], radius=26,
-                               fill=BURG, outline=GOLDC, width=4)
-        lw = draw.textlength(label, font=f_n)
-        draw.text((x0 + (pw - lw) / 2, py0 + 18), label, font=f_n, fill=(255, 245, 230))
-        f_g = _font("Medium", 32)
+        lw = draw.textlength(name, font=f_n)
+        _vs_fancy_text(img, (px0 + (plate_w - lw) / 2, py0 + 12), name, f_n,
+                       fill=CREAM, stroke=3, stroke_col=DARK, shadow=3)
+        draw = ImageDraw.Draw(img)
+        f_g = _font("SemiBold", 34)
         g = who.get("group", "")
         gw = draw.textlength(g, font=f_g)
-        draw.text((x0 + (pw - gw) / 2, py0 + 96), g, font=f_g, fill=GOLDC)
+        draw.text((px0 + (plate_w - gw) / 2, py0 + 88), g, font=f_g, fill=(255, 220, 130))
 
-    # 가운데 VS 배지
-    cx, cy = W // 2, top + ph // 2 - 40
-    draw.ellipse([cx - 92, cy - 92, cx + 92, cy + 92], fill=BURG, outline=GOLDC, width=7)
-    f_vs = _font("Bold", 96)
+    # ⑥ 가운데 VS — 금색 폭발 배지 + 그라데이션 글씨 + 글로우
+    bm = Image.new("L", CANVAS, 0)
+    ImageDraw.Draw(bm).polygon(_vs_burst(cx, cy, 150, 112, 18), fill=255)
+    _vs_glow(img, bm, (255, 200, 90), 30, 1.6)
+    draw = ImageDraw.Draw(img)
+    draw.polygon(_vs_burst(cx, cy, 146, 110, 18), fill=(255, 214, 102), outline=DARK)
+    draw.ellipse([cx - 100, cy - 100, cx + 100, cy + 100], fill=BURG,
+                 outline=(255, 236, 170), width=6)
+    f_vs = _font("Bold", 112)
     vw = draw.textlength("VS", font=f_vs)
-    draw.text((cx - vw / 2, cy - 62), "VS", font=f_vs, fill=(255, 245, 230),
-              stroke_width=3, stroke_fill=(30, 6, 12))
+    _vs_fancy_text(img, (cx - vw / 2, cy - 74), "VS", f_vs,
+                   fill_stops=[(255, 255, 255), (255, 226, 140), (255, 170, 60)],
+                   stroke=6, stroke_col=DARK, glow_col=(255, 240, 200), glow_r=12, shadow=5)
+    draw = ImageDraw.Draw(img)
 
-    # 하단 CTA
+    # 반짝이 흩뿌리기 — 글씨·사진·버튼 영역은 피한다
+    cyb = top + ph + 150
+    busy = [(0, by0 - 10, W, by1 + 30), (40, q_top - 20, W - 40, q_bottom + 10),
+            (xs[0] - 40, top - 40, xs[1] + pw + 40, top + ph + 120),
+            (60, cyb - 40, W - 60, cyb + 210)]
+    placed = 0
+    for _ in range(80):
+        if placed >= 16:
+            break
+        r = rng.randint(10, 24)
+        sx, sy = rng.randint(30, W - 30), rng.randint(120, H - 130)
+        if any(a - r < sx < c + r and b - r < sy < d + r for a, b, c, d in busy):
+            continue
+        _vs_sparkle(draw, sx, sy, r, (255, 240, 190))
+        placed += 1
+
+    # ⑦ 하단 CTA — 그라데이션 알약 버튼 + 글로우
     f_c = _font("Bold", 58)
     cta = "1 or 2 댓글로 — 이유도 같이!"
     cw = draw.textlength(cta, font=f_c)
-    cyb = top + ph + 130
-    draw.text(((W - cw) / 2, cyb), cta, font=f_c, fill=(255, 255, 255),
-              stroke_width=4, stroke_fill=(30, 6, 12))
+    cx0, cx1 = (W - cw) / 2 - 56, (W + cw) / 2 + 56
+    cm = Image.new("L", CANVAS, 0)
+    ImageDraw.Draw(cm).rounded_rectangle([cx0, cyb - 18, cx1, cyb + 92], radius=55, fill=255)
+    _vs_glow(img, cm, (255, 120, 160), 26, 1.3)
+    pill = _vs_lin_grad((int(cx1 - cx0), 110), [SIDE[0], (200, 60, 200), SIDE[1]], horizontal=True)
+    pm = Image.new("L", pill.size, 0)
+    ImageDraw.Draw(pm).rounded_rectangle([0, 0, pill.size[0] - 1, 109], radius=55, fill=255)
+    img.paste(pill, (int(cx0), cyb - 18), pm)
+    draw = ImageDraw.Draw(img)
+    draw.rounded_rectangle([cx0, cyb - 18, cx1, cyb + 92], radius=55,
+                           outline=(255, 244, 210), width=4)
+    _vs_fancy_text(img, ((W - cw) / 2, cyb), cta, f_c, fill=(255, 255, 255), stroke=4,
+                   stroke_col=DARK, shadow=3)
+    f_sub = _font("Bold", 44)
+    sub = "친구 태그하고 누구 편인지 대결!"
+    sw = draw.textlength(sub, font=f_sub)
+    _vs_fancy_text(img, ((W - sw) / 2, cyb + 130), sub, f_sub, fill_stops=_VS_GOLD_STOPS,
+                   stroke=4, stroke_col=DARK, shadow=3)
+    draw = ImageDraw.Draw(img)
+
     f_s = _font("Medium", 28)
     note = f"배경: AI 생성 · 사진: Wikimedia Commons · {handle_tag()}"
     nw = draw.textlength(note, font=f_s)
-    draw.text(((W - nw) / 2, H - 80), note, font=f_s, fill=(230, 215, 200))
+    draw.text(((W - nw) / 2, H - 80), note, font=f_s, fill=(235, 220, 205),
+              stroke_width=2, stroke_fill=(20, 6, 10))
     out.parent.mkdir(parents=True, exist_ok=True)
-    img.save(out, quality=92)
+    img.convert("RGB").save(out, quality=92)
     return out
 
 

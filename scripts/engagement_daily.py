@@ -1043,7 +1043,7 @@ def run_pick3(date, dry):
         jpg = make_pick3_card(scenario["q"], scenario.get("hl", ""), cards, out / "pick3.jpg")
         credit = _attribution([c["name"] for c in cards])
     mp4 = make_motion_video(image_path=jpg, output_path=out / "pick3.mp4",
-                            duration=12.0, bgm_path=_bgm(date), motion="kenburns_in")
+                            duration=12.0, bgm_path=_bgm(date), motion="static")
     names = [c["name"] for c in cards]
     listing = " / ".join(f"{c['label']}. {c['name']}({c['group']})" for c in cards)
     caption = (f"{scenario['q']}\n{listing}\n\n"
@@ -1137,7 +1137,7 @@ def run_vs(date, dry):
     jpg = make_vs_card(title, q["q"], q.get("hl", ""), L, R, out / "vs.jpg",
                        bg_path=str(bg) if bg else None)
     mp4 = make_motion_video(image_path=jpg, output_path=out / "vs.mp4",
-                            duration=10.0, bgm_path=_bgm(date), motion="kenburns_in")
+                            duration=10.0, bgm_path=_bgm(date), motion="static")
     names = [L["name"], R["name"]]
     attr = _attribution(names)
     emoji = sea.get("emoji", "⚡")

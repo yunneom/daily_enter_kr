@@ -49,6 +49,7 @@ def make_motion_video(
     - kenburns_in: 1.0x → 1.18x 천천히 줌인 (가장 자연스러움, 매트릭스 카드 보기 좋음)
     - kenburns_out: 1.18x → 1.0x 줌아웃 (호기심 자극 — 전체 → 디테일 → 풀)
     - pan_down: 위→아래 천천히 (긴 매트릭스 카드에 적합)
+    - static: 움직임 없음 (VS·딱 한 명 — 운영자 요청 2026-12-05)
 
     [길이]
     18초 = YouTube Shorts sweet spot. 너무 짧으면(6초) "보자마자 끝" 신호 X.
@@ -58,7 +59,9 @@ def make_motion_video(
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     total_frames = int(duration * FPS)
-    if motion == "kenburns_in":
+    if motion == "static":
+        zoom_expr = x_expr = y_expr = None
+    elif motion == "kenburns_in":
         # 줌 1.0 → 1.18 선형. d=총프레임 으로 한 번에 부드럽게.
         zoom_expr = f"min(zoom+0.0015,1.18)"
         # 중앙 약간 위쪽으로 (제목 영역 안 잘리게)
@@ -75,13 +78,18 @@ def make_motion_video(
         y_expr = f"(ih/zoom-ih/zoom*0.6)*on/{total_frames}"
 
     # 입력 해상도가 zoompan 후 출력 크기보다 작으면 scale 먼저
-    vf = (
-        f"scale=8000:-1,"  # 줌 화질 보존 위해 미리 확대 (메모리는 ffmpeg 가 알아서)
-        f"zoompan=z='{zoom_expr}':"
-        f"x='{x_expr}':y='{y_expr}':"
-        f"d={total_frames}:s={TARGET_W}x{TARGET_H}:fps={FPS},"
-        f"format=yuv420p"
-    )
+    if motion == "static":
+        # 2026-12-05 운영자 요청: 줌·팬 없이 정지 화면 (어지러움 방지).
+        vf = (f"scale={TARGET_W}:{TARGET_H}:force_original_aspect_ratio=decrease,"
+              f"pad={TARGET_W}:{TARGET_H}:(ow-iw)/2:(oh-ih)/2,format=yuv420p")
+    else:
+        vf = (
+            f"scale=8000:-1,"  # 줌 화질 보존 위해 미리 확대 (메모리는 ffmpeg 가 알아서)
+            f"zoompan=z='{zoom_expr}':"
+            f"x='{x_expr}':y='{y_expr}':"
+            f"d={total_frames}:s={TARGET_W}x{TARGET_H}:fps={FPS},"
+            f"format=yuv420p"
+        )
 
     cmd = [
         "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
