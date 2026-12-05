@@ -72,7 +72,7 @@ _NEXT_TEASER = {
 def _follow_loop(date) -> str:
     """캡션 말미 공통 팔로우 루프 — 예고 + 저장 프레임."""
     teaser = _NEXT_TEASER.get(date.weekday(), "")
-    lines = ["🔔 일·월·수·금 18:00 만원 조합 · 화·목 딱 한 명 · 금 퀴즈 · 토 VS"]
+    lines = ["🔔 일·월·수·금 18:00 만원 조합 · 화·목 딱 한 명 · 수·토 VS · 금 퀴즈"]
     if teaser:
         lines.append(f"⏭ {teaser}")
     lines.append("🔖 저장해두면 다음 편 나왔을 때 비교하기 편해요")
@@ -1088,10 +1088,14 @@ def _cloud_bg(public_id: str, transform: str, cache: Path):
 def run_vs(date, dry):
     from datetime import date as _d
     cfg = json.loads(VS_PATH.read_text(encoding="utf-8"))
-    sea = cfg["season"]
-    if not (_d.fromisoformat(sea["start"]) <= date <= _d.fromisoformat(sea["end"])):
-        print(f"📅 VS 시즌({sea['id']}) 기간 밖 — skip")
+    # 날짜에 맞는 시즌 → 없으면 evergreen. 둘 다 없으면 skip.
+    sea = next((s for s in cfg.get("seasons", [])
+                if _d.fromisoformat(s["start"]) <= date <= _d.fromisoformat(s["end"])),
+               cfg.get("evergreen"))
+    if not sea:
+        print("📅 해당 날짜 VS 시즌 없음 — skip")
         return 0
+    print(f"🎯 VS 시즌: {sea['id']} ({sea['title']})")
     topic_id = f"eng_vs_{date.isoformat()}"
     if not dry and _already_posted(topic_id):
         print("✅ 오늘 VS 이미 게시 — skip")
@@ -1103,9 +1107,13 @@ def run_vs(date, dry):
     rng = _seed_for(date, "vs")
     past = [e for e in post_ledger.load_ledger().get("entries", [])
             if (e.get("topic_id") or "").startswith("eng_vs_")]
+    in_season = [e for e in past if (e.get("meta") or {}).get("season") == sea["id"]]
+    used_q = {(e.get("meta") or {}).get("q") for e in in_season}
     recent_q = {(e.get("meta") or {}).get("q") for e in past[-6:]}
     recent_m = {m for e in past[-6:] for m in (e.get("meta") or {}).get("members") or []}
-    qs = [q for q in cfg["questions"] if q["q"] not in recent_q] or cfg["questions"]
+    # 시즌 안에서는 질문 재사용 없이 소진 → 다 쓰면 최근 6개만 피함.
+    qs = ([q for q in sea["questions"] if q["q"] not in used_q]
+          or [q for q in sea["questions"] if q["q"] not in recent_q] or sea["questions"])
     q = rng.choice(qs)
     pool = [(r, n, g) for r, n, g in _load_pool()
             if n not in cfg.get("exclude_members", []) and _adult_gate(n)]
@@ -1119,7 +1127,7 @@ def run_vs(date, dry):
             break
     fetched = _fetch_photos(picks)
     _require_all_photos(fetched, "vs")
-    n = len(past) + 1
+    n = len(in_season) + 1
     bg_id = sea["backgrounds"][(n - 1) % len(sea["backgrounds"])]
     bg = _cloud_bg(f"manwon/vs_bg/{bg_id}", "c_fill,w_1080,h_1920,q_88", VS_CACHE / f"{bg_id}.jpg")
     L, R = ({"num": i + 1, "name": f["name"], "group": f["group"], "photo_path": f["photo_path"]}
@@ -1132,11 +1140,12 @@ def run_vs(date, dry):
                             duration=10.0, bgm_path=_bgm(date), motion="kenburns_in")
     names = [L["name"], R["name"]]
     attr = _attribution(names)
-    caption = (f"{title} 🎄 {q['q']}\n1. {L['name']}({L['group']}) vs 2. {R['name']}({R['group']})\n\n"
+    emoji = sea.get("emoji", "⚡")
+    caption = (f"{title} {emoji} {q['q']}\n1. {L['name']}({L['group']}) vs 2. {R['name']}({R['group']})\n\n"
                "1 or 2 댓글로 — 이유도 같이!\n👥 친구 태그해서 누구 편인지 대결\n\n"
-               f"{_follow_loop(date)}\n\n{HASHTAGS} #크리스마스 #VS #밸런스게임"
+               f"{_follow_loop(date)}\n\n{HASHTAGS} {sea.get('tags', '#VS #밸런스게임')}"
                + (f"\n\n{attr}" if attr else "") + "\n배경 이미지: AI 생성")
-    return _post_reel(mp4, caption, "1 or 2? 이유도 댓글로! 🎄",
+    return _post_reel(mp4, caption, f"1 or 2? 이유도 댓글로! {emoji}",
                       topic_id, title, "eng_vs", dry,
                       yt_title=f"{title} {q['q']} #걸그룹",
                       meta={"q": q["q"], "members": names, "season": sea["id"], "n": n})
@@ -1158,7 +1167,7 @@ FORMATS = {
 # 되돌리기: 아래 dict 에 요일 항목 추가.
 # 2026-10 채널 재설정(만원 조합 올인): 정기 참여형은 금요일 퀴즈만. 빙고·캘린더·
 # 신인랭킹·브랜드평판은 코드 유지(--format 수동) 하되 자동 편성에서 제외.
-ROTATION = {1: "pick3", 3: "pick3", 4: "friday", 5: "vs"}  # 화·목 12:00 딱 한 명 3지선다 / 금 퀴즈
+ROTATION = {1: "pick3", 2: "vs", 3: "pick3", 4: "friday", 5: "vs"}  # 화·목 딱 한 명 / 수·토 VS / 금 퀴즈
 MONTHLY_FORMATS_ENABLED = False
 _ROTATION_LEGACY = {0: "unit", 1: "balance", 2: "pause", 3: "chemi",
                     5: "pause", 6: "chemi_result"}  # 참고용 (미사용)
