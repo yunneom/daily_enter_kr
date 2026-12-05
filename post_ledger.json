@@ -2,17 +2,6 @@
   "version": 1,
   "entries": [
     {
-      "posted_at": "2026-08-07T11:58:33.366238+09:00",
-      "topic_id": "girlgroup_4gen_tier1_10k",
-      "title": "만원으로 4세대 걸그룹 1티어편",
-      "style": "emblem",
-      "seed": 2420,
-      "ig_media_id": "18112289012473876",
-      "youtube_id": "RPRZPn8sNw4",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
       "posted_at": "2026-08-07T13:36:43.360922+09:00",
       "topic_id": "eng_balance_2026-08-07",
       "title": "밸런스게임 2026-08-07",
@@ -1848,6 +1837,26 @@
       "youtube_id": "5rf9LIgTeeA",
       "threads_id": null,
       "bgm": "daily_enter_theme_a.mp3"
+    },
+    {
+      "posted_at": "2026-12-05T12:30:17.131032+09:00",
+      "topic_id": "eng_vs_2026-12-05",
+      "title": "크리스마스 VS 01",
+      "style": "eng_vs",
+      "seed": null,
+      "ig_media_id": "18112952237258254",
+      "youtube_id": "kLtgdybmxpY",
+      "threads_id": null,
+      "bgm": null,
+      "meta": {
+        "q": "파티 플레이리스트, 누구 픽을 틀까?",
+        "members": [
+          "레이",
+          "나연"
+        ],
+        "season": "xmas2026",
+        "n": 1
+      }
     }
   ]
 }
