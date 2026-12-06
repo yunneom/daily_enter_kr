@@ -14,6 +14,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/warm_photo_cache.py'
+      - 'data/idol_photo_overrides.json'
       - 'src/idol_photo.py'
       - '.github/workflows/warm_photo_cache.yml'
   workflow_dispatch:

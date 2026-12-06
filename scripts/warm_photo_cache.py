@@ -61,6 +61,19 @@ def targets() -> list:
     return [(int(r), v["member"], v["group"]) for r, v in sorted(ov.items(), key=lambda kv: int(kv[0]))]
 
 
+def _norm_file(t: str) -> str:
+    t = (t or "").strip()
+    if t.lower().startswith("file:"):
+        t = t[5:]
+    return t.replace("_", " ").strip().lower()
+
+
+def override_files() -> dict:
+    """{member: 오버라이드에 등록된 커먼즈 파일명(정규화)}."""
+    ov = json.loads(OVERRIDES_PATH.read_text(encoding="utf-8"))
+    return {v["member"]: _norm_file(v.get("file", "")) for v in ov.values()}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--refresh", action="store_true", help="기존 캐시 무시하고 전체 재수집")
@@ -80,9 +93,15 @@ def main() -> int:
         all_targets = [t for t in all_targets if t[1] in only]
         print(f"🎯 지정 수집 대상: {', '.join(t[1] for t in all_targets)}")
     have, need = [], []
+    want = override_files()
     for rank, name, group in all_targets:
         rec = attr.get(name)
-        if rec and rec.get("path") and (DEST_DIR / rec["path"]).exists() and not args.refresh:
+        # 오버라이드 파일이 바뀌었으면(최신 사진 교체) 캐시가 있어도 다시 받는다.
+        stale = bool(rec and want.get(name) and _norm_file(rec.get("title", "")) != want[name])
+        if stale:
+            print(f"  🔄 {group} {name} — 오버라이드 파일 변경 → 재수집")
+        if rec and rec.get("path") and (DEST_DIR / rec["path"]).exists() and not args.refresh \
+                and not stale:
             have.append(name)
         else:
             need.append((rank, name, group))
