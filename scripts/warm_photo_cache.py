@@ -140,14 +140,21 @@ def main() -> int:
             time.sleep(cool)
         fail = []
         for rank, name, group in pending:
-            rec = idol_photo.fetch_photo(name)
+            # 저장소 캐시를 건너뛰고 커먼즈에서 받는다 — 안 그러면 교체 대상이 옛 사진을
+            # 그대로 돌려받는다 (2026-12-06: 24명 교체가 옛 파일 재복사 + SameFileError).
+            rec = idol_photo.fetch_photo(name, use_repo_cache=False)
             if not rec or not rec.get("path"):
                 print(f"  ❌ {group} {name} — 획득 실패")
                 fail.append((rank, name, group))
                 continue
             src = Path(rec["path"])
             dest_name = f"{rank:02d}_{name}{src.suffix or '.jpg'}"
-            shutil.copyfile(src, DEST_DIR / dest_name)
+            if src.resolve() != (DEST_DIR / dest_name).resolve():
+                shutil.copyfile(src, DEST_DIR / dest_name)
+            # 순위가 바뀌어 파일명 접두사가 달라졌으면 옛 파일은 지운다.
+            old_rec = attr.get(name) or {}
+            if old_rec.get("path") and old_rec["path"] != dest_name:
+                (DEST_DIR / old_rec["path"]).unlink(missing_ok=True)
             attr[name] = {
                 "path": dest_name,
                 "group": group,   # 동명이인 차단 판정에 사용 (repo_cached_photo)

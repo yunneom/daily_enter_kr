@@ -480,7 +480,7 @@ def _strip_html(s: str) -> str:
     return re.sub(r"<[^>]+>", "", s or "").strip()[:80]
 
 
-def fetch_photo(member_name: str) -> Optional[Dict]:
+def fetch_photo(member_name: str, use_repo_cache: bool = True) -> Optional[Dict]:
     """멤버 한글 이름 → {path, artist, license, title} 또는 None.
 
     게이트 (완화 금지):
@@ -500,7 +500,8 @@ def fetch_photo(member_name: str) -> Optional[Dict]:
         return None
 
     # ── 0단계: 저장소 커밋 캐시 우선 (네트워크 0 → CI 429 원천 차단) ──
-    repo_hit = repo_cached_photo(member_name)
+    # (warm_photo_cache 가 사진 교체 시엔 use_repo_cache=False 로 커먼즈에서 새로 받는다)
+    repo_hit = repo_cached_photo(member_name) if use_repo_cache else None
     if repo_hit:
         return repo_hit
 
