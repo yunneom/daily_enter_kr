@@ -30,10 +30,10 @@ GROUP_ALIASES = {
 }
 
 
-def _canonical() -> dict:
+def _canonical(fname: str = "girlgroup_brand_rep_top100.json") -> dict:
     """정본: rank → {member, group}."""
-    raw = json.loads((DATA / "girlgroup_brand_rep_top100.json").read_text(encoding="utf-8"))
-    rows = raw if isinstance(raw, list) else next(v for v in raw.values() if isinstance(v, list))
+    raw = json.loads((DATA / fname).read_text(encoding="utf-8"))
+    rows = raw if isinstance(raw, list) else (raw.get("rankings") or next(v for v in raw.values() if isinstance(v, list)))
     return {int(r["rank"]): {"member": r["member"], "group": r["group"]} for r in rows}
 
 
@@ -92,6 +92,16 @@ def validate(verbose: bool = True) -> list:
     p = DATA / "worldcup_bracket.json"
     if p.exists():
         b = json.loads(p.read_text(encoding="utf-8"))
+        # 대진표는 만들 당시 랭킹의 스냅샷이다. 정본이 매월 갱신돼도 대진표 순위는
+        # 그대로이므로, 대진표 source 날짜와 같은 보존본(…_top100_YYYYMM.json)이 있으면
+        # 그것과 대조한다 (2026-12: 11월 랭킹 갱신 시 6월 대진표가 오탐으로 게이트를 막음).
+        wc_canon = canon
+        src = str(b.get("source", ""))
+        for arch in sorted(DATA.glob("girlgroup_brand_rep_top100_*.json")):
+            a = json.loads(arch.read_text(encoding="utf-8"))
+            if a.get("source_date") and a["source_date"] in src:
+                wc_canon = _canonical(arch.name)
+                break
         seen = set()
         for rnd in (b.get("rounds") or {}).values():
             for m in rnd.get("matches", []):
@@ -101,8 +111,8 @@ def validate(verbose: bool = True) -> list:
                     if rank is None or (rank, member) in seen:
                         continue
                     seen.add((rank, member))
-                    if int(rank) in canon and member != canon[int(rank)]["member"]:
-                        err(f"worldcup_bracket rank{rank}: '{member}' ≠ 정본 '{canon[int(rank)]['member']}'")
+                    if int(rank) in wc_canon and member != wc_canon[int(rank)]["member"]:
+                        err(f"worldcup_bracket rank{rank}: '{member}' ≠ 정본 '{wc_canon[int(rank)]['member']}'")
 
     if verbose and not errors:
         print("✅ 멤버 이름 무결성 검증 통과 (rank 교차 일치)")

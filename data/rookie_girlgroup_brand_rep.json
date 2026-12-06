@@ -1,90 +1,181 @@
 {
-  "_comment": "한국기업평판연구소 '신인 아이돌그룹 브랜드평판'(2023년 이후 데뷔 보이+걸그룹 통합 TOP30, 매월 초 발표)에서 걸그룹만 발췌한 월간 랭킹. 10월: 일간투데이 idxno=794693 전문 + 스타뉴스 2026100107010795275 + bnt202610010009 + 스포탈코리아·핀포인트·싱글리스트 교차. 지수(score)는 통합 1~5위만 언론 공개 — 6위 이하 null(추정 금지). 이즈나 9월 14위→10월 3위(+492%) 최대 상승. 신규 진입 걸그룹: 키라스(23위)·언차일드(26위); 캔디샵·세이마이네임 TOP30 이탈. 매월 발표 후 갱신 → 2~12일 창에서 run_rookie 자동 게시(period 멱등).",
-  "period": "2026년 10월",
+  "_comment": "한국기업평판연구소 '신인 아이돌그룹 브랜드평판'(2023년 이후 데뷔 보이+걸 통합 TOP30)에서 걸그룹만 발췌. 2026년 12월: 일간투데이 idxno=807261 + 아시아뉴스통신 + 톱스타뉴스 + 지피코리아 교차. 지수는 통합 1~5위만 공개(6위 이하 null). 아일릿 4위→2위(+129%), 베이비몬스터 11위→5위(+109%). 신규 진입 걸그룹: 베이비돈크라이·언차일드·세이마이네임. 매월 발표 후 갱신 → 2~12일 창에서 run_rookie(period 멱등).",
+  "period": "2026년 12월",
   "source": "한국기업평판연구소",
-  "source_date": "2026.10.1",
+  "source_date": "2026.12.01",
   "scope": "2023년 이후 데뷔 아이돌그룹 (보이+걸 통합 TOP30 중 걸그룹 발췌)",
-  "analysis_window": "2026-09-01 ~ 2026-10-01",
+  "analysis_window": "2026-11-01 ~ 2026-12-01",
   "rankings": [
     {
       "gg_rank": 1,
       "overall_rank": 1,
       "group": "리센느",
       "group_en": "RESCENE",
-      "score": 8057217,
-      "change_pct": 8.04
+      "score": 6523455,
+      "change_pct": -17.41,
+      "prev_overall_rank": 1
     },
     {
       "gg_rank": 2,
-      "overall_rank": 3,
-      "group": "이즈나",
-      "group_en": "izna",
-      "score": 1374000,
-      "change_pct": 492.05
+      "overall_rank": 2,
+      "group": "아일릿",
+      "group_en": "ILLIT",
+      "score": 3638684,
+      "change_pct": 129.08,
+      "prev_overall_rank": 4
     },
     {
       "gg_rank": 3,
-      "overall_rank": 4,
-      "group": "하츠투하츠",
-      "group_en": "Hearts2Hearts",
-      "score": 1174877,
-      "change_pct": -1.47
+      "overall_rank": 5,
+      "group": "베이비몬스터",
+      "group_en": "BABYMONSTER",
+      "score": 1032261,
+      "change_pct": 108.9,
+      "prev_overall_rank": 11
     },
     {
       "gg_rank": 4,
-      "overall_rank": 5,
-      "group": "키키",
-      "group_en": "KiiiKiii",
-      "score": 1149374,
-      "change_pct": -22.61
+      "overall_rank": 6,
+      "group": "하츠투하츠",
+      "group_en": "Hearts2Hearts",
+      "score": null,
+      "change_pct": null,
+      "prev_overall_rank": 3
     },
     {
       "gg_rank": 5,
       "overall_rank": 7,
-      "group": "아일릿",
-      "group_en": "ILLIT",
+      "group": "키키",
+      "group_en": "KiiiKiii",
       "score": null,
-      "change_pct": null
+      "change_pct": null,
+      "prev_overall_rank": 5
     },
     {
       "gg_rank": 6,
       "overall_rank": 8,
-      "group": "튜이드",
-      "group_en": "TUIDE",
+      "group": "이즈나",
+      "group_en": "izna",
       "score": null,
-      "change_pct": null
+      "change_pct": null,
+      "prev_overall_rank": 7
     },
     {
       "gg_rank": 7,
       "overall_rank": 9,
-      "group": "베이비몬스터",
-      "group_en": "BABYMONSTER",
+      "group": "튜이드",
+      "group_en": "TUIDE",
       "score": null,
-      "change_pct": null
+      "change_pct": null,
+      "prev_overall_rank": 10
     },
     {
       "gg_rank": 8,
       "overall_rank": 10,
-      "group": "유니스",
-      "group_en": "UNIS",
+      "group": "미야오",
+      "group_en": "MEOVV",
       "score": null,
-      "change_pct": null
+      "change_pct": null,
+      "prev_overall_rank": 9
     },
     {
       "gg_rank": 9,
       "overall_rank": 12,
-      "group": "미야오",
-      "group_en": "MEOVV",
+      "group": "A2O LITE",
+      "group_en": "A2O LITE",
       "score": null,
-      "change_pct": null
+      "change_pct": null,
+      "prev_overall_rank": 8
     },
     {
       "gg_rank": 10,
-      "overall_rank": 13,
+      "overall_rank": 16,
+      "group": "캣츠아이",
+      "group_en": "KATSEYE",
+      "score": null,
+      "change_pct": null,
+      "prev_overall_rank": 13
+    },
+    {
+      "gg_rank": 11,
+      "overall_rank": 17,
+      "group": "유니스",
+      "group_en": "UNIS",
+      "score": null,
+      "change_pct": null,
+      "prev_overall_rank": 14
+    },
+    {
+      "gg_rank": 12,
+      "overall_rank": 18,
+      "group": "유스피어",
+      "group_en": "YOUSPHERE",
+      "score": null,
+      "change_pct": null,
+      "prev_overall_rank": 16
+    },
+    {
+      "gg_rank": 13,
+      "overall_rank": 19,
+      "group": "베이비돈크라이",
+      "group_en": "BABY DONT CRY",
+      "score": null,
+      "change_pct": null,
+      "prev_overall_rank": null
+    },
+    {
+      "gg_rank": 14,
+      "overall_rank": 21,
       "group": "지니어스",
       "group_en": "Geenius",
       "score": null,
-      "change_pct": null
+      "change_pct": null,
+      "prev_overall_rank": 27
+    },
+    {
+      "gg_rank": 15,
+      "overall_rank": 22,
+      "group": "언차일드",
+      "group_en": "UNCHILD",
+      "score": null,
+      "change_pct": null,
+      "prev_overall_rank": null
+    },
+    {
+      "gg_rank": 16,
+      "overall_rank": 24,
+      "group": "에이트",
+      "group_en": "AEIT",
+      "score": null,
+      "change_pct": null,
+      "prev_overall_rank": 29
+    },
+    {
+      "gg_rank": 17,
+      "overall_rank": 26,
+      "group": "아르테미스",
+      "group_en": "ARTMS",
+      "score": null,
+      "change_pct": null,
+      "prev_overall_rank": 23
+    },
+    {
+      "gg_rank": 18,
+      "overall_rank": 28,
+      "group": "세이마이네임",
+      "group_en": "SAY MY NAME",
+      "score": null,
+      "change_pct": null,
+      "prev_overall_rank": null
+    },
+    {
+      "gg_rank": 19,
+      "overall_rank": 30,
+      "group": "캔디샵",
+      "group_en": "CANDY SHOP",
+      "score": null,
+      "change_pct": null,
+      "prev_overall_rank": 28
     }
   ]
 }
