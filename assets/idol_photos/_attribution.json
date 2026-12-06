@@ -1,35 +1,51 @@
 {
+  "가을": {
+    "artist": "K-POPIT 케이팝잇",
+    "descurl": "https://commons.wikimedia.org/wiki/File:Gaeul_of_Ive_at_Senka_Pop-up_Event,_May_19,_2026_(1).png",
+    "group": "아이브",
+    "license": "CC BY 4.0",
+    "path": "45_가을.jpg",
+    "title": "File:Gaeul of Ive at Senka Pop-up Event, May 19, 2026 (1).png"
+  },
   "김채원": {
     "artist": "K-POPIT 케이팝잇",
-    "descurl": "https://commons.wikimedia.org/wiki/File:240329_Kim_Chae-won_(2).jpg",
+    "descurl": "https://commons.wikimedia.org/wiki/File:16012026_Chaewon_The_40th_Golden_Disc_Awards_1.jpg",
     "group": "르세라핌",
-    "license": "CC BY 3.0",
-    "path": "10_김채원.jpg",
-    "title": "File:240329 Kim Chae-won (2).jpg"
+    "license": "CC BY 4.0",
+    "path": "38_김채원.jpg",
+    "title": "File:16012026 Chaewon The 40th Golden Disc Awards 1.jpg"
   },
   "나연": {
     "artist": "K-POPIT 케이팝잇",
-    "descurl": "https://commons.wikimedia.org/wiki/File:20250417_Im_Nayeon_02.jpg",
+    "descurl": "https://commons.wikimedia.org/wiki/File:18092026_NAYEON_Rocca_PhotoCall_4.jpg",
     "group": "트와이스",
-    "license": "CC BY 3.0",
-    "path": "17_나연.jpg",
-    "title": "File:20250417 Im Nayeon 02.jpg"
+    "license": "CC BY 4.0",
+    "path": "20_나연.jpg",
+    "title": "File:18092026 NAYEON Rocca PhotoCall 4.jpg"
   },
   "닝닝": {
-    "artist": "10Asia",
-    "descurl": "https://commons.wikimedia.org/wiki/File:Aespa_Ningning_2024_MMA.jpg",
+    "artist": "K-POPIT 케이팝잇",
+    "descurl": "https://commons.wikimedia.org/wiki/File:03112026_Aespa_NingNing_Airport_Departure_2.png",
     "group": "에스파",
-    "license": "CC BY 3.0",
-    "path": "15_닝닝.jpg",
-    "title": "File:Aespa Ningning 2024 MMA.jpg"
+    "license": "CC BY 4.0",
+    "path": "43_닝닝.jpg",
+    "title": "File:03112026 Aespa NingNing Airport Departure 2.png"
+  },
+  "다현": {
+    "artist": "Upload:  K-POPit 티비텐",
+    "descurl": "https://commons.wikimedia.org/wiki/File:260618_Kim_Dahyun.png",
+    "group": "트와이스",
+    "license": "CC BY 4.0",
+    "path": "46_다현.jpg",
+    "title": "File:260618 Kim Dahyun.png"
   },
   "레이": {
     "artist": "K-POPIT 케이팝잇",
-    "descurl": "https://commons.wikimedia.org/wiki/File:Rei_of_Ive_at_the_Valentino_event,_March_20,_2026_(1).png",
+    "descurl": "https://commons.wikimedia.org/wiki/File:29092026_IVE_REI_rom%27u_PhotoCall_1.jpg",
     "group": "아이브",
     "license": "CC BY 4.0",
-    "path": "21_레이.jpg",
-    "title": "File:Rei of Ive at the Valentino event, March 20, 2026 (1).png"
+    "path": "29_레이.jpg",
+    "title": "File:29092026 IVE REI rom'u PhotoCall 1.jpg"
   },
   "로제": {
     "artist": "TV10",
@@ -40,20 +56,20 @@
     "title": "File:Blackpink Rosé Rimowa 1.jpg"
   },
   "리사": {
-    "artist": "티비텐",
-    "descurl": "https://commons.wikimedia.org/wiki/File:20240314_Lisa_Manoban_12_(cropped).jpg",
+    "artist": "Marie Calire Korea",
+    "descurl": "https://commons.wikimedia.org/wiki/File:Lisa_at_NYFW_2026_03.png",
     "group": "블랙핑크",
     "license": "CC BY 3.0",
-    "path": "07_리사.jpg",
-    "title": "File:20240314 Lisa Manoban 12 (cropped).jpg"
+    "path": "13_리사.jpg",
+    "title": "File:Lisa at NYFW 2026 03.png"
   },
   "리즈": {
     "artist": "K-POPIT 케이팝잇",
-    "descurl": "https://commons.wikimedia.org/wiki/File:Liz_of_Ive_at_K-SWISS_Flagship_Store_Open_Event,_May_7,_2026_(1).png",
+    "descurl": "https://commons.wikimedia.org/wiki/File:Liz_of_Ive,_July_19,_2026_(1).png",
     "group": "아이브",
     "license": "CC BY 4.0",
-    "path": "31_리즈.jpg",
-    "title": "File:Liz of Ive at K-SWISS Flagship Store Open Event, May 7, 2026 (1).png"
+    "path": "19_리즈.jpg",
+    "title": "File:Liz of Ive, July 19, 2026 (1).png"
   },
   "모카": {
     "artist": "K-POPIT 케이팝잇",
@@ -63,37 +79,77 @@
     "path": "22_모카.jpg",
     "title": "File:ILLIT Moka at Canada Goose Photo Call.png"
   },
+  "미나": {
+    "artist": "Upload:  K-POPit 티비텐",
+    "descurl": "https://commons.wikimedia.org/wiki/File:260618_Myoi_Mina.png",
+    "group": "트와이스",
+    "license": "CC BY 4.0",
+    "path": "57_미나.jpg",
+    "title": "File:260618 Myoi Mina.png"
+  },
+  "미나미": {
+    "artist": "K-POPIT 케이팝잇",
+    "descurl": "https://commons.wikimedia.org/wiki/File:Minami_of_RESCENE_at_Incheon_Airport,_12_August_2026.png",
+    "group": "리센느",
+    "license": "CC BY 4.0",
+    "path": "08_미나미.jpg",
+    "title": "File:Minami of RESCENE at Incheon Airport, 12 August 2026.png"
+  },
+  "미연": {
+    "artist": "K-POPIT 케이팝잇",
+    "descurl": "https://commons.wikimedia.org/wiki/File:082726_Miyeon_at_The_Whoo_photocall_01.jpg",
+    "group": "아이들",
+    "license": "CC BY 4.0",
+    "path": "105_미연.jpg",
+    "title": "File:082726 Miyeon at The Whoo photocall 01.jpg"
+  },
+  "사쿠라": {
+    "artist": "티비텐 TV10",
+    "descurl": "https://commons.wikimedia.org/wiki/File:20260110_Le_Sserafim%27s_Sakura_Miyawaki_01.png",
+    "group": "르세라핌",
+    "license": "CC BY 4.0",
+    "path": "55_사쿠라.jpg",
+    "title": "File:20260110 Le Sserafim's Sakura Miyawaki 01.png"
+  },
   "설윤": {
-    "artist": "Marie Claire Korea",
-    "descurl": "https://commons.wikimedia.org/wiki/File:NMIXX%27s_Sullyoon_2023_03.jpg",
+    "artist": "K-POPIT 케이팝잇",
+    "descurl": "https://commons.wikimedia.org/wiki/File:05092026_NMIXX_SULLYOON_Seoul_Fashion_Week_4.jpg",
     "group": "엔믹스",
-    "license": "CC BY 3.0",
-    "path": "12_설윤.jpg",
-    "title": "File:NMIXX's Sullyoon 2023 03.jpg"
+    "license": "CC BY 4.0",
+    "path": "25_설윤.jpg",
+    "title": "File:05092026 NMIXX SULLYOON Seoul Fashion Week 4.jpg"
+  },
+  "소연": {
+    "artist": "K-POPIT 케이팝잇",
+    "descurl": "https://commons.wikimedia.org/wiki/File:06072026_SOYEON_I-DLE_SHOWCASE_1.png",
+    "group": "아이들",
+    "license": "CC BY 4.0",
+    "path": "106_소연.jpg",
+    "title": "File:06072026 SOYEON I-DLE SHOWCASE 1.png"
   },
   "슬기": {
-    "artist": "SeulRene 'IS' LOVE❤️",
-    "descurl": "https://commons.wikimedia.org/wiki/File:Kang_Seul-gi_at_a_fansigning_event_on_August_12,_2018_(2).jpg",
+    "artist": "티비텐",
+    "descurl": "https://commons.wikimedia.org/wiki/File:Kang_Seulgi_LONGCHAMP_2024.jpg",
     "group": "레드벨벳",
-    "license": "CC BY 4.0",
-    "path": "28_슬기.jpg",
-    "title": "File:Kang Seul-gi at a fansigning event on August 12, 2018 (2).jpg"
+    "license": "CC BY 3.0",
+    "path": "23_슬기.jpg",
+    "title": "File:Kang Seulgi LONGCHAMP 2024.jpg"
   },
   "아이린": {
-    "artist": "SeulRene 'IS' LOVE❤️",
-    "descurl": "https://commons.wikimedia.org/wiki/File:Irene_Bae_at_GMP-HND_Airport_on_January_28,_2019_(2).jpg",
+    "artist": "티비텐",
+    "descurl": "https://commons.wikimedia.org/wiki/File:250320_%EB%A0%88%EB%93%9C%EB%B2%A8%EB%B2%B3_Irene_UGG_Photo_Call.jpg",
     "group": "레드벨벳",
-    "license": "CC BY 4.0",
-    "path": "29_아이린.jpg",
-    "title": "File:Irene Bae at GMP-HND Airport on January 28, 2019 (2).jpg"
+    "license": "CC BY 3.0",
+    "path": "21_아이린.jpg",
+    "title": "File:250320 레드벨벳 Irene UGG Photo Call.jpg"
   },
   "안유진": {
     "artist": "K-POPIT 케이팝잇",
-    "descurl": "https://commons.wikimedia.org/wiki/File:20230918_An_Yu-jin_(%EC%95%88%EC%9C%A0%EC%A7%84).jpg",
+    "descurl": "https://commons.wikimedia.org/wiki/File:03102026_IVE_YUJIN_Airport_Departure_10.jpg",
     "group": "아이브",
-    "license": "CC BY 3.0",
-    "path": "08_안유진.jpg",
-    "title": "File:20230918 An Yu-jin (안유진).jpg"
+    "license": "CC BY 4.0",
+    "path": "10_안유진.jpg",
+    "title": "File:03102026 IVE YUJIN Airport Departure 10.jpg"
   },
   "여름": {
     "artist": "디스패치",
@@ -111,85 +167,117 @@
     "path": "18_연정.jpg",
     "title": "File:2018.09.09 우주소녀 '너에게 닿기를' '꿈꾸는 마음으로' - 렛츠런파크 코리안컵 (29) (cropped).jpg"
   },
+  "원이": {
+    "artist": "K-POPIT 케이팝잇",
+    "descurl": "https://commons.wikimedia.org/wiki/File:Woni_of_RESCENE_at_Incheon_Airport,_12_August_2026.png",
+    "group": "리센느",
+    "license": "CC BY 4.0",
+    "path": "01_원이.jpg",
+    "title": "File:Woni of RESCENE at Incheon Airport, 12 August 2026.png"
+  },
   "원희": {
-    "artist": "티비텐",
-    "descurl": "https://commons.wikimedia.org/wiki/File:%EC%9B%90%ED%9D%AC(%EC%95%84%EC%9D%BC%EB%A6%BF),_%EC%83%A4%EB%84%AC_2026_%EA%B3%B5%EB%B0%A9_%EC%BB%AC%EB%A0%89%EC%85%98_ILLIT_WONHEE_CHANEL_Photo_Call_(1).png",
+    "artist": "K-POPIT 케이팝잇",
+    "descurl": "https://commons.wikimedia.org/wiki/File:03102026_ILLIT_Wonhee_Airport_Departure_1.jpg",
     "group": "아일릿",
-    "license": "CC BY-SA 3.0",
-    "path": "06_원희.jpg",
-    "title": "File:원희(아일릿), 샤넬 2026 공방 컬렉션 ILLIT WONHEE CHANEL Photo Call (1).png"
+    "license": "CC BY 4.0",
+    "path": "15_원희.jpg",
+    "title": "File:03102026 ILLIT Wonhee Airport Departure 1.jpg"
+  },
+  "웬디": {
+    "artist": "TV10 / Ten Asia",
+    "descurl": "https://commons.wikimedia.org/wiki/File:052926_Wendy_at_a_Carlyn_photo_call_01.png",
+    "group": "레드벨벳",
+    "license": "CC BY 4.0",
+    "path": "36_웬디.jpg",
+    "title": "File:052926 Wendy at a Carlyn photo call 01.png"
   },
   "윈터": {
-    "artist": "snow plumflower",
-    "descurl": "https://commons.wikimedia.org/wiki/File:250315-16_aespa_Winter_01.jpg",
+    "artist": "K-POPIT 케이팝잇",
+    "descurl": "https://commons.wikimedia.org/wiki/File:31072026_WINTER_AESPA_AIRPORT_DEPARTURE_1.png",
     "group": "에스파",
-    "license": "CC BY-SA 2.0",
-    "path": "09_윈터.jpg",
-    "title": "File:250315-16 aespa Winter 01.jpg"
+    "license": "CC BY 4.0",
+    "path": "16_윈터.jpg",
+    "title": "File:31072026 WINTER AESPA AIRPORT DEPARTURE 1.png"
+  },
+  "유나": {
+    "artist": "SBS Radio 에라오",
+    "descurl": "https://commons.wikimedia.org/wiki/File:18052026_ITZY_YUNA_1.png",
+    "group": "ITZY",
+    "license": "CC BY 4.0",
+    "path": "32_유나.jpg",
+    "title": "File:18052026 ITZY YUNA 1.png"
   },
   "윤아": {
-    "artist": "K-POPIT 케이팝잇",
-    "descurl": "https://commons.wikimedia.org/wiki/File:20240719_YOONA_3rd_Blue_Dragon_Series_Awards.jpg",
+    "artist": "sublimitas viii",
+    "descurl": "https://commons.wikimedia.org/wiki/File:20260922_Yoona_(1).jpg",
     "group": "소녀시대",
-    "license": "CC BY 3.0",
-    "path": "25_윤아.jpg",
-    "title": "File:20240719 YOONA 3rd Blue Dragon Series Awards.jpg"
+    "license": "CC BY-SA 4.0",
+    "path": "18_윤아.jpg",
+    "title": "File:20260922 Yoona (1).jpg"
+  },
+  "이서": {
+    "artist": "K-POPIT 케이팝잇",
+    "descurl": "https://commons.wikimedia.org/wiki/File:29052026_IVE_LEESEO_CARLYN_PHOTO_CALL_1.png",
+    "group": "아이브",
+    "license": "CC BY 4.0",
+    "path": "48_이서.jpg",
+    "title": "File:29052026 IVE LEESEO CARLYN PHOTO CALL 1.png"
   },
   "이채영": {
-    "artist": "NINE STARS",
-    "descurl": "https://commons.wikimedia.org/wiki/File:190611_%EC%9D%B4%EC%B1%84%EC%98%81.jpg",
+    "artist": "Nagism",
+    "descurl": "https://commons.wikimedia.org/wiki/File:Lee_Chae-young_of_fromis_9_at_Tokyo_concert.jpg",
     "group": "프로미스나인",
-    "license": "CC BY 3.0",
-    "path": "27_이채영.jpg",
-    "title": "File:190611 이채영.jpg"
+    "license": "CC BY-SA 4.0",
+    "path": "26_이채영.jpg",
+    "title": "File:Lee Chae-young of fromis 9 at Tokyo concert.jpg"
   },
   "장원영": {
     "artist": "K-POPIT 케이팝잇",
-    "descurl": "https://commons.wikimedia.org/wiki/File:20231002_Jang_Won-young_(%EC%9E%A5%EC%9B%90%EC%98%81).jpg",
+    "descurl": "https://commons.wikimedia.org/wiki/File:Jang_Won-young_at_the_Rolarola_Photocall,_November_6,_2026_(1).png",
     "group": "아이브",
-    "license": "CC BY 3.0",
-    "path": "01_장원영.jpg",
-    "title": "File:20231002 Jang Won-young (장원영).jpg"
+    "license": "CC BY 4.0",
+    "path": "02_장원영.jpg",
+    "title": "File:Jang Won-young at the Rolarola Photocall, November 6, 2026 (1).png"
   },
   "정연": {
-    "artist": "mcjoun",
-    "descurl": "https://commons.wikimedia.org/wiki/File:170304_%EC%97%AC%EC%9D%98%EB%8F%84_%ED%8A%B8%EC%99%80%EC%9D%B4%EC%8A%A4_%ED%8C%AC%EC%8B%B8_(20).jpg",
+    "artist": "Upload:  K-POPit 티비텐",
+    "descurl": "https://commons.wikimedia.org/wiki/File:260619_Yoo_Jeongyeon.png",
     "group": "트와이스",
     "license": "CC BY 4.0",
-    "path": "19_정연.jpg",
-    "title": "File:170304 여의도 트와이스 팬싸 (20).jpg"
+    "path": "22_정연.jpg",
+    "title": "File:260619 Yoo Jeongyeon.png"
   },
   "정채연": {
-    "artist": "Michael Duangdara",
-    "descurl": "https://commons.wikimedia.org/wiki/File:Jung_Chae_Yeon_(%EC%A0%95%EC%B1%84%EC%97%B0)_2016.jpeg",
+    "artist": "TV10",
+    "descurl": "https://commons.wikimedia.org/wiki/File:Jung_Chae-yeon_in_November_2025.png",
     "group": "다이아",
-    "license": "CC BY-SA 3.0",
-    "path": "13_정채연.jpg",
-    "title": "File:Jung Chae Yeon (정채연) 2016.jpeg"
+    "license": "CC BY 4.0",
+    "path": "101_정채연.jpg",
+    "title": "File:Jung Chae-yeon in November 2025.png"
   },
   "제니": {
     "artist": "K-POPIT 케이팝잇",
-    "descurl": "https://commons.wikimedia.org/wiki/File:Kim_Jennie_(%EA%B9%80%EC%A0%9C%EB%8B%88)_07.png",
-    "group": "블랙핑크",
-    "license": "CC BY 3.0",
-    "path": "02_제니.jpg",
-    "title": "File:Kim Jennie (김제니) 07.png"
-  },
-  "조이": {
-    "artist": "Dispatch",
-    "descurl": "https://commons.wikimedia.org/wiki/File:20191002_%EC%A1%B0%EC%9D%B4_02.png",
-    "group": "레드벨벳",
-    "license": "CC BY 3.0",
-    "path": "14_조이.jpg",
-    "title": "File:20191002 조이 02.png"
-  },
-  "지수": {
-    "artist": "D4Cgrapher",
-    "descurl": "https://commons.wikimedia.org/wiki/File:170519_%EB%B8%94%EB%9E%99%ED%95%91%ED%81%AC_%EC%A7%80%EC%88%98_(4).jpg",
+    "descurl": "https://commons.wikimedia.org/wiki/File:26052026_BLACKPINK_JENNIE_CHANEL_Photo_Call_1.png",
     "group": "블랙핑크",
     "license": "CC BY 4.0",
-    "path": "11_지수.jpg",
-    "title": "File:170519 블랙핑크 지수 (4).jpg"
+    "path": "06_제니.jpg",
+    "title": "File:26052026 BLACKPINK JENNIE CHANEL Photo Call 1.png"
+  },
+  "조이": {
+    "artist": "K-POPIT 케이팝잇",
+    "descurl": "https://commons.wikimedia.org/wiki/File:07092026_RedVelvet_JOY_Dior_PhotoCall_1.jpg",
+    "group": "레드벨벳",
+    "license": "CC BY 4.0",
+    "path": "14_조이.jpg",
+    "title": "File:07092026 RedVelvet JOY Dior PhotoCall 1.jpg"
+  },
+  "지수": {
+    "artist": "티비텐 TV10",
+    "descurl": "https://commons.wikimedia.org/wiki/File:Jisoo_at_Boyfriend_on_Demand_press_conference_on_26022026_(1).png",
+    "group": "블랙핑크",
+    "license": "CC BY 4.0",
+    "path": "04_지수.jpg",
+    "title": "File:Jisoo at Boyfriend on Demand press conference on 26022026 (1).png"
   },
   "지원": {
     "artist": "mang2goon",
@@ -200,12 +288,20 @@
     "title": "File:Jeewon of Latency, 2026.jpg"
   },
   "지젤": {
-    "artist": "SBS Radio 에라오",
-    "descurl": "https://commons.wikimedia.org/wiki/File:%EC%A7%80%EC%A0%A4(GISELLE)_SBS_Radio.png",
+    "artist": "K-POPIT 케이팝잇",
+    "descurl": "https://commons.wikimedia.org/wiki/File:31072026_GISELLE_AESPA_AIRPORT_DEPARTURE_1.png",
     "group": "에스파",
-    "license": "CC BY 3.0",
-    "path": "30_지젤.jpg",
-    "title": "File:지젤(GISELLE) SBS Radio.png"
+    "license": "CC BY 4.0",
+    "path": "40_지젤.jpg",
+    "title": "File:31072026 GISELLE AESPA AIRPORT DEPARTURE 1.png"
+  },
+  "지효": {
+    "artist": "K-POPIT 케이팝잇",
+    "descurl": "https://commons.wikimedia.org/wiki/File:082726_Jihyo_at_The_Whoo_photocall_01.jpg",
+    "group": "트와이스",
+    "license": "CC BY 4.0",
+    "path": "34_지효.jpg",
+    "title": "File:082726 Jihyo at The Whoo photocall 01.jpg"
   },
   "최유정": {
     "artist": "뉴스인스타",
@@ -216,27 +312,51 @@
     "title": "File:190226 최유정.jpg"
   },
   "카리나": {
-    "artist": "10Asia",
-    "descurl": "https://commons.wikimedia.org/wiki/File:Aespa_Karina_2024_MMA.jpg",
+    "artist": "Asalover2004",
+    "descurl": "https://commons.wikimedia.org/wiki/File:Prada_Paragon_Singapore_-_Karina_(Aespa)_(D).jpg",
     "group": "에스파",
-    "license": "CC BY 3.0",
-    "path": "03_카리나.jpg",
-    "title": "File:Aespa Karina 2024 MMA.jpg"
+    "license": "CC BY-SA 4.0",
+    "path": "05_카리나.jpg",
+    "title": "File:Prada Paragon Singapore - Karina (Aespa) (D).jpg"
   },
   "카즈하": {
     "artist": "K-POPIT 케이팝잇",
-    "descurl": "https://commons.wikimedia.org/wiki/File:221127_Kazuha_(LE_SSERAFIM).jpg",
+    "descurl": "https://commons.wikimedia.org/wiki/File:04112026_Kazuha_pop-up_store_VIDIVICI_5.png",
     "group": "르세라핌",
-    "license": "CC BY 3.0",
-    "path": "24_카즈하.jpg",
-    "title": "File:221127 Kazuha (LE SSERAFIM).jpg"
+    "license": "CC BY 4.0",
+    "path": "30_카즈하.jpg",
+    "title": "File:04112026 Kazuha pop-up store VIDIVICI 5.png"
   },
   "태연": {
-    "artist": "Spes Sublimitas",
-    "descurl": "https://commons.wikimedia.org/wiki/File:Taeyeon_at_Incheon_Airport_on_24032025_(4).jpg",
+    "artist": "티비텐 TV10",
+    "descurl": "https://commons.wikimedia.org/wiki/File:Taeyeon_at_Gucci_PhotoCall_on_October_22,_2025.png",
     "group": "소녀시대",
-    "license": "CC BY 2.0",
-    "path": "16_태연.jpg",
-    "title": "File:Taeyeon at Incheon Airport on 24032025 (4).jpg"
+    "license": "CC BY 4.0",
+    "path": "17_태연.jpg",
+    "title": "File:Taeyeon at Gucci PhotoCall on October 22, 2025.png"
+  },
+  "해원": {
+    "artist": "Marie Claire Korea",
+    "descurl": "https://commons.wikimedia.org/wiki/File:092026_HAEWON_X_INNISFREE_X_MARIE_CLAIRE_KOREA_1.png",
+    "group": "엔믹스",
+    "license": "CC BY 4.0",
+    "path": "64_해원.jpg",
+    "title": "File:092026 HAEWON X INNISFREE X MARIE CLAIRE KOREA 1.png"
+  },
+  "허윤진": {
+    "artist": "티비텐",
+    "descurl": "https://commons.wikimedia.org/wiki/File:260110_Le_Sserafim%27s_Huh_Yunjin_at_GDA_2026_02.jpg",
+    "group": "르세라핌",
+    "license": "CC BY 4.0",
+    "path": "74_허윤진.jpg",
+    "title": "File:260110 Le Sserafim's Huh Yunjin at GDA 2026 02.jpg"
+  },
+  "화사": {
+    "artist": "K-POPIT 케이팝잇",
+    "descurl": "https://commons.wikimedia.org/wiki/File:100062026_HWASA_Airport_Departure_4.png",
+    "group": "마마무",
+    "license": "CC BY 4.0",
+    "path": "41_화사.jpg",
+    "title": "File:100062026 HWASA Airport Departure 4.png"
   }
 }
