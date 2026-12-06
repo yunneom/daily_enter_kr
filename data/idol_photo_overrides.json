@@ -1,28 +1,38 @@
 {
+  "1": {
+    "member": "원이",
+    "group": "리센느",
+    "file": "Woni of RESCENE at Incheon Airport, 12 August 2026.png"
+  },
   "2": {
     "member": "장원영",
     "group": "아이브",
-    "file": "20231002_Jang_Won-young_(장원영).jpg"
+    "file": "Jang Won-young at the Rolarola Photocall, November 6, 2026 (1).png"
   },
   "4": {
     "member": "지수",
     "group": "블랙핑크",
-    "file": "170519_블랙핑크_지수_(4).jpg"
+    "file": "Jisoo at Boyfriend on Demand press conference on 26022026 (1).png"
   },
   "5": {
     "member": "카리나",
     "group": "에스파",
-    "file": "Aespa Karina 2024 MMA.jpg"
+    "file": "Prada Paragon Singapore - Karina (Aespa) (D).jpg"
   },
   "6": {
     "member": "제니",
     "group": "블랙핑크",
-    "file": "Kim_Jennie_(김제니)_07.png"
+    "file": "26052026 BLACKPINK JENNIE CHANEL Photo Call 1.png"
+  },
+  "8": {
+    "member": "미나미",
+    "group": "리센느",
+    "file": "Minami of RESCENE at Incheon Airport, 12 August 2026.png"
   },
   "10": {
     "member": "안유진",
     "group": "아이브",
-    "file": "20230918_An_Yu-jin_(안유진).jpg"
+    "file": "03102026 IVE YUJIN Airport Departure 10.jpg"
   },
   "11": {
     "member": "로제",
@@ -32,67 +42,67 @@
   "13": {
     "member": "리사",
     "group": "블랙핑크",
-    "file": "20240314_Lisa_Manoban_12_(cropped).jpg"
+    "file": "Lisa at NYFW 2026 03.png"
   },
   "14": {
     "member": "조이",
     "group": "레드벨벳",
-    "file": "20191002_조이_02.png"
+    "file": "07092026 RedVelvet JOY Dior PhotoCall 1.jpg"
   },
   "15": {
     "member": "원희",
     "group": "아일릿",
-    "file": "원희(아일릿),_샤넬_2026_공방_컬렉션_ILLIT_WONHEE_CHANEL_Photo_Call_(1).png"
+    "file": "03102026 ILLIT Wonhee Airport Departure 1.jpg"
   },
   "16": {
     "member": "윈터",
     "group": "에스파",
-    "file": "250315-16 aespa Winter 01.jpg"
+    "file": "31072026 WINTER AESPA AIRPORT DEPARTURE 1.png"
   },
   "17": {
     "member": "태연",
     "group": "소녀시대",
-    "file": "Taeyeon_at_Incheon_Airport_on_24032025_(4).jpg"
+    "file": "Taeyeon at Gucci PhotoCall on October 22, 2025.png"
   },
   "18": {
     "member": "윤아",
     "group": "소녀시대",
-    "file": "20240719_YOONA_3rd_Blue_Dragon_Series_Awards.jpg"
+    "file": "20260922 Yoona (1).jpg"
   },
   "19": {
     "member": "리즈",
     "group": "아이브",
-    "file": "Liz_of_Ive_at_K-SWISS_Flagship_Store_Open_Event,_May_7,_2026_(1).png"
+    "file": "Liz of Ive, July 19, 2026 (1).png"
   },
   "20": {
     "member": "나연",
     "group": "트와이스",
-    "file": "20250417_Im_Nayeon_02.jpg"
+    "file": "18092026 NAYEON Rocca PhotoCall 4.jpg"
   },
   "21": {
     "member": "아이린",
     "group": "레드벨벳",
-    "file": "Irene_Bae_at_GMP-HND_Airport_on_January_28,_2019_(2).jpg"
+    "file": "250320 레드벨벳 Irene UGG Photo Call.jpg"
   },
   "22": {
     "member": "정연",
     "group": "트와이스",
-    "file": "170304_여의도_트와이스_팬싸_(20).jpg"
+    "file": "260619 Yoo Jeongyeon.png"
   },
   "23": {
     "member": "슬기",
     "group": "레드벨벳",
-    "file": "Kang_Seul-gi_at_a_fansigning_event_on_August_12,_2018_(2).jpg"
+    "file": "Kang Seulgi LONGCHAMP 2024.jpg"
   },
   "25": {
     "member": "설윤",
     "group": "엔믹스",
-    "file": "NMIXX's Sullyoon 2023 03.jpg"
+    "file": "05092026 NMIXX SULLYOON Seoul Fashion Week 4.jpg"
   },
   "26": {
     "member": "이채영",
     "group": "프로미스나인",
-    "file": "190611_이채영.jpg"
+    "file": "Lee Chae-young of fromis 9 at Tokyo concert.jpg"
   },
   "28": {
     "member": "모카",
@@ -102,37 +112,92 @@
   "29": {
     "member": "레이",
     "group": "아이브",
-    "file": "Rei_of_Ive_at_the_Valentino_event,_March_20,_2026_(1).png"
+    "file": "29092026 IVE REI rom'u PhotoCall 1.jpg"
   },
   "30": {
     "member": "카즈하",
     "group": "르세라핌",
-    "file": "221127_Kazuha_(LE_SSERAFIM).jpg"
+    "file": "04112026 Kazuha pop-up store VIDIVICI 5.png"
+  },
+  "32": {
+    "member": "유나",
+    "group": "ITZY",
+    "file": "18052026 ITZY YUNA 1.png"
+  },
+  "34": {
+    "member": "지효",
+    "group": "트와이스",
+    "file": "082726 Jihyo at The Whoo photocall 01.jpg"
+  },
+  "36": {
+    "member": "웬디",
+    "group": "레드벨벳",
+    "file": "052926 Wendy at a Carlyn photo call 01.png"
   },
   "38": {
     "member": "김채원",
     "group": "르세라핌",
-    "file": "240329_Kim_Chae-won_(2).jpg"
+    "file": "16012026 Chaewon The 40th Golden Disc Awards 1.jpg"
   },
   "40": {
     "member": "지젤",
     "group": "에스파",
-    "file": "지젤(GISELLE)_SBS_Radio.png"
+    "file": "31072026 GISELLE AESPA AIRPORT DEPARTURE 1.png"
+  },
+  "41": {
+    "member": "화사",
+    "group": "마마무",
+    "file": "100062026 HWASA Airport Departure 4.png"
   },
   "43": {
     "member": "닝닝",
     "group": "에스파",
-    "file": "Aespa_Ningning_2024_MMA.jpg"
+    "file": "03112026 Aespa NingNing Airport Departure 2.png"
+  },
+  "45": {
+    "member": "가을",
+    "group": "아이브",
+    "file": "Gaeul of Ive at Senka Pop-up Event, May 19, 2026 (1).png"
+  },
+  "46": {
+    "member": "다현",
+    "group": "트와이스",
+    "file": "260618 Kim Dahyun.png"
   },
   "47": {
     "member": "최유정",
     "group": "위키미키",
     "file": "190226_최유정.jpg"
   },
+  "48": {
+    "member": "이서",
+    "group": "아이브",
+    "file": "29052026 IVE LEESEO CARLYN PHOTO CALL 1.png"
+  },
+  "55": {
+    "member": "사쿠라",
+    "group": "르세라핌",
+    "file": "20260110 Le Sserafim's Sakura Miyawaki 01.png"
+  },
+  "57": {
+    "member": "미나",
+    "group": "트와이스",
+    "file": "260618 Myoi Mina.png"
+  },
+  "64": {
+    "member": "해원",
+    "group": "엔믹스",
+    "file": "092026 HAEWON X INNISFREE X MARIE CLAIRE KOREA 1.png"
+  },
+  "74": {
+    "member": "허윤진",
+    "group": "르세라핌",
+    "file": "260110 Le Sserafim's Huh Yunjin at GDA 2026 02.jpg"
+  },
   "101": {
     "member": "정채연",
     "group": "다이아",
-    "file": "Jung_Chae_Yeon_(정채연)_2016.jpeg"
+    "file": "Jung Chae-yeon in November 2025.png"
   },
   "102": {
     "member": "연정",
@@ -148,5 +213,15 @@
     "member": "여름",
     "group": "우주소녀",
     "file": "190324 우주소녀 여름 (2).jpg"
+  },
+  "105": {
+    "member": "미연",
+    "group": "아이들",
+    "file": "082726 Miyeon at The Whoo photocall 01.jpg"
+  },
+  "106": {
+    "member": "소연",
+    "group": "아이들",
+    "file": "06072026 SOYEON I-DLE SHOWCASE 1.png"
   }
 }
