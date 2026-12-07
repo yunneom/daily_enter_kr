@@ -1202,3 +1202,108 @@ def make_grade_card(out: Path) -> Path:
     out.parent.mkdir(parents=True, exist_ok=True)
     img.save(out, quality=92)
     return out
+
+
+# ── 피드 그리드 통일 커버 (2026-12-07, @dailycheck.kr 벤치마크) ─────────────
+# 프로필 그리드는 릴스를 3:4(1080x1440, 세로 중앙)로 잘라 보여준다. 포맷마다 첫 프레임이
+# 제각각이면 그리드가 산만해 프로필 방문자가 팔로우하지 않는다. 모든 릴스에 같은 틀의
+# 커버를 붙인다: 꽉 찬 사진/배경 + 하단 어두운 그라데이션 + 굵은 흰 2줄 헤드라인 +
+# 작은 브랜드 태그 + 좌상단 시리즈 칩. 글씨는 전부 3:4 안전영역(y 240~1680) 안에 둔다.
+COVER_SAFE_TOP, COVER_SAFE_BOT = 240, 1680
+SERIES_COLORS = {
+    "VS": (226, 54, 92), "딱 한 명": (37, 99, 235), "퀴즈": (234, 140, 8),
+    "만원 조합": (22, 163, 74), "랭킹": (147, 51, 234),
+}
+
+
+def _top_bias_crop(im: Image.Image, tw: int, th: int, bias: float = 0.18) -> Image.Image:
+    """cover 크롭이되 세로는 위쪽으로 치우쳐(얼굴 보존) 자른다."""
+    sw, sh = im.size
+    s = max(tw / sw, th / sh)
+    im = im.resize((max(tw, int(sw * s + 0.5)), max(th, int(sh * s + 0.5))), Image.LANCZOS)
+    x = (im.width - tw) // 2
+    y = int((im.height - th) * bias)
+    return im.crop((x, y, x + tw, y + th))
+
+
+def make_feed_cover(out: Path, headline: List[str], series: str,
+                    photos: Optional[List[str]] = None, bg_path: Optional[str] = None,
+                    names: Optional[List[str]] = None) -> Path:
+    """릴스 커버(1080x1920). photos 1~3장이면 세로 분할 꽉 채움, 없으면 bg_path, 둘 다 없으면 그라데이션.
+
+    names 를 주면 각 사진 칸 하단(헤드라인 위)에 이름 라벨. 사진엔 필터를 넣지 않는다.
+    """
+    W, H = CANVAS
+    img = _vgrad(CANVAS, (40, 30, 60), (12, 10, 20))
+    photos = [p for p in (photos or []) if p and Path(p).exists()]
+    # 사진 영역은 3:4 크롭 안에서 얼굴이 보이도록 y=COVER_SAFE_TOP 부터 채운다
+    if photos:
+        n = len(photos)
+        gap = 6
+        cw = (W - gap * (n - 1)) // n
+        for i, p in enumerate(photos):
+            try:
+                tile = _top_bias_crop(Image.open(p).convert("RGB"), cw, H - COVER_SAFE_TOP + 40)
+                img.paste(tile, (i * (cw + gap), COVER_SAFE_TOP - 40))
+            except Exception:
+                pass
+        ImageDraw.Draw(img).rectangle([0, 0, W, COVER_SAFE_TOP - 40], fill=(12, 10, 20))
+    elif bg_path and Path(bg_path).exists():
+        try:
+            img = _cover_crop(Image.open(bg_path).convert("RGB"), W, H)
+        except Exception:
+            pass
+    img = img.convert("RGBA")
+    # 하단 그라데이션 (헤드라인 가독)
+    grad = Image.new("L", (1, H), 0)
+    g0 = 980
+    for y in range(H):
+        grad.putpixel((0, y), 0 if y < g0 else min(235, int((y - g0) / (COVER_SAFE_BOT - g0) * 235)))
+    shade = Image.new("RGBA", (W, H), (8, 6, 14, 255))
+    shade.putalpha(grad.resize((W, H)))
+    img.alpha_composite(shade)
+    draw = ImageDraw.Draw(img)
+
+    # 시리즈 칩 (좌상단, 안전영역 안)
+    col = SERIES_COLORS.get(series, (226, 54, 92))
+    f_chip = _font("Bold", 46)
+    cw_ = draw.textlength(series, font=f_chip)
+    cx0, cy0 = 44, COVER_SAFE_TOP + 30
+    draw.rounded_rectangle([cx0, cy0, cx0 + cw_ + 56, cy0 + 82], radius=41, fill=col)
+    draw.text((cx0 + 28, cy0 + 12), series, font=f_chip, fill=(255, 255, 255))
+
+    # 사진별 이름 라벨
+    if photos and names:
+        n = len(photos)
+        cw = (W - 6 * (n - 1)) // n
+        f_nm = _font("Bold", 52 if n <= 2 else 44)
+        for i, nm in enumerate(names[:n]):
+            tw = draw.textlength(nm, font=f_nm)
+            x = i * (cw + 6) + (cw - tw) / 2
+            draw.text((x, 1170), nm, font=f_nm, fill=(255, 255, 255),
+                      stroke_width=4, stroke_fill=(10, 8, 16))
+    if series == "VS" and len(photos) == 2:
+        f_vs = _font("Bold", 120)
+        vw = draw.textlength("VS", font=f_vs)
+        _vs_fancy_text(img, ((W - vw) / 2, 700), "VS", f_vs,
+                       fill_stops=[(255, 255, 255), (255, 226, 140), (255, 170, 60)],
+                       stroke=7, stroke_col=(30, 6, 12), glow_col=(255, 220, 160), glow_r=14)
+        draw = ImageDraw.Draw(img)
+
+    # 브랜드 태그 + 2줄 헤드라인 (dailycheck 식: 하단, 굵게, 좌측 정렬)
+    lines = [l for l in headline if l][:2]
+    f_h = _font("Bold", 84)
+    for ln in lines:
+        while draw.textlength(ln, font=f_h) > W - 100 and f_h.size > 56:
+            f_h = _font("Bold", f_h.size - 4)
+    lh = int(f_h.size * 1.22)
+    y = COVER_SAFE_BOT - 60 - lh * len(lines)
+    f_tag = _font("SemiBold", 30)
+    draw.ellipse([52, y - 44, 66, y - 30], fill=col)
+    draw.text((76, y - 54), handle_tag().lstrip("@"), font=f_tag, fill=(235, 235, 240))
+    for ln in lines:
+        draw.text((50, y), ln, font=f_h, fill=(255, 255, 255), stroke_width=2, stroke_fill=(10, 8, 16))
+        y += lh
+    out.parent.mkdir(parents=True, exist_ok=True)
+    img.convert("RGB").save(out, quality=92)
+    return out

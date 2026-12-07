@@ -294,6 +294,23 @@ def _pick_bgm(style: str = None, topic_id: str = None):
     return chosen
 
 
+def _feed_cover(local_jpg: Path, topic: dict) -> Path:
+    """그리드 통일 커버(2026-12-07, dailycheck 벤치마크) — 실패 시 카드 원본."""
+    try:
+        from PIL import Image, ImageEnhance, ImageFilter
+        from make_engagement_cards import make_feed_cover
+        # 카드 자체는 글씨가 많아 커버 헤드라인과 겹친다 → 흐리고 어둡게 해 색감만 배경으로.
+        bg = local_jpg.with_name(local_jpg.stem + "_coverbg.jpg")
+        im = Image.open(local_jpg).convert("RGB").filter(ImageFilter.GaussianBlur(22))
+        ImageEnhance.Brightness(im).enhance(0.55).save(bg, quality=88)
+        return make_feed_cover(local_jpg.with_name(local_jpg.stem + "_cover.jpg"),
+                               [topic["title"], "각 포지션 1명씩, 합 1만원"], "만원 조합",
+                               bg_path=str(bg))
+    except Exception as e:
+        print(f"⚠️ 커버 생성 실패(카드 원본 사용): {e}")
+        return local_jpg
+
+
 def build_and_upload(topic_id: str, topic: dict, seed: int = 0) -> tuple:
     """주제 빌드 → mp4(Reels) + jpg(cover) Cloudinary 업로드 → (video_url, cover_url).
 
@@ -366,7 +383,7 @@ def build_and_upload(topic_id: str, topic: dict, seed: int = 0) -> tuple:
             motion='kenburns_in',
         )
         video_url = upload_video(local_mp4)
-        cover_url = upload_image(local_jpg)
+        cover_url = upload_image(_feed_cover(local_jpg, topic))
         return video_url, cover_url
 
     # ─── message: 육성/권위/전환 텍스트 카드 (3-1-2-1 보강) ───
@@ -389,7 +406,7 @@ def build_and_upload(topic_id: str, topic: dict, seed: int = 0) -> tuple:
         make_motion_video(image_path=local_jpg, output_path=local_mp4,
                           duration=REEL_SECONDS, bgm_path=bgm, motion='kenburns_in')
         video_url = upload_video(local_mp4)
-        cover_url = upload_image(local_jpg)
+        cover_url = upload_image(_feed_cover(local_jpg, topic))
         return video_url, cover_url
 
     # ─── soccer_squad: 5컬럼 × 3로우 + 절차적 캐릭터 헤드 + 미니 포메이션 ───
@@ -410,7 +427,7 @@ def build_and_upload(topic_id: str, topic: dict, seed: int = 0) -> tuple:
             motion='kenburns_in',
         )
         video_url = upload_video(local_mp4)
-        cover_url = upload_image(local_jpg)
+        cover_url = upload_image(_feed_cover(local_jpg, topic))
         return video_url, cover_url
 
     # ─── brand_chart: 외부 출처(한국기업평판연구소) JSON → TOP30 차트 ───
@@ -426,7 +443,7 @@ def build_and_upload(topic_id: str, topic: dict, seed: int = 0) -> tuple:
             durations=[REEL_SECONDS], bgm_path=bgm,
         )
         video_url = upload_video(local_mp4)
-        cover_url = upload_image(local_jpg)
+        cover_url = upload_image(_feed_cover(local_jpg, topic))
         return video_url, cover_url
 
     # ─── slot_machine: 3열 다른 방향 스크롤 mp4 + 빨강 PICK zone ───
@@ -463,7 +480,7 @@ def build_and_upload(topic_id: str, topic: dict, seed: int = 0) -> tuple:
             motion='kenburns_in',
         )
         video_url = upload_video(local_mp4)
-        cover_url = upload_image(local_jpg)
+        cover_url = upload_image(_feed_cover(local_jpg, topic))
         return video_url, cover_url
 
     # col_pools 있으면 seed 로 멤버 라인업 회전, 없으면 고정 cells.
@@ -502,7 +519,7 @@ def build_and_upload(topic_id: str, topic: dict, seed: int = 0) -> tuple:
             motion='kenburns_in',
         )
     video_url = upload_video(local_mp4)
-    cover_url = upload_image(local_jpg)
+    cover_url = upload_image(_feed_cover(local_jpg, topic))
     return video_url, cover_url
 
 

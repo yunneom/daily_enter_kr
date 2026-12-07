@@ -72,7 +72,7 @@ _NEXT_TEASER = {
 def _follow_loop(date) -> str:
     """캡션 말미 공통 팔로우 루프 — 예고 + 저장 프레임."""
     teaser = _NEXT_TEASER.get(date.weekday(), "")
-    lines = ["🔔 일·월·수·금 18:00 만원 조합 · 화·목 딱 한 명 · 수·토 VS · 금 퀴즈"]
+    lines = ["🔔 화·목 딱 한 명 · 수·토 VS · 금 퀴즈 · 일·목 만원 조합"]
     if teaser:
         lines.append(f"⏭ {teaser}")
     lines.append("🔖 저장해두면 다음 편 나왔을 때 비교하기 편해요")
@@ -213,16 +213,23 @@ def _post_carousel(jpgs, caption, first_comment, topic_id, title, style, dry, me
 
 
 def _post_reel(mp4, caption, first_comment, topic_id, title, style, dry,
-               yt_title=None, meta=None):
+               yt_title=None, meta=None, cover=None):
+    """cover: 그리드 통일 커버 jpg (make_feed_cover). 업로드 실패 시 첫 프레임으로 폴백."""
     if dry:
-        print(f"🔍 dry-run — 영상 렌더 완료: {mp4}, 게시 생략")
+        print(f"🔍 dry-run — 영상 렌더 완료: {mp4}" + (f", 커버: {cover}" if cover else "") + ", 게시 생략")
         return 0
-    from post_instagram import upload_video
+    from post_instagram import upload_video, upload_image
     pub = _publisher()
     if pub is None:
         return 1
     video_url = upload_video(Path(mp4))
-    media_id = pub.post_reel(video_url, caption)
+    cover_url = None
+    if cover:
+        try:
+            cover_url = upload_image(Path(cover))
+        except Exception as e:
+            print(f"⚠️ 커버 업로드 실패(첫 프레임 사용): {e}")
+    media_id = pub.post_reel(video_url, caption, cover_url=cover_url)
     print(f"✅ Reels 게시 완료: {media_id}")
     _comment(pub, media_id, first_comment)
     youtube_id = None
@@ -237,6 +244,27 @@ def _post_reel(mp4, caption, first_comment, topic_id, title, style, dry,
         print(f"⚠️ YT 업로드 실패(비치명): {e}")
     _record(topic_id, title, style, media_id, youtube_id=youtube_id, meta=meta)
     return 0
+
+
+def _split_q(q: str):
+    """질문을 커버 2줄로: 쉼표 기준 (없으면 통째 1줄)."""
+    a, _, b = q.partition(",")
+    return [a.strip() + ("," if b else ""), b.strip()] if b else [q.strip()]
+
+
+def _cover(out_dir, headline, series, photos=None, bg=None, names=None):
+    from make_engagement_cards import make_feed_cover
+    try:
+        return make_feed_cover(Path(out_dir) / "cover.jpg", headline, series,
+                               photos=photos, bg_path=str(bg) if bg else None, names=names)
+    except Exception as e:  # 커버는 부가 — 실패해도 게시는 진행
+        print(f"⚠️ 커버 생성 실패(비치명): {e}")
+        return None
+
+
+def _quiz_bg():
+    return _cloud_bg("manwon/vs_bg/studio_neon", "c_fill,w_1080,h_1920,q_88",
+                     VS_CACHE / "studio_neon.jpg")
 
 
 def _comment(pub, media_id, text):
@@ -755,9 +783,11 @@ def run_quiz(date, dry):
                "몇 개 맞혔는지 댓글로 (0~5) — 5개면 고인물 인정 👑\n"
                "출처: 공식 프로필 · 한국기업평판연구소\n\n"
                f"{_follow_loop(date)}\n\n{HASHTAGS}")
+    cov = _cover(out, ["걸그룹 상식 등급전", "5문항, 몇 개 맞힐까?"], "퀴즈", bg=_quiz_bg())
     return _post_reel(mp4, caption, "몇 개 맞혔어요? 0~5 댓글로!",
                       topic_id, f"상식 등급전 {date.isoformat()}", "eng_quiz", dry,
-                      yt_title=f"걸그룹 상식 등급전 — 너 얼마나 아는데? #{date.strftime('%m%d')}")
+                      yt_title=f"걸그룹 상식 등급전 — 너 얼마나 아는데? #{date.strftime('%m%d')}",
+                      cover=cov)
 
 
 # ─────────────────────────── 7b) 이모지로 걸그룹 맞히기 (퀴즈 릴스, 시즌제) ──
@@ -833,10 +863,11 @@ def run_emoji_quiz(date, dry):
     caption = (f"이모지로 걸그룹 맞히기 Part {part} 🧩 {len(qs)}문항, 문항당 3초!\n"
                f"몇 개 맞혔는지 댓글로 (0~{len(qs)}) — 전부 맞히면 찐팬 인정 👑\n\n"
                f"{_follow_loop(date)}\n\n{HASHTAGS} #이모지퀴즈 #걸그룹퀴즈")
+    cov = _cover(out, ["이모지로 걸그룹 맞히기", f"Part {part}, 찐팬 테스트"], "퀴즈", bg=_quiz_bg())
     return _post_reel(mp4, caption, f"몇 개 맞혔어요? 0~{len(qs)} 댓글로! 🧩",
                       topic_id, f"이모지 퀴즈 Part {part}", "eng_emoji_quiz", dry,
                       yt_title=f"이모지로 걸그룹 맞히기 Part {part} — 찐팬 테스트",
-                      meta={"groups": [q[1][q[2]] for q in qs], "part": part})
+                      meta={"groups": [q[1][q[2]] for q in qs], "part": part}, cover=cov)
 
 
 def run_friday(date, dry):
@@ -1051,10 +1082,15 @@ def run_pick3(date, dry):
                "👥 친구 태그해서 누구 픽이 맞는지 대결\n\n"
                f"{_follow_loop(date)}\n\n{HASHTAGS} #밸런스게임 #걸그룹조합"
                + (f"\n\n{credit}" if credit else ""))
+    if style == "scene":
+        cov = _cover(out, _split_q(scenario["q"]), "딱 한 명", bg=scene)
+    else:
+        cov = _cover(out, _split_q(scenario["q"]), "딱 한 명",
+                     photos=[c["photo_path"] for c in cards], names=names)
     return _post_reel(mp4, caption, "A · B · C 중 당신의 선택은? 이유도 같이!",
                       topic_id, f"딱 한 명 3지선다 {date.isoformat()}", "eng_pick3", dry,
                       yt_title=f"{scenario['q']} #걸그룹 #밸런스게임",
-                      meta={"q": scenario["q"], "members": names, "style": style})
+                      meta={"q": scenario["q"], "members": names, "style": style}, cover=cov)
 
 
 # ──────────────────────── 10) 시즌 1:1 VS 대결 (2026-12, 크리스마스 시즌) ──
@@ -1145,10 +1181,13 @@ def run_vs(date, dry):
                "1 or 2 댓글로 — 이유도 같이!\n👥 친구 태그해서 누구 편인지 대결\n\n"
                f"{_follow_loop(date)}\n\n{HASHTAGS} {sea.get('tags', '#VS #밸런스게임')}"
                + (f"\n\n{attr}" if attr else "") + "\n배경 이미지: AI 생성")
+    cov = _cover(out, _split_q(q["q"]), "VS", photos=[L["photo_path"], R["photo_path"]],
+                 names=names)
     return _post_reel(mp4, caption, f"1 or 2? 이유도 댓글로! {emoji}",
                       topic_id, title, "eng_vs", dry,
                       yt_title=f"{title} {q['q']} #걸그룹",
-                      meta={"q": q["q"], "members": names, "season": sea["id"], "n": n})
+                      meta={"q": q["q"], "members": names, "season": sea["id"], "n": n},
+                      cover=cov)
 
 
 # ──────────────────────────────────────────────────────────── main ──
