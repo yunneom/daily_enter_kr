@@ -2,39 +2,6 @@
   "version": 1,
   "entries": [
     {
-      "posted_at": "2026-08-09T11:12:28.476450+09:00",
-      "topic_id": "girlgroup_allstar_photo_10k",
-      "title": "만원으로 걸그룹 올스타 만들기",
-      "style": "emblem",
-      "seed": 2442,
-      "ig_media_id": "18093240281637001",
-      "youtube_id": "GfAGxMIRXRs",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
-      "posted_at": "2026-08-09T13:59:11.122334+09:00",
-      "topic_id": "girlgroup_4gen_tier1_10k",
-      "title": "만원으로 4세대 걸그룹 1티어편",
-      "style": "emblem",
-      "seed": 2444,
-      "ig_media_id": "18090726527428114",
-      "youtube_id": "YDAF0JaofKA",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
-      "posted_at": "2026-08-09T18:36:37.580071+09:00",
-      "topic_id": "girlgroup_5gen_tier1_10k",
-      "title": "만원으로 5세대 걸그룹 1티어편",
-      "style": "emblem",
-      "seed": 2449,
-      "ig_media_id": "18165158188413940",
-      "youtube_id": "GqyHtI7nHu0",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
       "posted_at": "2026-08-10T11:18:20.206493+09:00",
       "topic_id": "slot_girlgroup_5x3",
       "title": "🎰 슬롯머신 걸그룹 조합",
@@ -1783,6 +1750,17 @@
       "seed": 3760,
       "ig_media_id": "18475473961142354",
       "youtube_id": "auArkFqpO6g",
+      "threads_id": null,
+      "bgm": "daily_enter_theme_a.mp3"
+    },
+    {
+      "posted_at": "2026-12-07T21:18:15.061917+09:00",
+      "topic_id": "girlgroup_4gen_tier1_10k",
+      "title": "만원으로 4세대 걸그룹 1티어편",
+      "style": "emblem",
+      "seed": 3772,
+      "ig_media_id": "18104758202644909",
+      "youtube_id": "zOqsjkYc8ag",
       "threads_id": null,
       "bgm": "daily_enter_theme_a.mp3"
     }
