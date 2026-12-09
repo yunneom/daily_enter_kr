@@ -2,56 +2,6 @@
   "version": 1,
   "entries": [
     {
-      "posted_at": "2026-08-10T19:14:32.319779+09:00",
-      "topic_id": "girlgroup_5gen_tier1_10k",
-      "title": "만원으로 5세대 걸그룹 1티어편",
-      "style": "emblem",
-      "seed": 2461,
-      "ig_media_id": "18002683118988242",
-      "youtube_id": "el3h-XId0Po",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
-      "posted_at": "2026-08-11T11:11:51.309015+09:00",
-      "topic_id": "girlgroup_4gen_tier3_10k",
-      "title": "만원으로 4세대 걸그룹 3티어편",
-      "style": "emblem",
-      "seed": 2464,
-      "ig_media_id": "18106716158131187",
-      "youtube_id": "l6ndcEfvXo4",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
-      "posted_at": "2026-08-11T13:00:09.142788+09:00",
-      "topic_id": "eng_balance_2026-08-11",
-      "title": "밸런스게임 2026-08-11",
-      "style": "eng_balance",
-      "seed": null,
-      "ig_media_id": "17934837303359851",
-      "youtube_id": null,
-      "threads_id": null,
-      "bgm": null,
-      "meta": {
-        "q_idx": [
-          15,
-          36
-        ]
-      }
-    },
-    {
-      "posted_at": "2026-08-11T14:01:51.886426+09:00",
-      "topic_id": "girlgroup_5gen_tier1_10k",
-      "title": "만원으로 5세대 걸그룹 1티어편",
-      "style": "emblem",
-      "seed": 2467,
-      "ig_media_id": "18044364884807249",
-      "youtube_id": "HHEGivAdbVM",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
       "posted_at": "2026-08-11T18:57:21.902596+09:00",
       "topic_id": "slot_girlgroup_5x3",
       "title": "🎰 슬롯머신 걸그룹 조합",
@@ -1760,6 +1710,26 @@
           "리아"
         ],
         "style": "scene"
+      }
+    },
+    {
+      "posted_at": "2026-12-09T15:34:04.893407+09:00",
+      "topic_id": "eng_vs_2026-12-09",
+      "title": "크리스마스 VS 02",
+      "style": "eng_vs",
+      "seed": null,
+      "ig_media_id": "18115064948236279",
+      "youtube_id": "0kUwNX9pv64",
+      "threads_id": null,
+      "bgm": null,
+      "meta": {
+        "q": "연말 카운트다운 무대, 누구 무대 볼래?",
+        "members": [
+          "유나",
+          "이서"
+        ],
+        "season": "xmas2026",
+        "n": 2
       }
     }
   ]
