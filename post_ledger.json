@@ -2,61 +2,6 @@
   "version": 1,
   "entries": [
     {
-      "posted_at": "2026-08-11T18:57:21.902596+09:00",
-      "topic_id": "slot_girlgroup_5x3",
-      "title": "🎰 슬롯머신 걸그룹 조합",
-      "style": "slot_machine",
-      "seed": 2471,
-      "ig_media_id": "17901161385483652",
-      "youtube_id": "aJUHFoH-rsQ",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
-      "posted_at": "2026-08-12T11:29:05.508723+09:00",
-      "topic_id": "girlgroup_4gen_tier2_10k",
-      "title": "만원으로 4세대 걸그룹 2티어편",
-      "style": "emblem",
-      "seed": 2475,
-      "ig_media_id": "18103557812465662",
-      "youtube_id": "Q6URECMDJbY",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
-      "posted_at": "2026-08-12T13:22:23.937391+09:00",
-      "topic_id": "eng_pause_2026-08-12",
-      "title": "퍼즈 챌린지 2026-08-12",
-      "style": "eng_pause",
-      "seed": null,
-      "ig_media_id": "18001134263993242",
-      "youtube_id": "JGmBqKMfHyo",
-      "threads_id": null,
-      "bgm": null
-    },
-    {
-      "posted_at": "2026-08-12T14:28:44.555546+09:00",
-      "topic_id": "girlgroup_allstar_photo_10k",
-      "title": "만원으로 걸그룹 올스타 만들기",
-      "style": "emblem",
-      "seed": 2478,
-      "ig_media_id": "17937222159094647",
-      "youtube_id": "HzgDHYYw4c0",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
-      "posted_at": "2026-08-12T18:59:01.950128+09:00",
-      "topic_id": "girlgroup_4gen_tier3_10k",
-      "title": "만원으로 4세대 걸그룹 3티어편",
-      "style": "emblem",
-      "seed": 2482,
-      "ig_media_id": "18121814029868904",
-      "youtube_id": "KzuvurTM6IE",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
       "posted_at": "2026-08-13T11:30:25.321391+09:00",
       "topic_id": "girlgroup_4gen_tier1_10k",
       "title": "만원으로 4세대 걸그룹 1티어편",
@@ -1730,6 +1675,26 @@
         ],
         "season": "xmas2026",
         "n": 2
+      }
+    },
+    {
+      "posted_at": "2026-12-10T19:17:08.470123+09:00",
+      "topic_id": "eng_pick3_2026-12-10",
+      "title": "딱 한 명 3지선다 2026-12-10",
+      "style": "eng_pick3",
+      "seed": null,
+      "ig_media_id": "18134211502853105",
+      "youtube_id": "WuaHGJI8ye0",
+      "threads_id": null,
+      "bgm": null,
+      "meta": {
+        "q": "장기자랑 무대에 딱 한 명과 같이 설 수 있다면?",
+        "members": [
+          "유나",
+          "유빈",
+          "안나"
+        ],
+        "style": "scene"
       }
     }
   ]
