@@ -2,58 +2,6 @@
   "version": 1,
   "entries": [
     {
-      "posted_at": "2026-08-13T11:30:25.321391+09:00",
-      "topic_id": "girlgroup_4gen_tier1_10k",
-      "title": "만원으로 4세대 걸그룹 1티어편",
-      "style": "emblem",
-      "seed": 2486,
-      "ig_media_id": "18114113059946027",
-      "youtube_id": "f4suh7y2G24",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
-      "posted_at": "2026-08-13T13:25:55.532252+09:00",
-      "topic_id": "eng_chemi_w202633",
-      "title": "케미 듀오 투표 2026-W33",
-      "style": "eng_chemi",
-      "seed": null,
-      "ig_media_id": "18611498839050916",
-      "youtube_id": null,
-      "threads_id": null,
-      "bgm": null,
-      "meta": {
-        "duos": [
-          "1. 에스파 윈터·카리나",
-          "2. 레드벨벳 조이·아이린",
-          "3. 르세라핌 김채원·카즈하",
-          "4. 트와이스 정연·나연"
-        ]
-      }
-    },
-    {
-      "posted_at": "2026-08-13T14:29:51.693448+09:00",
-      "topic_id": "slot_girlgroup_5x3",
-      "title": "🎰 슬롯머신 걸그룹 조합",
-      "style": "slot_machine",
-      "seed": 2489,
-      "ig_media_id": "18141348907560940",
-      "youtube_id": "MyCVBu6kQ5g",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
-      "posted_at": "2026-08-13T19:00:56.221251+09:00",
-      "topic_id": "girlgroup_4gen_tier2_10k",
-      "title": "만원으로 4세대 걸그룹 2티어편",
-      "style": "emblem",
-      "seed": 2493,
-      "ig_media_id": "17975309712105464",
-      "youtube_id": "FO5t4uNBvnM",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
       "posted_at": "2026-08-14T11:27:38.308798+09:00",
       "topic_id": "girlgroup_5gen_tier1_10k",
       "title": "만원으로 5세대 걸그룹 1티어편",
@@ -1707,6 +1655,28 @@
       "youtube_id": "Iy_pqtkMm9E",
       "threads_id": null,
       "bgm": "daily_enter_theme_a.mp3"
+    },
+    {
+      "posted_at": "2026-12-11T20:29:51.028470+09:00",
+      "topic_id": "eng_emoji_quiz_2026-12-11",
+      "title": "이모지 퀴즈 Part 4",
+      "style": "eng_emoji_quiz",
+      "seed": null,
+      "ig_media_id": "17892972783478693",
+      "youtube_id": "04VDcDqQUL8",
+      "threads_id": null,
+      "bgm": null,
+      "meta": {
+        "groups": [
+          "BABYMONSTER",
+          "fromis_9",
+          "KIIIKIII",
+          "ITZY",
+          "NMIXX",
+          "Candy Shop"
+        ],
+        "part": 4
+      }
     }
   ]
 }
