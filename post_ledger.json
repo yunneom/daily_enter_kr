@@ -2,56 +2,6 @@
   "version": 1,
   "entries": [
     {
-      "posted_at": "2026-08-14T11:27:38.308798+09:00",
-      "topic_id": "girlgroup_5gen_tier1_10k",
-      "title": "만원으로 5세대 걸그룹 1티어편",
-      "style": "emblem",
-      "seed": 2497,
-      "ig_media_id": "17902795731334275",
-      "youtube_id": "Mu5p-Ux-bGA",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
-      "posted_at": "2026-08-14T13:22:21.736944+09:00",
-      "topic_id": "eng_balance_2026-08-14",
-      "title": "밸런스게임 2026-08-14",
-      "style": "eng_balance",
-      "seed": null,
-      "ig_media_id": "18110841565953780",
-      "youtube_id": null,
-      "threads_id": null,
-      "bgm": null,
-      "meta": {
-        "q_idx": [
-          18,
-          7
-        ]
-      }
-    },
-    {
-      "posted_at": "2026-08-14T14:28:34.160826+09:00",
-      "topic_id": "girlgroup_4gen_tier3_10k",
-      "title": "만원으로 4세대 걸그룹 3티어편",
-      "style": "emblem",
-      "seed": 2500,
-      "ig_media_id": "17967748593132914",
-      "youtube_id": "HDke9lDBiUU",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
-      "posted_at": "2026-08-14T19:05:15.219168+09:00",
-      "topic_id": "girlgroup_4gen_tier2_10k",
-      "title": "만원으로 4세대 걸그룹 2티어편",
-      "style": "emblem",
-      "seed": 2505,
-      "ig_media_id": "17943064941281245",
-      "youtube_id": "rVK5q-7vIS8",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
       "posted_at": "2026-08-15T10:39:02.468941+09:00",
       "topic_id": "slot_girlgroup_5x3",
       "title": "🎰 슬롯머신 걸그룹 조합",
@@ -1676,6 +1626,26 @@
           "Candy Shop"
         ],
         "part": 4
+      }
+    },
+    {
+      "posted_at": "2026-12-12T20:47:48.914014+09:00",
+      "topic_id": "eng_vs_2026-12-12",
+      "title": "크리스마스 VS 03",
+      "style": "eng_vs",
+      "seed": null,
+      "ig_media_id": "18085083659741639",
+      "youtube_id": "7VVnMG7AYHU",
+      "threads_id": null,
+      "bgm": null,
+      "meta": {
+        "q": "산타 대신 선물 배달, 누구한테 맡길래?",
+        "members": [
+          "슬기",
+          "지수"
+        ],
+        "season": "xmas2026",
+        "n": 3
       }
     }
   ]
