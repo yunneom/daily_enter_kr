@@ -2,61 +2,6 @@
   "version": 1,
   "entries": [
     {
-      "posted_at": "2026-08-15T10:39:02.468941+09:00",
-      "topic_id": "slot_girlgroup_5x3",
-      "title": "🎰 슬롯머신 걸그룹 조합",
-      "style": "slot_machine",
-      "seed": 2507,
-      "ig_media_id": "17895286392584529",
-      "youtube_id": "e5pc6SPWehk",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
-      "posted_at": "2026-08-15T12:12:18.688584+09:00",
-      "topic_id": "eng_pause_2026-08-15",
-      "title": "퍼즈 챌린지 2026-08-15",
-      "style": "eng_pause",
-      "seed": null,
-      "ig_media_id": "18337568941248952",
-      "youtube_id": "h_1XGf1kNgI",
-      "threads_id": null,
-      "bgm": null
-    },
-    {
-      "posted_at": "2026-08-15T12:13:25.487715+09:00",
-      "topic_id": "eng_brandrep_2026년6월",
-      "title": "브랜드평판 TOP10 2026년6월",
-      "style": "eng_brandrep",
-      "seed": null,
-      "ig_media_id": "17955450426233664",
-      "youtube_id": "gQ3iopiPSNo",
-      "threads_id": null,
-      "bgm": null
-    },
-    {
-      "posted_at": "2026-08-15T13:24:05.952536+09:00",
-      "topic_id": "girlgroup_4gen_tier1_10k",
-      "title": "만원으로 4세대 걸그룹 1티어편",
-      "style": "emblem",
-      "seed": 2510,
-      "ig_media_id": "18338416444250061",
-      "youtube_id": "NKMHD2Ed0R0",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
-      "posted_at": "2026-08-15T18:22:38.362029+09:00",
-      "topic_id": "girlgroup_5gen_tier1_10k",
-      "title": "만원으로 5세대 걸그룹 1티어편",
-      "style": "emblem",
-      "seed": 2515,
-      "ig_media_id": "18093959729429189",
-      "youtube_id": "74RScP2rGHA",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
       "posted_at": "2026-08-16T10:46:08.043341+09:00",
       "topic_id": "girlgroup_4gen_tier3_10k",
       "title": "만원으로 4세대 걸그룹 3티어편",
@@ -1647,6 +1592,17 @@
         "season": "xmas2026",
         "n": 3
       }
+    },
+    {
+      "posted_at": "2026-12-14T02:01:26.181163+09:00",
+      "topic_id": "girlgroup_yg_10k",
+      "title": "만원으로 YG 걸그룹 만들기",
+      "style": "emblem",
+      "seed": 3829,
+      "ig_media_id": "18084355301401001",
+      "youtube_id": "CHyFuHn9IyU",
+      "threads_id": null,
+      "bgm": "daily_enter_theme_a.mp3"
     }
   ]
 }
