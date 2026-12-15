@@ -58,14 +58,14 @@ HASHTAGS = _rotating_hashtags()
 # "팔로우할 이유 = 다음 걸 볼 이유" — 편성표를 예고로 노출해 시리즈성을 만든다.
 # 2026-09 편성 축소 후: 월·수·금 18:00 만원 조합(매트릭스) / 금 11:30 상식 등급전 /
 # 매월 1일 컴백 캘린더 · 2일 신인 랭킹 · 15일 브랜드평판.
-_NEXT_TEASER = {
-    0: "수요일 18:00 만원 조합 새 편",       # 월
-    1: "내일 18:00 만원 조합 새 편",         # 화
-    2: "금요일 12:00 걸그룹 퀴즈 · 18:00 새 편",  # 수
-    3: "내일 12:00 걸그룹 퀴즈",             # 목
-    4: "일요일 18:00 만원 조합 새 편",       # 금
-    5: "내일 18:00 만원 조합 새 편",         # 토
-    6: "내일 18:00 만원 조합 새 편",         # 일
+_NEXT_TEASER = {  # 2026-12-07 편성: 화·목 딱 한 명 / 수·토 VS / 금 퀴즈 / 일·목 만원 조합
+    0: "내일 12:00 딱 한 명",                 # 월
+    1: "내일 12:00 걸그룹 VS",                # 화
+    2: "내일 12:00 딱 한 명 · 18:00 만원 조합",  # 수
+    3: "내일 12:00 걸그룹 퀴즈",              # 목
+    4: "내일 12:00 걸그룹 VS",                # 금
+    5: "내일 18:00 만원 조합",                # 토
+    6: "화요일 12:00 딱 한 명",               # 일
 }
 
 
@@ -244,6 +244,17 @@ def _post_reel(mp4, caption, first_comment, topic_id, title, style, dry,
         print(f"⚠️ YT 업로드 실패(비치명): {e}")
     _record(topic_id, title, style, media_id, youtube_id=youtube_id, meta=meta)
     return 0
+
+
+def _song_bits(members):
+    """[(멤버, 그룹)] → (캡션 추천곡 줄, 해시태그 문자열). 실패해도 게시는 진행."""
+    try:
+        from song_tags import caption_and_tags
+        line, tags = caption_and_tags(members)
+        return (f"\n{line}" if line else ""), (" " + " ".join(tags) if tags else "")
+    except Exception as e:
+        print(f"⚠️ 추천곡 태그 실패(비치명): {e}")
+        return "", ""
 
 
 def _split_q(q: str):
@@ -1077,10 +1088,12 @@ def run_pick3(date, dry):
                             duration=12.0, bgm_path=_bgm(date), motion="static")
     names = [c["name"] for c in cards]
     listing = " / ".join(f"{c['label']}. {c['name']}({c['group']})" for c in cards)
+    song_line, song_tags = _song_bits([(c["name"], c["group"]) for c in cards])
     caption = (f"{scenario['q']}\n{listing}\n\n"
                "A · B · C 중 하나 + 이유를 댓글로!\n"
-               "👥 친구 태그해서 누구 픽이 맞는지 대결\n\n"
-               f"{_follow_loop(date)}\n\n{HASHTAGS} #밸런스게임 #걸그룹조합"
+               "👥 친구 태그해서 누구 픽이 맞는지 대결"
+               f"{song_line}\n\n"
+               f"{_follow_loop(date)}\n\n{HASHTAGS} #밸런스게임 #걸그룹조합{song_tags}"
                + (f"\n\n{credit}" if credit else ""))
     if style == "scene":
         cov = _cover(out, _split_q(scenario["q"]), "딱 한 명", bg=scene)
@@ -1177,9 +1190,11 @@ def run_vs(date, dry):
     names = [L["name"], R["name"]]
     attr = _attribution(names)
     emoji = sea.get("emoji", "⚡")
+    song_line, song_tags = _song_bits([(L["name"], L["group"]), (R["name"], R["group"])])
     caption = (f"{title} {emoji} {q['q']}\n1. {L['name']}({L['group']}) vs 2. {R['name']}({R['group']})\n\n"
-               "1 or 2 댓글로 — 이유도 같이!\n👥 친구 태그해서 누구 편인지 대결\n\n"
-               f"{_follow_loop(date)}\n\n{HASHTAGS} {sea.get('tags', '#VS #밸런스게임')}"
+               "1 or 2 댓글로 — 이유도 같이!\n👥 친구 태그해서 누구 편인지 대결"
+               f"{song_line}\n\n"
+               f"{_follow_loop(date)}\n\n{HASHTAGS} {sea.get('tags', '#VS #밸런스게임')}{song_tags}"
                + (f"\n\n{attr}" if attr else "") + "\n배경 이미지: AI 생성")
     cov = _cover(out, _split_q(q["q"]), "VS", photos=[L["photo_path"], R["photo_path"]],
                  names=names)
