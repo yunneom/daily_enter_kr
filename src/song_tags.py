@@ -72,6 +72,9 @@ def caption_and_tags(members: Iterable[Tuple[str, str]], max_tags: int = 8) -> T
         hot = f" (차트 {rank}위🔥)" if rank else ""
         parts.append(f"{artist} '{title}'{hot}")
         t = _tag(title)
+        # 'With'·'Motto' 같은 짧은 영어 일반 단어 태그는 엉뚱한 피드로 새므로 뺀다.
+        if t.isascii() and len(t) <= 7:
+            t = ""
         if t and t not in tags:
             tags.append(t)
     line = ("🎧 같이 들을 곡: " + " · ".join(parts)) if parts else ""

@@ -1,0 +1,337 @@
+{
+  "_comment": "게시 아이돌 맞춤 추천곡(캡션 텍스트·해시태그 전용, 오디오 아님 — src/song_tags.py). 2026-12-15 조사: 그룹 최신 타이틀·멤버 솔로(2025~26)는 공식/기사 출처 확인값, chart 는 멜론 TOP100 실시간. 신뢰도 낮은 다이아·시그니처 제외. 월 1회 갱신.",
+  "updated": "2026-12-15",
+  "groups": {
+    "아이브": {
+      "title": "Looks Can Kill",
+      "date": "2026-10-26",
+      "status": "active",
+      "source": "https://sports.khan.co.kr/en/article/202610221830007"
+    },
+    "블랙핑크": {
+      "title": "GO",
+      "date": "2026-02-27",
+      "status": "active",
+      "source": "https://mobile.newsis.com/view/NISX20260227_0003528826"
+    },
+    "에스파": {
+      "title": "LEMONADE",
+      "date": "2026-05-29",
+      "status": "active",
+      "source": "https://mobile.newsis.com/view/NISX20260529_0003648620"
+    },
+    "리센느": {
+      "title": "With",
+      "date": "2026-11-03",
+      "status": "active",
+      "source": "https://isplus.com/article/view/isp202611030170"
+    },
+    "아일릿": {
+      "title": "체포하겠어",
+      "date": "2026-10-26",
+      "status": "active",
+      "source": "https://www.osen.co.kr/article/G1112898140"
+    },
+    "르세라핌": {
+      "title": "Made My Night",
+      "date": "2026-09-11",
+      "status": "active",
+      "source": "https://www.osen.co.kr/article/G1112873740"
+    },
+    "엔믹스": {
+      "title": "Birthday Wish",
+      "date": "2026-10-19",
+      "status": "active",
+      "source": "https://www.soompi.com/article/1871958wpp/?p=1871958"
+    },
+    "레드벨벳": {
+      "title": "Surfin' Boy",
+      "date": "2026-08-03",
+      "status": "active",
+      "source": "https://www.mydaily.co.kr/page/view/2026080315264347393"
+    },
+    "소녀시대": {
+      "title": "FOREVER 1",
+      "date": "2022-08-05",
+      "status": "inactive",
+      "source": "https://www.wkorea.com/2022/07/27/%EC%86%8C%EB%85%80%EC%8B%9C%EB%8C%80-%EC%BB%B4%EB%B0%B1-%ED%83%80%EC%9D%B4%ED%8B%80%EA%B3%A1%EC%9D%80-forever-1"
+    },
+    "트와이스": {
+      "title": "ME+YOU",
+      "date": "2025-10-10",
+      "status": "active",
+      "source": "https://www.soompi.com/article/1785730wpp/watch-twice-announces-special-album-ten-the-story-goes-on-to-celebrate-10th-anniversary"
+    },
+    "ITZY": {
+      "title": "Motto",
+      "date": "2026-05-18",
+      "status": "active",
+      "source": "https://itzy.jype.com/discography/heecdbgx"
+    },
+    "마마무": {
+      "title": "4 Flowers",
+      "date": "2026-06-04",
+      "status": "active",
+      "source": "https://www.soompi.com/article/1838654wpp/mamamo"
+    },
+    "아이들": {
+      "title": "Gimme Dat Love",
+      "date": "2026-07-06",
+      "status": "active",
+      "source": "https://news.tf.co.kr/read/ogmeta/2340288.htm"
+    },
+    "프로미스나인": {
+      "title": "Vitamin ME",
+      "date": "2026-07-21",
+      "status": "active",
+      "source": "https://www.tenasia.co.kr/article/2026070817134"
+    },
+    "우주소녀": {
+      "title": "Bloom hour",
+      "date": "2026-02-25",
+      "status": "active",
+      "source": "https://mobile.newsis.com/view/NISX20260223_0003521872"
+    },
+    "위키미키": {
+      "title": "CoinciDestiny",
+      "date": "2024-06-12",
+      "status": "inactive",
+      "source": "https://www.nme.com/news/music/weki-meki-coincidestiny-single-release-disband-3763509"
+    },
+    "키키": {
+      "title": "Pop Off Pop Off",
+      "date": "2026-08-10",
+      "status": "active",
+      "source": "https://www.soompi.com/article/1855650wpp/?p=1855650"
+    },
+    "하츠투하츠": {
+      "title": "ICONIC HEART (Korean Ver.)",
+      "date": "2026-10-05",
+      "status": "active",
+      "source": "https://www.soompi.com/article/1875421wpp/hearts2hearts-drops-teaser-for-korean-version-of-iconic-heart"
+    },
+    "베이비몬스터": {
+      "title": "DESERVE",
+      "date": "2026-10-23",
+      "status": "active",
+      "source": "https://www.koreatimes.co.kr/entertainment/k-pop/20261023/babymonster-unveils-emotional-pop-ballad-deserve-ahead-of-weekend-tv-performances"
+    },
+    "미야오": {
+      "title": "GO HARD",
+      "date": "2026-10-12",
+      "status": "active",
+      "source": "https://www.soompi.com/article/1874791wpp/update-meovv-stars-in-teasers-for-new-single-album-go-hard"
+    },
+    "이즈나": {
+      "title": "METRONOME",
+      "date": "2026-06-08",
+      "status": "active",
+      "source": "https://www.osen.co.kr/article/G1112816570"
+    },
+    "키스오브라이프": {
+      "title": "SWEAT",
+      "date": "2026-08-04",
+      "status": "active",
+      "source": "https://www.koreajoongangdaily.com/entertainment/this-is-only-the-beginning-kiss-of-life-turns-blood-sweat-and-tears-into-scorching-summer-fun/12804547"
+    },
+    "오마이걸": {
+      "title": "Classified",
+      "date": "2024-08-26",
+      "status": "inactive",
+      "source": "https://www.mt.co.kr/entertainment/2024/08/27/2024082715117230116"
+    },
+    "에이핑크": {
+      "title": "Love Me More",
+      "date": "2026-01-05",
+      "status": "active",
+      "source": "https://www.heraldk.com/article/2026010522515002062"
+    },
+    "케플러": {
+      "title": "KILLA (Face the other me)",
+      "date": "2026-03-31",
+      "status": "active",
+      "source": "https://www.soompi.com/article/1823628wpp"
+    },
+    "스테이씨": {
+      "title": "2 L0VE",
+      "date": "2026-06-16",
+      "status": "active",
+      "source": "https://www.soompi.com/article/1844841wpp/stayc-announces-june-comeback-date-with-1st-teaser-for-2love-0"
+    },
+    "뉴진스": {
+      "title": "How Sweet",
+      "date": "2024-05-24",
+      "status": "inactive",
+      "source": "https://en.wikipedia.org/wiki/NewJeans_discography"
+    }
+  },
+  "solos": {
+    "제니": {
+      "group": "블랙핑크",
+      "title": "FALLEN ANGEL",
+      "date": "2026-08-28",
+      "source": "https://sports.khan.co.kr/en/article/202608281349007"
+    },
+    "로제": {
+      "group": "블랙핑크",
+      "title": "new trick",
+      "date": "2026-09-18",
+      "source": "https://www.vogue.co.kr/2026/09/11/%eb%a1%9c%ec%a0%9c-%ec%8b%a0%ea%b3%a1-%eb%89%b4-%ed%8a%b8%eb%a6%ad-%eb%8b%a8%eb%8f%85-%ec%9d%b8%ed%84%b0%eb%b7%b0/"
+    },
+    "리사": {
+      "group": "블랙핑크",
+      "title": "Christmas Came Early",
+      "date": "2026-12-04",
+      "source": "https://www.tenasia.co.kr/article/2026120400804"
+    },
+    "지수": {
+      "group": "블랙핑크",
+      "title": "ADDICTED",
+      "date": "2026-10-30",
+      "source": "https://www.mydaily.co.kr/page/view/2026110309401629320"
+    },
+    "나연": {
+      "group": "트와이스",
+      "title": "BABY ANGEL",
+      "date": "2026-11-20",
+      "source": "https://www.segye.com/newsView/20261120509304"
+    },
+    "지효": {
+      "group": "트와이스",
+      "title": "on my way",
+      "date": "2026-12-07",
+      "source": "https://enews.imbc.com/News/ViewAmp/527501"
+    },
+    "태연": {
+      "group": "소녀시대",
+      "title": "Unspecial",
+      "date": "2026-11-30",
+      "source": "https://osen.co.kr/article/G1112916849"
+    },
+    "화사": {
+      "group": "마마무",
+      "title": "So Cute",
+      "date": "2026-04-09",
+      "source": "https://mobile.newsis.com/view/NISX20260409_0003583824"
+    },
+    "소연": {
+      "group": "아이들",
+      "title": "퇴사할게여 (Narr. 기안84)",
+      "date": "2026-09-07",
+      "source": "https://koreatimes.co.kr/entertainment/k-pop/20260907/i-dles-soyeon-unveils-new-solo-project-with-tales-of-resignations-and-romance"
+    },
+    "유나": {
+      "group": "ITZY",
+      "title": "Ice Cream",
+      "date": "2026-03-23",
+      "source": "https://itzy.jype.com/discography/g6o15aea"
+    }
+  },
+  "chart": {
+    "name": "Melon TOP100 (real-time, 24h+1h)",
+    "week_or_date": "2026-12-15 (page fetched today; exact hour not shown)",
+    "source": "https://www.melon.com/chart/index.htm",
+    "top": [
+      {
+        "rank": 1,
+        "title": "꿈꾸던 어른이 되었나요?",
+        "artist": "머무르"
+      },
+      {
+        "rank": 2,
+        "title": "연애의 조건 (Love Options)",
+        "artist": "베스티"
+      },
+      {
+        "rank": 3,
+        "title": "체포하겠어",
+        "artist": "아일릿(ILLIT)"
+      },
+      {
+        "rank": 4,
+        "title": "NEON",
+        "artist": "A2O, A2O LITE"
+      },
+      {
+        "rank": 5,
+        "title": "With",
+        "artist": "RESCENE (리센느)"
+      },
+      {
+        "rank": 6,
+        "title": "LOVE ATTACK",
+        "artist": "RESCENE (리센느)"
+      },
+      {
+        "rank": 7,
+        "title": "생각을 멈추다 보면",
+        "artist": "최유리"
+      },
+      {
+        "rank": 8,
+        "title": "퇴사할게여 (Narr. 기안84)",
+        "artist": "소연 (SOYEON)"
+      },
+      {
+        "rank": 9,
+        "title": "백화요란 (Inside Out)",
+        "artist": "RESCENE (리센느)"
+      },
+      {
+        "rank": 10,
+        "title": "Deja Vu",
+        "artist": "RESCENE (리센느)"
+      },
+      {
+        "rank": 11,
+        "title": "Love is Blind (Feat. Jung Kook of BTS)",
+        "artist": "코드 쿤스트 (CODE KUNST), 정국"
+      },
+      {
+        "rank": 12,
+        "title": "갑자기",
+        "artist": "아이오아이 (I.O.I)"
+      },
+      {
+        "rank": 13,
+        "title": "Drowning",
+        "artist": "WOODZ"
+      },
+      {
+        "rank": 14,
+        "title": "Pretty Girl",
+        "artist": "RESCENE (리센느)"
+      },
+      {
+        "rank": 15,
+        "title": "외사랑 (feat. 최유리)",
+        "artist": "진영 (GOT7)"
+      },
+      {
+        "rank": 16,
+        "title": "REDRED",
+        "artist": "CORTIS (코르티스)"
+      },
+      {
+        "rank": 17,
+        "title": "Looks Can Kill",
+        "artist": "IVE (아이브)"
+      },
+      {
+        "rank": 18,
+        "title": "기립 (GiiiRIP)",
+        "artist": "BIGBANG (빅뱅)"
+      },
+      {
+        "rank": 19,
+        "title": "BAD",
+        "artist": "ATEEZ(에이티즈)"
+      },
+      {
+        "rank": 20,
+        "title": "만찬가",
+        "artist": "태연 (TAEYEON)"
+      }
+    ]
+  }
+}
