@@ -2,28 +2,6 @@
   "version": 1,
   "entries": [
     {
-      "posted_at": "2026-08-19T12:31:02.610213+09:00",
-      "topic_id": "eng_pause_2026-08-19",
-      "title": "퍼즈 챌린지 2026-08-19",
-      "style": "eng_pause",
-      "seed": null,
-      "ig_media_id": "18128213056674567",
-      "youtube_id": "sYfFfgXmFNo",
-      "threads_id": null,
-      "bgm": null
-    },
-    {
-      "posted_at": "2026-08-19T13:32:28.323753+09:00",
-      "topic_id": "girlgroup_4gen_tier3_10k",
-      "title": "만원으로 4세대 걸그룹 3티어편",
-      "style": "emblem",
-      "seed": 2554,
-      "ig_media_id": "18085985993658644",
-      "youtube_id": "JP2CXT0B9xA",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
       "posted_at": "2026-08-19T18:38:12.235482+09:00",
       "topic_id": "girlgroup_4gen_tier2_10k",
       "title": "만원으로 4세대 걸그룹 2티어편",
@@ -1505,6 +1483,17 @@
         ],
         "style": "photo"
       }
+    },
+    {
+      "posted_at": "2026-12-17T18:16:47.549534+09:00",
+      "topic_id": "girlgroup_jyp_10k",
+      "title": "만원으로 JYP 걸그룹 만들기",
+      "style": "emblem",
+      "seed": 3879,
+      "ig_media_id": "18128599709292575",
+      "youtube_id": "qMWZWIzNSv0",
+      "threads_id": null,
+      "bgm": "daily_enter_theme_a.mp3"
     }
   ]
 }
