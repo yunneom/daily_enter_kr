@@ -2,67 +2,6 @@
   "version": 1,
   "entries": [
     {
-      "posted_at": "2026-08-18T10:39:31.378408+09:00",
-      "topic_id": "girlgroup_4gen_tier1_10k",
-      "title": "만원으로 4세대 걸그룹 1티어편",
-      "style": "emblem",
-      "seed": 2540,
-      "ig_media_id": "18109088843091428",
-      "youtube_id": "VAJct9ajuvk",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
-      "posted_at": "2026-08-18T12:22:23.791222+09:00",
-      "topic_id": "eng_balance_2026-08-18",
-      "title": "밸런스게임 2026-08-18",
-      "style": "eng_balance",
-      "seed": null,
-      "ig_media_id": "18110955326099003",
-      "youtube_id": null,
-      "threads_id": null,
-      "bgm": null,
-      "meta": {
-        "q_idx": [
-          25,
-          10
-        ]
-      }
-    },
-    {
-      "posted_at": "2026-08-18T13:29:21.286229+09:00",
-      "topic_id": "slot_girlgroup_5x3",
-      "title": "🎰 슬롯머신 걸그룹 조합",
-      "style": "slot_machine",
-      "seed": 2543,
-      "ig_media_id": "17976700878088143",
-      "youtube_id": "1L9GQDGLCBQ",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
-      "posted_at": "2026-08-18T18:29:09.464776+09:00",
-      "topic_id": "girlgroup_4gen_tier3_10k",
-      "title": "만원으로 4세대 걸그룹 3티어편",
-      "style": "emblem",
-      "seed": 2548,
-      "ig_media_id": "18048112715800799",
-      "youtube_id": "q89Rymj5XIY",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
-      "posted_at": "2026-08-19T10:41:28.216606+09:00",
-      "topic_id": "girlgroup_5gen_tier1_10k",
-      "title": "만원으로 5세대 걸그룹 1티어편",
-      "style": "emblem",
-      "seed": 2551,
-      "ig_media_id": "17903804103515017",
-      "youtube_id": "0N-5ag0WOIk",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
       "posted_at": "2026-08-19T12:31:02.610213+09:00",
       "topic_id": "eng_pause_2026-08-19",
       "title": "퍼즈 챌린지 2026-08-19",
@@ -1545,6 +1484,26 @@
         ],
         "season": "xmas2026",
         "n": 4
+      }
+    },
+    {
+      "posted_at": "2026-12-17T12:02:10.558762+09:00",
+      "topic_id": "eng_pick3_2026-12-17",
+      "title": "딱 한 명 3지선다 2026-12-17",
+      "style": "eng_pick3",
+      "seed": null,
+      "ig_media_id": "18170577487545066",
+      "youtube_id": "H8eLvc0v_-s",
+      "threads_id": null,
+      "bgm": null,
+      "meta": {
+        "q": "무인도에 딱 한 명만 데려갈 수 있다면?",
+        "members": [
+          "웬디",
+          "지원",
+          "미나"
+        ],
+        "style": "photo"
       }
     }
   ]
