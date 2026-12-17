@@ -65,7 +65,7 @@ _NEXT_TEASER = {  # 2026-12-07 편성: 화·목 딱 한 명 / 수·토 VS / 금 
     3: "내일 12:00 걸그룹 퀴즈",              # 목
     4: "내일 12:00 걸그룹 VS",                # 금
     5: "내일 18:00 만원 조합",                # 토
-    6: "내일 12:00 멈춰 게임",                # 일
+    6: "내일 12:00 멈춰서 티켓팅",            # 일
 }
 
 
@@ -1264,13 +1264,81 @@ def run_stopball(date, dry):
                       meta={"q": topic["q"], "members": names}, cover=cov)
 
 
+def _adult_groups_with_photo(on_date):
+    """그룹 단체사진 캐시가 있고, 로스터상 현 멤버 전원 생일 확인 + 만 18세 이상인 그룹."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from warm_group_photo_cache import load_group_cache, group_cached_photo
+    ros = json.loads((ROOT / "data" / "group_rosters.json").read_text(encoding="utf-8"))["groups"]
+    ok = []
+    for g_kr in sorted(load_group_cache()):
+        rec = next((r for k, r in ros.items() if g_kr == k or g_kr in r.get("aliases_of_group", [])), None)
+        if not rec or not group_cached_photo(g_kr):
+            continue
+        bd = rec.get("birthdays") or {}
+        mem = rec.get("members") or []
+        if not mem or any(m not in bd for m in mem):
+            continue
+        def age(b):
+            y, mo, dd = map(int, b.split("-"))
+            return on_date.year - y - ((on_date.month, on_date.day) < (mo, dd))
+        if all(age(bd[m]) >= 18 for m in mem):
+            ok.append(g_kr)
+    return ok
+
+
+def run_ticketing(date, dry):
+    """「멈춰서 티켓팅」 — STOP THE PITCH 레퍼런스. 공이 좌석 링 사다리를 한 번 빠르게 지나가고
+    멈춘 프레임에 결과("VIP 1열 성공!")가 크게 뜬다. 무대 화면 = 성인 그룹 커먼즈 단체사진."""
+    topic_id = f"eng_ticketing_{date.isoformat()}"
+    if not dry and _already_posted(topic_id):
+        print("✅ 오늘 티켓팅 게임 이미 게시 — skip")
+        return 0
+    from make_stopball import make_ticketing_video
+    from warm_group_photo_cache import group_cached_photo
+    import post_ledger
+    groups = _adult_groups_with_photo(date)
+    if not groups:
+        raise PhotoCoverageError("[ticketing] 성인 확인된 그룹 단체사진 없음")
+    past = [e for e in post_ledger.load_ledger().get("entries", [])
+            if (e.get("topic_id") or "").startswith("eng_ticketing_")]
+    group = groups[len(past) % len(groups)]
+    rec = group_cached_photo(group)
+    out = OUT / f"ticketing_{date.isoformat()}"
+    bg = _quiz_bg()
+    mp4 = make_ticketing_video(group, rec["path"], out / "ticketing.mp4",
+                               bg_path=str(bg) if bg else None, bgm_path=_bgm(date),
+                               seed=int(date.strftime("%Y%m%d")))
+    credit = (f"사진: {rec.get('artist', '')} / {rec.get('license', '')} (Wikimedia Commons) · "
+              "배경: AI 생성")
+    song_line = ""
+    try:
+        from song_tags import _load, _tag
+        sg = (_load().get("groups") or {}).get(group) or {}
+        if sg.get("title"):
+            song_line = f"\n🎧 {group} 최신곡 '{sg['title']}' 들으면서 재도전!"
+    except Exception:
+        pass
+    caption = (f"🎫 멈춰서 티켓팅 — {group} 콘서트 1열 잡을 수 있어?\n"
+               "공이 링 안에 있을 때 영상을 멈추면 그 좌석 당첨! 위로 갈수록 빨라져요.\n"
+               "결과 캡처해서 댓글로 인증 · 티켓팅 메이트 태그 👥"
+               f"{song_line}\n\n"
+               f"{_follow_loop(date)}\n\n{HASHTAGS} #티켓팅 #멈춰챌린지 #{group} #{group}콘서트"
+               f"\n\n{credit}")
+    cov = _cover(out, ["멈춰서 티켓팅!", f"{group} 콘서트 1열 잡을 수 있어?"], "멈춰 게임",
+                 photos=[rec["path"]])
+    return _post_reel(mp4, caption, "몇 열 잡았어요? 결과 캡처 인증! 🎫",
+                      topic_id, f"멈춰서 티켓팅 {group}", "eng_ticketing", dry,
+                      yt_title=f"멈춰서 티켓팅! {group} 콘서트 1열 잡을 수 있어? #shorts",
+                      meta={"group": group}, cover=cov)
+
+
 # ──────────────────────────────────────────────────────────── main ──
 FORMATS = {
     "balance": run_balance, "pause": run_pause, "unit": run_unit,
     "chemi": run_chemi, "chemi_result": run_chemi_result, "brandrep": run_brandrep,
     "quiz": run_quiz, "calendar": run_calendar, "rookie": run_rookie,
     "emoji_quiz": run_emoji_quiz, "friday": run_friday, "bingo": run_bingo,
-    "pick3": run_pick3, "vs": run_vs, "stopball": run_stopball,
+    "pick3": run_pick3, "vs": run_vs, "stopball": run_stopball, "ticketing": run_ticketing,
 }
 # 2026-09 편성 축소 — 조회수 붕괴(계정 전체 20~30 조회) 대응.
 # 인사이트 누적(8/22~9/2): pause 27·7·22·0 조회, unit/balance/chemi 캐러셀 좋아요 0~1,
@@ -1280,7 +1348,7 @@ FORMATS = {
 # 되돌리기: 아래 dict 에 요일 항목 추가.
 # 2026-10 채널 재설정(만원 조합 올인): 정기 참여형은 금요일 퀴즈만. 빙고·캘린더·
 # 신인랭킹·브랜드평판은 코드 유지(--format 수동) 하되 자동 편성에서 제외.
-ROTATION = {0: "stopball", 1: "pick3", 2: "vs", 3: "pick3", 4: "friday", 5: "vs"}  # 월 멈춰 게임 / 화·목 딱 한 명 / 수·토 VS / 금 퀴즈
+ROTATION = {0: "ticketing", 1: "pick3", 2: "vs", 3: "pick3", 4: "friday", 5: "vs"}  # 월 멈춰 게임 / 화·목 딱 한 명 / 수·토 VS / 금 퀴즈
 MONTHLY_FORMATS_ENABLED = False
 _ROTATION_LEGACY = {0: "unit", 1: "balance", 2: "pause", 3: "chemi",
                     5: "pause", 6: "chemi_result"}  # 참고용 (미사용)

@@ -190,3 +190,193 @@ def make_stopball_video(question: List[str], members: List[dict], out_mp4: Path,
         raise RuntimeError("ffmpeg stopball 인코딩 실패")
     print(f"🎬 stopball {seconds}s → {out_mp4.name}")
     return out_mp4
+
+
+# ───────────────────────────── v2: 「멈춰서 티켓팅」 (2026-12-17, STOP THE PITCH 레퍼런스) ──
+# 레퍼런스의 핵심 3가지를 그대로 가져온다.
+#  ① 실력 게임: 공이 링 사다리를 '한 번' 빠르게 지나감 — 위(어려운 등급)로 갈수록 링은 작고 공은 빠름
+#  ② 멈춘 프레임에 결과가 크게 뜸("VIP 1열 성공!") → 캡처 자체가 인증샷
+#  ③ 아주 굵은 글씨 + 두꺼운 외곽선
+# K팝 팬 공통 경험인 '티켓팅'으로 치환. 무대 화면엔 성인 그룹의 커먼즈 단체 사진만.
+SEATS = [  # (라벨, 경로 위치 t, 링 반지름, 결과 색)
+    ("시야제한석", 0.28, 104, (148, 163, 184)),
+    ("S석", 0.50, 88, (96, 165, 250)),
+    ("R석", 0.70, 72, (244, 114, 182)),
+    ("VIP 1열", 0.88, 56, (250, 204, 21)),
+]
+
+
+def _heavy(size: int):
+    from PIL import ImageFont
+    from make_card import _find_pretendard
+    for w in ("Black", "ExtraBold", "Bold"):
+        p = _find_pretendard(w)
+        if p:
+            return ImageFont.truetype(p, size)
+    return _font("Bold", size)
+
+
+def _bezier(p0, p1, p2, t):
+    u = 1 - t
+    return (u * u * p0[0] + 2 * u * t * p1[0] + t * t * p2[0],
+            u * u * p0[1] + 2 * u * t * p1[1] + t * t * p2[1])
+
+
+def make_ticketing_video(group: str, group_photo: str, out_mp4: Path,
+                         bg_path: Optional[str] = None, bgm_path: Optional[Path] = None,
+                         seed: int = 0, bgm_volume: float = 0.35) -> Path:
+    W, H = CANVAS
+    rng = random.Random(seed)
+    # 배경: 무대 이미지(AI, 인물 없음) 어둡게 / 폴백 그라데이션
+    if bg_path and Path(bg_path).exists():
+        from make_engagement_cards import _cover_crop
+        bg = _cover_crop(Image.open(bg_path).convert("RGB"), W, H)
+        bg = Image.blend(bg, Image.new("RGB", CANVAS, (8, 6, 16)), 0.45)
+    else:
+        bg = _vgrad(CANVAS, (30, 18, 60), (6, 6, 14))
+    base = bg.convert("RGBA")
+    d = ImageDraw.Draw(base)
+
+    # 하단 무대 LED 스크린 = 그룹 단체 사진
+    sx0, sy0, sx1, sy1 = 90, 1300, W - 90, 1300 + 450
+    try:  # 상반신 위주로(위쪽 치우친 크롭)
+        ph = _top_bias_crop(Image.open(group_photo).convert("RGB"), sx1 - sx0, sy1 - sy0, bias=0.08)
+    except Exception:
+        ph = Image.new("RGB", (sx1 - sx0, sy1 - sy0), (40, 30, 70))
+    m = Image.new("L", ph.size, 0)
+    ImageDraw.Draw(m).rounded_rectangle([0, 0, ph.size[0] - 1, ph.size[1] - 1], radius=26, fill=255)
+    glow = Image.new("L", CANVAS, 0)
+    ImageDraw.Draw(glow).rounded_rectangle([sx0 - 6, sy0 - 6, sx1 + 6, sy1 + 6], radius=30, fill=255)
+    from make_engagement_cards import _vs_glow
+    _vs_glow(base, glow, (180, 120, 255), 30, 1.4)
+    base.paste(ph, (sx0, sy0), m)
+    d = ImageDraw.Draw(base)
+    d.rounded_rectangle([sx0, sy0, sx1, sy1], radius=26, outline=(255, 255, 255), width=5)
+    lab = f"{group} 콘서트"
+    f_lab = _heavy(46)
+    lw = d.textlength(lab, font=f_lab)
+    d.rounded_rectangle([(W - lw) / 2 - 30, sy0 - 34, (W + lw) / 2 + 30, sy0 + 40], radius=36,
+                        fill=(226, 54, 92))
+    d.text(((W - lw) / 2, sy0 - 26), lab, font=f_lab, fill=(255, 255, 255))
+    f_s = _font("Medium", 26)
+    note = f"사진: Wikimedia Commons · 배경: AI 생성 · {handle_tag()}"
+    nw = d.textlength(note, font=f_s)
+    d.text(((W - nw) / 2, H - 52), note, font=f_s, fill=(200, 195, 220))
+    f_c = _heavy(46)
+    cta = "멈춘 화면 캡처해서 댓글로 인증!"
+    cw = d.textlength(cta, font=f_c)
+    _vs_fancy_text(base, ((W - cw) / 2, sy1 + 26), cta, f_c, fill=(255, 255, 255), stroke=5,
+                   stroke_col=(20, 8, 24), shadow=3)
+
+    # 공 경로 (무대 위 → 좌상단), 링 배치
+    P0, P1, P2 = (420, 1250), (560, 700), (190, 200)  # 왼쪽 열을 따라 위로
+    rings = []
+    for label, t, r, col in SEATS:
+        cx, cy = _bezier(P0, P1, P2, t)
+        rings.append((label, cx, cy, r, col))
+    ring_layer = base.copy()  # 기본(미적중) 링
+    rd = ImageDraw.Draw(ring_layer)
+    f_pill = _heavy(40)
+    for label, cx, cy, r, col in rings:
+        rd.ellipse([cx - r - 4, cy - r - 4, cx + r + 4, cy + r + 4], outline=(20, 10, 0), width=16)
+        rd.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(250, 200, 40), width=12)
+        pw = rd.textlength(label, font=f_pill)
+        px = cx + r + 22
+        rd.rounded_rectangle([px, cy - 34, px + pw + 36, cy + 34], radius=14, fill=(255, 255, 255),
+                             outline=(20, 10, 0), width=5)
+        rd.text((px + 18, cy - 26), label, font=f_pill, fill=(20, 16, 30))
+    base_title = ring_layer.copy()
+    # 기본 타이틀 (우상단)
+    f_t1, f_t2 = _heavy(108), _heavy(60)
+    tx = 600
+    for i, ln in enumerate(["멈춰서", "티켓팅!"]):
+        _vs_fancy_text(base_title, (tx, 190 + i * 118), ln, f_t1, fill=(255, 255, 255), stroke=9,
+                       stroke_col=(16, 8, 20), shadow=6)
+    for i, ln in enumerate(["1열 잡을 수", "있어?"]):
+        _vs_fancy_text(base_title, (tx + 6, 450 + i * 72), ln, f_t2, fill_stops=_VS_GOLD_STOPS,
+                       stroke=7, stroke_col=(16, 8, 20), shadow=4)
+    title_rgb = base_title.convert("RGB")
+
+    # 적중 상태 프레임(링별) 미리 렌더 — 결과 문구 + 초록 링 + 버스트
+    hit_frames = []
+    for idx, (label, cx, cy, r, col) in enumerate(rings):
+        im = ring_layer.copy()
+        dd = ImageDraw.Draw(im)
+        for k in range(16):
+            a = 2 * math.pi * k / 16
+            dd.line([(cx + (r + 14) * math.cos(a), cy + (r + 14) * math.sin(a)),
+                     (cx + (r + 46) * math.cos(a), cy + (r + 46) * math.sin(a))],
+                    fill=(255, 230, 80), width=7)
+        dd.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(34, 220, 110), width=16)
+        res = f"{label}" if label != "VIP 1열" else "VIP 1열"
+        _vs_fancy_text(im, (tx, 210), "축하해!", _heavy(92), fill=(255, 255, 255), stroke=8,
+                       stroke_col=(16, 8, 20), shadow=5)
+        f_r = _heavy(108 if len(res) <= 4 else 80)
+        _vs_fancy_text(im, (tx, 330), res, f_r, fill=(70, 230, 120), stroke=9,
+                       stroke_col=(10, 30, 16), shadow=6)
+        dd = ImageDraw.Draw(im)
+        pill = "티켓팅 성공" if idx >= 1 else "일단 입장 성공"
+        f_p = _heavy(56)
+        pw = dd.textlength(pill, font=f_p)
+        dd.rounded_rectangle([tx, 480, tx + pw + 60, 580], radius=24, fill=(70, 230, 120),
+                             outline=(10, 30, 16), width=7)
+        dd.text((tx + 30, 494), pill, font=f_p, fill=(10, 30, 16))
+        hit_frames.append(im.convert("RGB"))
+
+    ball = _ball_sprite(30)
+    bs = ball.size[0]
+    # 던지기 시퀀스: 점점 빨라짐 (ease-in → 위쪽 링일수록 빠름)
+    throws = [1.15, 1.0, 0.9, 0.8, 0.72, 0.66]
+    gap = 0.45
+    seconds = sum(throws) + gap * len(throws)
+    total = int(seconds * FPS)
+
+    out_mp4.parent.mkdir(parents=True, exist_ok=True)
+    cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+           "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-"]
+    if bgm_path and Path(bgm_path).exists():
+        cmd += ["-i", str(bgm_path)]
+    cmd += ["-t", f"{seconds:.2f}", "-c:v", "libx264", "-preset", "medium", "-pix_fmt", "yuv420p",
+            "-movflags", "+faststart"]
+    if bgm_path and Path(bgm_path).exists():
+        cmd += ["-filter:a", f"volume={bgm_volume},afade=t=in:st=0:d=0.3", "-c:a", "aac", "-shortest"]
+    else:
+        cmd += ["-an"]
+    cmd.append(str(out_mp4))
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    sched = []
+    t0 = 0.0
+    for dur in throws:
+        sched.append((t0 + gap, dur))
+        t0 += gap + dur
+    first_jpg = out_mp4.with_suffix(".jpg")
+    trail = []
+    for fi in range(total):
+        t = fi / FPS
+        cur = next(((st, du) for st, du in sched if st <= t < st + du), None)
+        if cur is None:
+            fr = title_rgb.copy()
+            trail = []
+        else:
+            p = (t - cur[0]) / cur[1]
+            q = p ** 1.6  # ease-in: 위로 갈수록 빠름
+            bx, by_ = _bezier(P0, P1, P2, min(q * 1.08, 1.08))
+            hit = None
+            for idx, (label, cx, cy, r, col) in enumerate(rings):
+                if math.hypot(bx - cx, by_ - cy) <= r - 6:
+                    hit = idx
+            fr = (hit_frames[hit] if hit is not None else title_rgb).copy()
+            trail = (trail + [(bx, by_)])[-5:]
+            fd = ImageDraw.Draw(fr)
+            for k, (tx_, ty_) in enumerate(trail[:-1]):
+                rr = 8 + k * 4
+                fd.ellipse([tx_ - rr, ty_ - rr, tx_ + rr, ty_ + rr], fill=(255, 200, 90))
+            fr.paste(ball, (int(bx - bs / 2), int(by_ - bs / 2)), ball)
+        if fi == 0:
+            fr.save(first_jpg, quality=92)
+        proc.stdin.write(fr.tobytes())
+    proc.stdin.close()
+    if proc.wait() != 0:
+        raise RuntimeError("ffmpeg ticketing 인코딩 실패")
+    print(f"🎬 ticketing {seconds:.1f}s → {out_mp4.name}")
+    return out_mp4
