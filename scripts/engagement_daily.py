@@ -65,14 +65,14 @@ _NEXT_TEASER = {  # 2026-12-07 편성: 화·목 딱 한 명 / 수·토 VS / 금 
     3: "내일 12:00 걸그룹 퀴즈",              # 목
     4: "내일 12:00 걸그룹 VS",                # 금
     5: "내일 18:00 만원 조합",                # 토
-    6: "화요일 12:00 딱 한 명",               # 일
+    6: "내일 12:00 멈춰 게임",                # 일
 }
 
 
 def _follow_loop(date) -> str:
     """캡션 말미 공통 팔로우 루프 — 예고 + 저장 프레임."""
     teaser = _NEXT_TEASER.get(date.weekday(), "")
-    lines = ["🔔 화·목 딱 한 명 · 수·토 VS · 금 퀴즈 · 일·목 만원 조합"]
+    lines = ["🔔 월 멈춰 게임 · 화·목 딱 한 명 · 수·토 VS · 금 퀴즈 · 일·목 만원 조합"]
     if teaser:
         lines.append(f"⏭ {teaser}")
     lines.append("🔖 저장해두면 다음 편 나왔을 때 비교하기 편해요")
@@ -1205,13 +1205,72 @@ def run_vs(date, dry):
                       cover=cov)
 
 
+# ───────────────────────────────────────────────────── 멈춰 게임(공 홉) ──
+STOPBALL_PATH = ROOT / "data" / "stopball_topics.json"
+
+
+def run_stopball(date, dry):
+    """3x3 멤버판 위를 공이 튀어다님 → 시청자가 멈춘 순간 빛나는 칸이 결과.
+    (구 run_pause 의 0.15초 사진 깜빡임은 반응 0 — 판 전체가 보이고 공만 움직이는 게임형으로 교체)"""
+    topic_id = f"eng_stopball_{date.isoformat()}"
+    if not dry and _already_posted(topic_id):
+        print("✅ 오늘 멈춰 게임 이미 게시 — skip")
+        return 0
+    from make_stopball import make_stopball_video
+    import post_ledger
+    cfg = json.loads(STOPBALL_PATH.read_text(encoding="utf-8"))
+    past = [e for e in post_ledger.load_ledger().get("entries", [])
+            if (e.get("topic_id") or "").startswith("eng_stopball_")]
+    recent_q = {tuple((e.get("meta") or {}).get("q") or []) for e in past[-6:]}
+    recent_m = {m for e in past[-2:] for m in (e.get("meta") or {}).get("members") or []}
+    topics = [t for t in cfg["topics"] if tuple(t["q"]) not in recent_q] or cfg["topics"]
+    rng = _seed_for(date, "stopball")
+    topic = topics[len(past) % len(topics)]
+    from idol_photo import _adult_gate
+    excl = set(json.loads(VS_PATH.read_text(encoding="utf-8")).get("exclude_members", []))
+    pool = [p for p in _load_pool() if p[1] not in excl and _adult_gate(p[1])]
+    fresh = [p for p in pool if p[1] not in recent_m]
+    if len(fresh) < 9:
+        fresh = pool
+    rng.shuffle(fresh)
+    picks, per_group = [], {}
+    for r, n, g in fresh:  # 한 그룹 최대 2명 — 판이 한 그룹으로 쏠리지 않게
+        if per_group.get(g, 0) >= 2:
+            continue
+        picks.append((r, n, g)); per_group[g] = per_group.get(g, 0) + 1
+        if len(picks) == 9:
+            break
+    fetched = _fetch_photos(picks)
+    _require_all_photos(fetched, "stopball")
+    out = OUT / f"stopball_{date.isoformat()}"
+    members = [{"name": f["name"], "group": f["group"], "photo_path": f["photo_path"]} for f in fetched]
+    mp4 = make_stopball_video(topic["q"], members, out / "stopball.mp4", bgm_path=_bgm(date),
+                              seconds=15.0, seed=int(date.strftime("%Y%m%d")))
+    names = [m["name"] for m in members]
+    attr = _attribution(names)
+    song_line, song_tags = _song_bits([(m["name"], m["group"]) for m in members[:3]])
+    q = " ".join(topic["q"])
+    caption = (f"✋ 멈춰 게임 — {q}\n"
+               "영상을 아무 때나 멈춰보세요. 빛나는 칸의 멤버가 결과!\n"
+               "누가 나왔는지 댓글로 인증 · 친구도 해보라고 태그 👥"
+               f"{song_line}\n\n"
+               f"{_follow_loop(date)}\n\n{HASHTAGS} #멈춰게임 #멈춰챌린지 #스크린샷챌린지{song_tags}"
+               + (f"\n\n{attr}" if attr else ""))
+    cov = _cover(out, [topic["q"][0], topic["q"][1]], "멈춰 게임",
+                 photos=[m["photo_path"] for m in members[:3]], names=names[:3])
+    return _post_reel(mp4, caption, "누가 나왔어요? 결과 댓글로! ✋",
+                      topic_id, f"멈춰 게임 {date.isoformat()}", "eng_stopball", dry,
+                      yt_title=f"멈춰 게임 — {q} #걸그룹 #shorts",
+                      meta={"q": topic["q"], "members": names}, cover=cov)
+
+
 # ──────────────────────────────────────────────────────────── main ──
 FORMATS = {
     "balance": run_balance, "pause": run_pause, "unit": run_unit,
     "chemi": run_chemi, "chemi_result": run_chemi_result, "brandrep": run_brandrep,
     "quiz": run_quiz, "calendar": run_calendar, "rookie": run_rookie,
     "emoji_quiz": run_emoji_quiz, "friday": run_friday, "bingo": run_bingo,
-    "pick3": run_pick3, "vs": run_vs,
+    "pick3": run_pick3, "vs": run_vs, "stopball": run_stopball,
 }
 # 2026-09 편성 축소 — 조회수 붕괴(계정 전체 20~30 조회) 대응.
 # 인사이트 누적(8/22~9/2): pause 27·7·22·0 조회, unit/balance/chemi 캐러셀 좋아요 0~1,
@@ -1221,7 +1280,7 @@ FORMATS = {
 # 되돌리기: 아래 dict 에 요일 항목 추가.
 # 2026-10 채널 재설정(만원 조합 올인): 정기 참여형은 금요일 퀴즈만. 빙고·캘린더·
 # 신인랭킹·브랜드평판은 코드 유지(--format 수동) 하되 자동 편성에서 제외.
-ROTATION = {1: "pick3", 2: "vs", 3: "pick3", 4: "friday", 5: "vs"}  # 화·목 딱 한 명 / 수·토 VS / 금 퀴즈
+ROTATION = {0: "stopball", 1: "pick3", 2: "vs", 3: "pick3", 4: "friday", 5: "vs"}  # 월 멈춰 게임 / 화·목 딱 한 명 / 수·토 VS / 금 퀴즈
 MONTHLY_FORMATS_ENABLED = False
 _ROTATION_LEGACY = {0: "unit", 1: "balance", 2: "pause", 3: "chemi",
                     5: "pause", 6: "chemi_result"}  # 참고용 (미사용)
