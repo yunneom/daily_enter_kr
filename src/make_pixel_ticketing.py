@@ -21,6 +21,7 @@ from make_stopball import _heavy
 from brand import handle_tag
 
 FPS = 30
+ACCEL = 1.3  # 시간 가속 지수 — 1.0 선형(쉬움) / 1.6 (너무 빠름) / 1.3 중간
 LW, LH, SCALE = 216, 384, 5  # 저해상도 픽셀 캔버스 → ×5 = 1080x1920
 
 
@@ -131,10 +132,11 @@ def make_pixel_ticketing_video(group: str, out_mp4: Path, bgm_path: Optional[Pat
     # 무작위로 해서 시작 타이밍도 못 외우게. 0ms 는 여전히 정확히 1프레임.
     per = []
     for k in range(attempts):
-        hi = max(4, 10 - k)              # 10 → 4 프레임 (점점 짧게)
-        pre = rng.randint(max(4, hi - 3), hi)
-        post = rng.randint(4, 7)
-        gap = rng.randint(4, 16)          # 0.13~0.53초 무작위 대기
+        # v3.2 중간 난이도(운영자: v3 쉬움 / v3.1 너무 빠름): 접근 16→10 프레임(0.53→0.33초)
+        hi = max(10, 16 - k)
+        pre = rng.randint(hi - 2, hi)
+        post = rng.randint(5, 8)
+        gap = rng.randint(6, 16)          # 0.2~0.53초 무작위 대기
         per.append((pre, post, gap))
     total = sum(p + q + 1 + g for p, q, g in per)
     snow = _snow(seed)
@@ -158,8 +160,8 @@ def make_pixel_ticketing_video(group: str, out_mp4: Path, bgm_path: Optional[Pat
     for k, (pre, post, gap) in enumerate(per):
         frames = [None] * gap + list(range(-pre, post + 1))
         # |rel|^1.6 가속: rel=-pre 에서 약 -900ms, rel=±1 에서 ±40~80ms (0 전후 한 프레임이 크게 튐)
-        kpre = 900 / (pre ** 1.6)
-        kpost = 900 / (post ** 1.6)
+        kpre = 900 / (pre ** ACCEL)
+        kpost = 900 / (post ** ACCEL)
         for rel in frames:
             lo = scene.copy()
             ld = ImageDraw.Draw(lo)
@@ -173,7 +175,7 @@ def make_pixel_ticketing_video(group: str, out_mp4: Path, bgm_path: Optional[Pat
                 dms = 0
             else:
                 kk = kpre if rel < 0 else kpost
-                v = max(34, int(round(kk * abs(rel) ** 1.6)))
+                v = max(34, int(round(kk * abs(rel) ** ACCEL)))
                 dms = -v if rel < 0 else v
             # 폰 화면: 정각에 초록 '예매' 버튼
             ok = dms == 0
