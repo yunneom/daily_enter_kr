@@ -126,13 +126,17 @@ def make_pixel_ticketing_video(group: str, out_mp4: Path, bgm_path: Optional[Pat
 
     # 시도별 시작 프레임 오프셋: 0ms 가 정확히 한 프레임에 오도록 정수 프레임으로 정렬
     rng = random.Random(seed)
+    # 2026-12-18 v3.1 운영자 "너무 쉬워": ① 접근 구간을 0.13~0.33초로 짧게(뒤로 갈수록 더 짧게)
+    # ② 시간 흐름을 비선형(가속)으로 — 0 근처에서 가장 빨라 예측 불가 ③ 시도 사이 대기 길이를
+    # 무작위로 해서 시작 타이밍도 못 외우게. 0ms 는 여전히 정확히 1프레임.
     per = []
     for k in range(attempts):
-        pre = rng.randint(20, 30)  # 0ms 전 프레임 수 (0.67~1.0초)
-        post = 8
-        per.append((pre, post))
-    gap = 6
-    total = sum(p + q + 1 + gap for p, q in per)
+        hi = max(4, 10 - k)              # 10 → 4 프레임 (점점 짧게)
+        pre = rng.randint(max(4, hi - 3), hi)
+        post = rng.randint(4, 7)
+        gap = rng.randint(4, 16)          # 0.13~0.53초 무작위 대기
+        per.append((pre, post, gap))
+    total = sum(p + q + 1 + g for p, q, g in per)
     snow = _snow(seed)
 
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
@@ -151,8 +155,11 @@ def make_pixel_ticketing_video(group: str, out_mp4: Path, bgm_path: Optional[Pat
 
     fi = 0
     first = out_mp4.with_suffix(".jpg")
-    for k, (pre, post) in enumerate(per):
+    for k, (pre, post, gap) in enumerate(per):
         frames = [None] * gap + list(range(-pre, post + 1))
+        # |rel|^1.6 가속: rel=-pre 에서 약 -900ms, rel=±1 에서 ±40~80ms (0 전후 한 프레임이 크게 튐)
+        kpre = 900 / (pre ** 1.6)
+        kpost = 900 / (post ** 1.6)
         for rel in frames:
             lo = scene.copy()
             ld = ImageDraw.Draw(lo)
@@ -160,7 +167,14 @@ def make_pixel_ticketing_video(group: str, out_mp4: Path, bgm_path: Optional[Pat
                 y = (sy + fi * sp) % LH
                 x = (sx + math.sin((fi + i) / 9) * 2) % LW
                 ld.rectangle([int(x), int(y), int(x) + 1, int(y) + 1], fill=(240, 244, 255))
-            dms = None if rel is None else int(round(rel * 1000 / FPS))
+            if rel is None:
+                dms = None
+            elif rel == 0:
+                dms = 0
+            else:
+                kk = kpre if rel < 0 else kpost
+                v = max(34, int(round(kk * abs(rel) ** 1.6)))
+                dms = -v if rel < 0 else v
             # 폰 화면: 정각에 초록 '예매' 버튼
             ok = dms == 0
             ld.rectangle([112, 322, 126, 344], fill=(40, 40, 50))
