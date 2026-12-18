@@ -1346,7 +1346,7 @@ FORMATS = {
 # 되돌리기: 아래 dict 에 요일 항목 추가.
 # 2026-10 채널 재설정(만원 조합 올인): 정기 참여형은 금요일 퀴즈만. 빙고·캘린더·
 # 신인랭킹·브랜드평판은 코드 유지(--format 수동) 하되 자동 편성에서 제외.
-ROTATION = {0: "ticketing", 1: "pick3", 2: "vs", 3: "pick3", 4: "friday", 5: "vs"}  # 월 멈춰 게임 / 화·목 딱 한 명 / 수·토 VS / 금 퀴즈
+ROTATION = {0: "ticketing", 1: "pick3", 2: "vs", 3: "pick3", 4: "friday", 5: "vs"}  # 월 픽셀 티켓팅(멈춰 게임) / 화·목 딱 한 명 / 수·토 VS / 금 퀴즈
 MONTHLY_FORMATS_ENABLED = False
 _ROTATION_LEGACY = {0: "unit", 1: "balance", 2: "pause", 3: "chemi",
                     5: "pause", 6: "chemi_result"}  # 참고용 (미사용)
