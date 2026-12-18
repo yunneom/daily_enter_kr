@@ -326,7 +326,7 @@ def make_ticketing_video(group: str, group_photo: str, out_mp4: Path,
     ball = _ball_sprite(30)
     bs = ball.size[0]
     # 던지기 시퀀스: 점점 빨라짐 (ease-in → 위쪽 링일수록 빠름)
-    throws = [1.15, 1.0, 0.9, 0.8, 0.72, 0.66]
+    throws = [0.6, 0.55, 0.5, 0.45, 0.42, 0.4]  # 2026-12-18 운영자: "너무 느려, 간신히 할 수 있어야"
     gap = 0.45
     seconds = sum(throws) + gap * len(throws)
     total = int(seconds * FPS)

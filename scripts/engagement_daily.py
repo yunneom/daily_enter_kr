@@ -1293,7 +1293,7 @@ def run_ticketing(date, dry):
     if not dry and _already_posted(topic_id):
         print("✅ 오늘 티켓팅 게임 이미 게시 — skip")
         return 0
-    from make_stopball import make_ticketing_video
+    from make_pixel_ticketing import make_pixel_ticketing_video
     from warm_group_photo_cache import group_cached_photo
     import post_ledger
     groups = _adult_groups_with_photo(date)
@@ -1302,14 +1302,12 @@ def run_ticketing(date, dry):
     past = [e for e in post_ledger.load_ledger().get("entries", [])
             if (e.get("topic_id") or "").startswith("eng_ticketing_")]
     group = groups[len(past) % len(groups)]
-    rec = group_cached_photo(group)
     out = OUT / f"ticketing_{date.isoformat()}"
-    bg = _quiz_bg()
-    mp4 = make_ticketing_video(group, rec["path"], out / "ticketing.mp4",
-                               bg_path=str(bg) if bg else None, bgm_path=_bgm(date),
-                               seed=int(date.strftime("%Y%m%d")))
-    credit = (f"사진: {rec.get('artist', '')} / {rec.get('license', '')} (Wikimedia Commons) · "
-              "배경: AI 생성")
+    # v3(2026-12-18): 픽셀 아트 + ms 타이밍 — 0ms 는 정확히 1프레임(간신히 가능한 난이도).
+    # 장면은 코드로 그린 픽셀 그림이라 실사·AI 이미지 없음.
+    mp4 = make_pixel_ticketing_video(group, out / "ticketing.mp4", bgm_path=_bgm(date),
+                                     seed=int(date.strftime("%Y%m%d")))
+    credit = "픽셀 아트: 자체 제작"
     song_line = ""
     try:
         from song_tags import _load, _tag
@@ -1318,17 +1316,17 @@ def run_ticketing(date, dry):
             song_line = f"\n🎧 {group} 최신곡 '{sg['title']}' 들으면서 재도전!"
     except Exception:
         pass
-    caption = (f"🎫 멈춰서 티켓팅 — {group} 콘서트 1열 잡을 수 있어?\n"
-               "공이 링 안에 있을 때 영상을 멈추면 그 좌석 당첨! 위로 갈수록 빨라져요.\n"
-               "결과 캡처해서 댓글로 인증 · 티켓팅 메이트 태그 👥"
+    caption = (f"🎫 20:00:00 정각, {group} 콘서트 티켓팅 — 딱! 멈춰봐\n"
+               "정확히 0ms에 멈추면 VIP 1열. 8번의 기회, 0ms 는 딱 한 프레임뿐!\n"
+               "내 기록(-33ms · 0ms · +33ms?) 댓글로 남기기 · 티켓팅 메이트 태그 👥"
                f"{song_line}\n\n"
                f"{_follow_loop(date)}\n\n{HASHTAGS} #티켓팅 #멈춰챌린지 #{group} #{group}콘서트"
                f"\n\n{credit}")
-    cov = _cover(out, ["멈춰서 티켓팅!", f"{group} 콘서트 1열 잡을 수 있어?"], "멈춰 게임",
-                 photos=[rec["path"]])
-    return _post_reel(mp4, caption, "몇 열 잡았어요? 결과 캡처 인증! 🎫",
+    cov = _cover(out, ["20:00:00 정각에 딱! 멈춰봐", f"{group} 티켓팅 0ms 도전"], "멈춰 게임",
+                 bg=out / "ticketing.jpg")
+    return _post_reel(mp4, caption, "몇 ms 나왔어요? 기록 댓글로! 🎫",
                       topic_id, f"멈춰서 티켓팅 {group}", "eng_ticketing", dry,
-                      yt_title=f"멈춰서 티켓팅! {group} 콘서트 1열 잡을 수 있어? #shorts",
+                      yt_title=f"20:00:00 정각에 딱! 멈춰봐 — {group} 티켓팅 0ms 도전 #shorts",
                       meta={"group": group}, cover=cov)
 
 
