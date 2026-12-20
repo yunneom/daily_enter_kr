@@ -2,78 +2,6 @@
   "version": 1,
   "entries": [
     {
-      "posted_at": "2026-08-21T12:29:57.516643+09:00",
-      "topic_id": "eng_balance_2026-08-21",
-      "title": "밸런스게임 2026-08-21",
-      "style": "eng_balance",
-      "seed": null,
-      "ig_media_id": "17997181562797360",
-      "youtube_id": null,
-      "threads_id": null,
-      "bgm": null,
-      "meta": {
-        "q_idx": [
-          22,
-          20
-        ]
-      }
-    },
-    {
-      "posted_at": "2026-08-21T13:32:26.610141+09:00",
-      "topic_id": "girlgroup_4gen_tier1_10k",
-      "title": "만원으로 4세대 걸그룹 1티어편",
-      "style": "emblem",
-      "seed": 2576,
-      "ig_media_id": "18381048841225713",
-      "youtube_id": "6odRLA7uxGI",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
-      "posted_at": "2026-08-21T18:33:49.209882+09:00",
-      "topic_id": "girlgroup_5gen_tier1_10k",
-      "title": "만원으로 5세대 걸그룹 1티어편",
-      "style": "emblem",
-      "seed": 2581,
-      "ig_media_id": "17870756010634687",
-      "youtube_id": "u42J5gdEvfI",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
-      "posted_at": "2026-08-22T10:38:50.663863+09:00",
-      "topic_id": "girlgroup_4gen_tier3_10k",
-      "title": "만원으로 4세대 걸그룹 3티어편",
-      "style": "emblem",
-      "seed": 2584,
-      "ig_media_id": "17968665423136513",
-      "youtube_id": "jwXVKv8NFb4",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
-      "posted_at": "2026-08-22T12:15:36.748829+09:00",
-      "topic_id": "eng_pause_2026-08-22",
-      "title": "퍼즈 챌린지 2026-08-22",
-      "style": "eng_pause",
-      "seed": null,
-      "ig_media_id": "18090610271154302",
-      "youtube_id": "c4s29z2E18I",
-      "threads_id": null,
-      "bgm": null
-    },
-    {
-      "posted_at": "2026-08-22T13:27:11.219491+09:00",
-      "topic_id": "girlgroup_5gen_tier1_10k",
-      "title": "만원으로 5세대 걸그룹 1티어편",
-      "style": "emblem",
-      "seed": 2587,
-      "ig_media_id": "18192418495385996",
-      "youtube_id": "6dAb_YUmf74",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
       "posted_at": "2026-08-22T18:23:42.683181+09:00",
       "topic_id": "girlgroup_allstar_photo_10k",
       "title": "만원으로 걸그룹 올스타 만들기",
@@ -1451,6 +1379,17 @@
         "season": "xmas2026",
         "n": 5
       }
+    },
+    {
+      "posted_at": "2026-12-20T18:02:23.249993+09:00",
+      "topic_id": "girlgroup_official_position_10k",
+      "title": "만원으로 공식 포지션 드림팀",
+      "style": "emblem",
+      "seed": 3912,
+      "ig_media_id": "18389696152239232",
+      "youtube_id": "R_7gVBZitg4",
+      "threads_id": null,
+      "bgm": "daily_enter_theme_a.mp3"
     }
   ]
 }
