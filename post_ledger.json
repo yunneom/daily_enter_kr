@@ -2,17 +2,6 @@
   "version": 1,
   "entries": [
     {
-      "posted_at": "2026-08-23T13:31:47.693492+09:00",
-      "topic_id": "girlgroup_allstar_photo_10k",
-      "title": "만원으로 걸그룹 올스타 만들기",
-      "style": "emblem",
-      "seed": 2598,
-      "ig_media_id": "18122064977479217",
-      "youtube_id": "1xdPAH3O0EM",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
       "posted_at": "2026-08-23T18:24:15.229350+09:00",
       "topic_id": "slot_girlgroup_5x3",
       "title": "🎰 슬롯머신 걸그룹 조합",
@@ -1360,6 +1349,17 @@
       "meta": {
         "group": "리센느"
       }
+    },
+    {
+      "posted_at": "2026-12-21T18:00:33.175962+09:00",
+      "topic_id": "eng_birthday_rank_2027",
+      "title": "2027 생일별 운세 랭킹",
+      "style": "eng_birthday_rank",
+      "seed": null,
+      "ig_media_id": "18650815879031945",
+      "youtube_id": null,
+      "threads_id": null,
+      "bgm": null
     }
   ]
 }
