@@ -935,7 +935,7 @@ def _vs_burst(cx, cy, r_out, r_in, n=16):
     return pts
 
 
-def make_vs_card(title: str, question: str, highlight: str, left: dict, right: dict,
+def make_vs_card_legacy(title: str, question: str, highlight: str, left: dict, right: dict,
                  out: Path, bg_path: Optional[str] = None) -> Path:
     """시즌 1:1 VS 카드 — 화려한 버전 (2026-12-05 운영자 요청: 줌 효과 대신 정지 화면을
     프레임·글씨 효과로 화려하게).
@@ -1304,6 +1304,141 @@ def make_feed_cover(out: Path, headline: List[str], series: str,
     for ln in lines:
         draw.text((50, y), ln, font=f_h, fill=(255, 255, 255), stroke_width=2, stroke_fill=(10, 8, 16))
         y += lh
+    out.parent.mkdir(parents=True, exist_ok=True)
+    img.convert("RGB").save(out, quality=92)
+    return out
+
+
+
+# ── VS 카드 v2 (2026-12-21 운영자: "프레임이 너무 촌스러워") ──────────────────
+# 금테·다이아·리본·광선 전부 제거. 에디토리얼/스포츠 매치업 포스터 문법:
+# 사진 2장을 화면 끝까지 사선 분할 + 위·아래 어둠 그라데이션 + 흰 타이포 + 포인트 컬러 1개.
+VS_ACCENT = (255, 61, 127)
+
+
+def make_vs_card(title: str, question: str, highlight: str, left: dict, right: dict,
+                 out: Path, bg_path: Optional[str] = None, accent=VS_ACCENT) -> Path:
+    W, H = CANVAS
+    img = Image.new("RGB", CANVAS, (10, 10, 16))
+    split_top, split_bot = 600, 480  # 사선 분할 x (위·아래)
+    tw = 680
+    for who, xoff, poly in (
+            (left, 0, [(0, 0), (split_top, 0), (split_bot, H), (0, H)]),
+            (right, W - tw, [(split_top, 0), (W, 0), (W, H), (split_bot, H)])):
+        try:
+            src = Image.open(who["photo_path"]).convert("RGB")
+            # 배경: 같은 사진을 흐리고 어둡게(과확대 없이 화면을 채움)
+            from PIL import ImageEnhance
+            tile = ImageEnhance.Brightness(
+                _cover_crop(src, tw, H).filter(ImageFilter.GaussianBlur(38))).enhance(0.45)
+            # 본 사진: 원 비율 유지, 폭 맞춤, 높이 최대 1150(위쪽 우선 크롭) → 위아래 부드럽게 페이드
+            sh_ = min(1150, int(src.height * tw / src.width))
+            sharp = _top_bias_crop(src, tw, sh_, bias=0.0)
+            fm = Image.new("L", (tw, sh_), 255)
+            fd_ = ImageDraw.Draw(fm)
+            for yy in range(90):
+                v = int(255 * yy / 90)
+                fd_.line([(0, yy), (tw, yy)], fill=v)
+                fd_.line([(0, sh_ - 1 - yy), (tw, sh_ - 1 - yy)], fill=v)
+            tile.paste(sharp, (0, 400), fm)
+        except Exception:
+            tile = Image.new("RGB", (tw, H), (40, 40, 60))
+        m = Image.new("L", CANVAS, 0)
+        ImageDraw.Draw(m).polygon(poly, fill=255)
+        layer = Image.new("RGB", CANVAS, (0, 0, 0))
+        layer.paste(tile, (xoff, 0))
+        img = Image.composite(layer, img, m)
+    img = img.convert("RGBA")
+    # 위·아래 그라데이션
+    g = Image.new("L", (1, H), 0)
+    for y in range(H):
+        if y < 820:
+            a = int(245 * (1 - y / 820) ** 1.1)
+        elif y > 1180:
+            a = int(250 * ((y - 1180) / (H - 1180)) ** 1.2)
+        else:
+            a = 0
+        g.putpixel((0, y), min(250, a))
+    sh = Image.new("RGBA", CANVAS, (8, 8, 12, 255))
+    sh.putalpha(g.resize(CANVAS))
+    img.alpha_composite(sh)
+    # 분할선 (얇은 포인트 컬러 + 글로우)
+    ln = Image.new("L", CANVAS, 0)
+    def _sx(yy):  # 분할선 위의 x
+        return split_top + (split_bot - split_top) * yy / H
+    LY0, LY1 = 470, 1720  # 제목·CTA 구간은 선을 끊는다
+    ImageDraw.Draw(ln).line([(_sx(LY0), LY0), (_sx(LY1), LY1)], fill=255, width=6)
+    glow = Image.new("RGBA", CANVAS, accent + (0,))
+    glow.putalpha(ln.filter(ImageFilter.GaussianBlur(10)))
+    img.alpha_composite(glow)
+    d = ImageDraw.Draw(img)
+    d.line([(_sx(LY0), LY0), (_sx(LY1), LY1)], fill=accent + (255,), width=5)
+
+    from make_stopball import _heavy
+    # 상단: 시리즈 라벨 + 질문
+    f_lab = _font("SemiBold", 30)
+    lab = title.upper()
+    lw = d.textlength(lab, font=f_lab)
+    d.rounded_rectangle([(W - lw) / 2 - 26, 92, (W + lw) / 2 + 26, 144], radius=26,
+                        outline=(255, 255, 255, 140), width=2)
+    d.text(((W - lw) / 2, 100), lab, font=f_lab, fill=(255, 255, 255, 220))
+    f_q = _heavy(80)
+    parts = [x.strip() for x in question.split(",")]
+    lines = [parts[0] + ",", " ".join(parts[1:])] if len(parts) > 1 else [question]
+    for ln_ in lines:
+        while d.textlength(ln_, font=f_q) > W - 100 and f_q.size > 52:
+            f_q = _heavy(f_q.size - 4)
+    y = 176
+    for ln_ in lines:
+        lw = d.textlength(ln_, font=f_q)
+        x = (W - lw) / 2
+        if highlight and highlight in ln_:
+            a_, b_ = ln_.split(highlight, 1)
+            for seg, col in ((a_, (255, 255, 255)), (highlight, accent), (b_, (255, 255, 255))):
+                if seg:
+                    d.text((x, y), seg, font=f_q, fill=col)
+                    x += d.textlength(seg, font=f_q)
+        else:
+            d.text((x, y), ln_, font=f_q, fill=(255, 255, 255))
+        y += int(f_q.size * 1.22)
+    # 중앙 VS
+    f_vs = _heavy(150)
+    vx, vy = (split_top + split_bot) / 2, 960
+    vw = d.textlength("VS", font=f_vs)
+    shadow = Image.new("L", CANVAS, 0)
+    ImageDraw.Draw(shadow).text((vx - vw / 2, vy - 95), "VS", font=f_vs, fill=200)
+    sl = Image.new("RGBA", CANVAS, (0, 0, 0, 0))
+    sl.putalpha(shadow.filter(ImageFilter.GaussianBlur(18)))
+    img.alpha_composite(sl)
+    d = ImageDraw.Draw(img)
+    d.text((vx - vw / 2, vy - 95), "VS", font=f_vs, fill=(255, 255, 255))
+    # 하단 이름
+    f_num = _heavy(40)
+    f_nm = _heavy(84)
+    f_gp = _font("SemiBold", 34)
+    for who, side in ((left, "L"), (right, "R")):
+        nm, gp, num = who["name"], who.get("group", ""), f"{who['num']:02d}"
+        fn = f_nm
+        while d.textlength(nm, font=fn) > 460 and fn.size > 50:
+            fn = _heavy(fn.size - 4)
+        if side == "L":
+            x = 60
+            d.text((x, 1500), num, font=f_num, fill=accent)
+            d.text((x, 1548), nm, font=fn, fill=(255, 255, 255))
+            d.text((x + 2, 1548 + fn.size + 14), gp, font=f_gp, fill=(255, 255, 255, 170))
+        else:
+            for txt, f, yy, col in ((num, f_num, 1500, accent), (nm, fn, 1548, (255, 255, 255)),
+                                    (gp, f_gp, 1548 + fn.size + 14, (255, 255, 255, 170))):
+                d.text((W - 60 - d.textlength(txt, font=f), yy), txt, font=f, fill=col)
+    # CTA + 크레딧
+    f_c = _font("Bold", 38)
+    cta = "1 or 2 — 댓글로 이유까지"
+    cw = d.textlength(cta, font=f_c)
+    d.rounded_rectangle([(W - cw) / 2 - 34, 1752, (W + cw) / 2 + 34, 1818], radius=33, fill=accent)
+    d.text(((W - cw) / 2, 1762), cta, font=f_c, fill=(255, 255, 255))
+    f_s = _font("Medium", 24)
+    note = f"사진: Wikimedia Commons · {handle_tag()}"
+    d.text(((W - d.textlength(note, font=f_s)) / 2, H - 58), note, font=f_s, fill=(255, 255, 255, 150))
     out.parent.mkdir(parents=True, exist_ok=True)
     img.convert("RGB").save(out, quality=92)
     return out

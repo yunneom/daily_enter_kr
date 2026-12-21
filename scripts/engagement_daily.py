@@ -1309,9 +1309,17 @@ def run_ticketing(date, dry):
     out = OUT / f"ticketing_{date.isoformat()}"
     # v3(2026-12-18): 픽셀 아트 + ms 타이밍 — 0ms 는 정확히 1프레임(간신히 가능한 난이도).
     # 장면은 코드로 그린 픽셀 그림이라 실사·AI 이미지 없음.
-    mp4 = make_pixel_ticketing_video(group, out / "ticketing.mp4", bgm_path=_bgm(date),
-                                     seed=int(date.strftime("%Y%m%d")))
-    credit = "픽셀 아트: 자체 제작"
+    # v4(2026-12-21): 실사판 — 손에 든 폰(AI 배경, 인물 식별 없음) 화면에 티켓팅 앱 UI 합성.
+    # 배경 파일이 없으면 픽셀판으로 폴백.
+    from make_real_ticketing import make_real_ticketing_video, BG as _REAL_BG
+    if _REAL_BG.exists():
+        mp4 = make_real_ticketing_video(group, out / "ticketing.mp4", bgm_path=_bgm(date),
+                                        seed=int(date.strftime("%Y%m%d")))
+        credit = "배경: AI 생성(인물 식별 없음) · 앱 화면: 자체 제작"
+    else:
+        mp4 = make_pixel_ticketing_video(group, out / "ticketing.mp4", bgm_path=_bgm(date),
+                                         seed=int(date.strftime("%Y%m%d")))
+        credit = "픽셀 아트: 자체 제작"
     song_line = ""
     try:
         from song_tags import _load, _tag
@@ -1321,7 +1329,7 @@ def run_ticketing(date, dry):
     except Exception:
         pass
     caption = (f"🎫 20:00:00 정각, {group} 콘서트 티켓팅 — 딱! 멈춰봐\n"
-               "정확히 0ms에 멈추면 VIP 1열. 8번의 기회, 0ms 는 딱 한 프레임뿐!\n"
+               "정확히 0ms에 멈추면 VIP 1열. 8번의 기회, 갈수록 빨라지고 0ms 는 딱 한 프레임뿐!\n"
                "내 기록(-33ms · 0ms · +33ms?) 댓글로 남기기 · 티켓팅 메이트 태그 👥"
                f"{song_line}\n\n"
                f"{_follow_loop(date)}\n\n{HASHTAGS} #티켓팅 #멈춰챌린지 #{group} #{group}콘서트"
