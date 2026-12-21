@@ -1,0 +1,10 @@
+{
+  "_comment": "Cloudinary 생성 배경을 저장소(assets/cloud_bg/)로 동기화 — sync_cloud_assets.yml 가 이 파일 변경 시 1080x1920 으로 받아 커밋. 이유: 이 개발 컨테이너는 res.cloudinary.com 에 접근 못 해 배경을 육안 검수할 수 없었고, 게시 런타임의 네트워크 의존도 없앤다. _cloud_bg() 는 저장소 사본을 먼저 쓴다.",
+  "ids": [
+    "manwon/vs_bg/xmas_stage", "manwon/vs_bg/xmas_snow",
+    "manwon/vs_bg/newyear_fireworks", "manwon/vs_bg/newyear_sunrise",
+    "manwon/vs_bg/winter_ski", "manwon/vs_bg/winter_street",
+    "manwon/vs_bg/spring_blossom", "manwon/vs_bg/studio_neon",
+    "manwon/tk_bg/arena_night", "manwon/tk_bg/phone_hand"
+  ]
+}

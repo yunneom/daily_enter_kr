@@ -1115,6 +1115,10 @@ VS_CACHE = ROOT / "output_enter" / "vs_bg"
 
 
 def _cloud_bg(public_id: str, transform: str, cache: Path):
+    # 저장소 사본(sync_cloud_assets.yml) 우선 — 네트워크 없이 검수된 배경을 쓴다.
+    repo = ROOT / "assets" / "cloud_bg" / (public_id.replace("/", "_") + ".jpg")
+    if repo.exists() and repo.stat().st_size > 5000:
+        return repo
     if cache.exists() and cache.stat().st_size > 5000:
         return cache
     cloud = os.environ.get("CLOUDINARY_CLOUD_NAME", "").strip()

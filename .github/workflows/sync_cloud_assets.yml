@@ -1,0 +1,41 @@
+name: ☁️ Cloudinary 배경 저장소 동기화
+
+# data/cloud_assets.json 의 public_id 들을 1080x1920 jpg 로 받아 assets/cloud_bg/ 에 커밋.
+# (개발 컨테이너에서 Cloudinary 접근 불가 → 육안 검수 + 런타임 네트워크 의존 제거)
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/cloud_assets.json'
+      - '.github/workflows/sync_cloud_assets.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download
+        env:
+          CLOUD: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+        run: |
+          mkdir -p assets/cloud_bg
+          for id in $(python3 -c "import json;print(' '.join(json.load(open('data/cloud_assets.json'))['ids']))"); do
+            out="assets/cloud_bg/$(echo "$id" | tr '/' '_').jpg"
+            if [ -s "$out" ]; then echo "보유: $out"; continue; fi
+            curl -fsSL -o "$out" "https://res.cloudinary.com/${CLOUD}/image/upload/c_fill,w_1080,h_1920,q_90/${id}.jpg" \
+              && echo "✅ $out" || { echo "⚠️ 실패: $id"; rm -f "$out"; }
+          done
+      - name: Commit
+        run: |
+          git add assets/cloud_bg
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "assets: Cloudinary 배경 동기화 [skip ci]"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+          git push origin "HEAD:${GITHUB_REF_NAME}"
