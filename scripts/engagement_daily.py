@@ -1342,13 +1342,37 @@ def run_ticketing(date, dry):
                       meta={"group": group}, cover=cov)
 
 
+# ─────────────────────────────────────────── 2027 생일별 운세 랭킹(캐러셀) ──
+def run_birthday_rank(date, dry):
+    """레퍼런스 '2027 생일별 운세 랭킹'(공유 2.6만·저장 2,238) — 자체 수비학 공식 순위 +
+    걸그룹(성인) 멤버 생일 표시. 연 1회성(topic_id 연도 멱등)."""
+    topic_id = "eng_birthday_rank_2027"
+    if not dry and _already_posted(topic_id):
+        print("✅ 2027 생일 운세 랭킹 이미 게시 — skip")
+        return 0
+    from make_birthday_rank import make_slides, ranking
+    out = OUT / "birthday_rank_2027"
+    slides = make_slides(out, 2027, date)
+    top = ranking(2027)[:3]
+    top_txt = " · ".join(f"{r}위 {m}월 {d}일" for r, m, d in top)
+    caption = ("🔮 2027 생일별 운세 랭킹 — 내 생일은 몇 위? 최애 생일도 찾아봐!\n"
+               f"{top_txt}\n"
+               "365일 전체 순위는 옆으로 넘겨서 확인 · 핑크 점 = 걸그룹 멤버 생일\n\n"
+               "💬 내 생일 순위 댓글로 남기기 · 👥 친구 생일도 태그해서 확인시켜주기\n"
+               "📌 저장해두고 새해에 다시 보기\n\n"
+               "※ 수비학 개인년 수로 계산한 자체 순위예요(동수는 임의 순). 근거 없는 재미용이니 가볍게 즐겨주세요.\n\n"
+               f"{HASHTAGS} #2027운세 #생일운세 #신년운세 #생일랭킹 #최애생일")
+    return _post_carousel(slides, caption, "내 생일은 몇 위였어요? 최애 생일 순위도 댓글로! 🔮",
+                          topic_id, "2027 생일별 운세 랭킹", "eng_birthday_rank", dry)
+
+
 # ──────────────────────────────────────────────────────────── main ──
 FORMATS = {
     "balance": run_balance, "pause": run_pause, "unit": run_unit,
     "chemi": run_chemi, "chemi_result": run_chemi_result, "brandrep": run_brandrep,
     "quiz": run_quiz, "calendar": run_calendar, "rookie": run_rookie,
     "emoji_quiz": run_emoji_quiz, "friday": run_friday, "bingo": run_bingo,
-    "pick3": run_pick3, "vs": run_vs, "stopball": run_stopball, "ticketing": run_ticketing,
+    "pick3": run_pick3, "vs": run_vs, "stopball": run_stopball, "ticketing": run_ticketing, "birthday_rank": run_birthday_rank,
 }
 # 2026-09 편성 축소 — 조회수 붕괴(계정 전체 20~30 조회) 대응.
 # 인사이트 누적(8/22~9/2): pause 27·7·22·0 조회, unit/balance/chemi 캐러셀 좋아요 0~1,
