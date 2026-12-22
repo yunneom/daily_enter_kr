@@ -2,17 +2,6 @@
   "version": 1,
   "entries": [
     {
-      "posted_at": "2026-08-24T13:39:13.648088+09:00",
-      "topic_id": "slot_girlgroup_5x3",
-      "title": "🎰 슬롯머신 걸그룹 조합",
-      "style": "slot_machine",
-      "seed": 2609,
-      "ig_media_id": "18136551151591057",
-      "youtube_id": "W4xUvymqktM",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
       "posted_at": "2026-08-24T18:42:56.667230+09:00",
       "topic_id": "girlgroup_4gen_tier3_10k",
       "title": "만원으로 4세대 걸그룹 3티어편",
@@ -1340,6 +1329,20 @@
       "bgm": null,
       "meta": {
         "game": "hat"
+      }
+    },
+    {
+      "posted_at": "2026-12-22T13:59:35.523502+09:00",
+      "topic_id": "eng_voxel_mic",
+      "title": "블록 아이돌 타이밍 — 날아온 마이크를 잡는 순간",
+      "style": "eng_voxel",
+      "seed": null,
+      "ig_media_id": "18117946235615466",
+      "youtube_id": "A2dgYJzVsbk",
+      "threads_id": null,
+      "bgm": null,
+      "meta": {
+        "game": "mic"
       }
     }
   ]
