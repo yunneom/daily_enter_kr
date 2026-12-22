@@ -2,39 +2,6 @@
   "version": 1,
   "entries": [
     {
-      "posted_at": "2026-08-23T18:24:15.229350+09:00",
-      "topic_id": "slot_girlgroup_5x3",
-      "title": "🎰 슬롯머신 걸그룹 조합",
-      "style": "slot_machine",
-      "seed": 2603,
-      "ig_media_id": "17902053972555360",
-      "youtube_id": "Zhu1zTocKKM",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
-      "posted_at": "2026-08-24T10:45:50.063686+09:00",
-      "topic_id": "girlgroup_4gen_tier1_10k",
-      "title": "만원으로 4세대 걸그룹 1티어편",
-      "style": "emblem",
-      "seed": 2606,
-      "ig_media_id": "18127977958667083",
-      "youtube_id": "pWBBfitn_Cs",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
-      "posted_at": "2026-08-24T12:31:02.216292+09:00",
-      "topic_id": "eng_unit_2026-08-24",
-      "title": "드림 유닛 빌더 2026-08-24",
-      "style": "eng_unit",
-      "seed": null,
-      "ig_media_id": "18352513096220465",
-      "youtube_id": null,
-      "threads_id": null,
-      "bgm": null
-    },
-    {
       "posted_at": "2026-08-24T13:39:13.648088+09:00",
       "topic_id": "slot_girlgroup_5x3",
       "title": "🎰 슬롯머신 걸그룹 조합",
@@ -1360,6 +1327,20 @@
       "youtube_id": null,
       "threads_id": null,
       "bgm": null
+    },
+    {
+      "posted_at": "2026-12-22T12:58:49.343090+09:00",
+      "topic_id": "eng_voxel_hat",
+      "title": "블록 아이돌 타이밍 — 산타 모자가 머리에 닿는 순간",
+      "style": "eng_voxel",
+      "seed": null,
+      "ig_media_id": "18043859426906770",
+      "youtube_id": "rHuRNWOJNxQ",
+      "threads_id": null,
+      "bgm": null,
+      "meta": {
+        "game": "hat"
+      }
     }
   ]
 }
