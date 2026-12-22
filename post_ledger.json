@@ -1372,6 +1372,20 @@
       "meta": {
         "game": "star"
       }
+    },
+    {
+      "posted_at": "2026-12-22T17:02:21.797961+09:00",
+      "topic_id": "eng_voxel_heart",
+      "title": "블록 아이돌 타이밍 — 하트 반쪽이 합쳐지는 순간",
+      "style": "eng_voxel",
+      "seed": null,
+      "ig_media_id": "18131989489933921",
+      "youtube_id": "OwqRqxUH5nI",
+      "threads_id": null,
+      "bgm": null,
+      "meta": {
+        "game": "heart"
+      }
     }
   ]
 }
