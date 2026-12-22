@@ -101,11 +101,11 @@ def make_real_ticketing_video(group: str, out_mp4: Path, bgm_path: Optional[Path
     f_k = _font("SemiBold", 28)
     ad.text((40, 110), "TICKET OPEN", font=f_k, fill=ACCENT)
     f_g = _heavy(54)
-    gname = f"{group} 콘서트"
+    gname = f"{group} 가상 콘서트"
     while ad.textlength(gname, font=f_g) > sw - 80 and f_g.size > 34:
         f_g = _heavy(f_g.size - 4)
     ad.text((40, 150), gname, font=f_g, fill=(255, 255, 255))
-    ad.text((40, 222), "2027 WORLD TOUR · SEOUL", font=_font("Medium", 26), fill=(150, 150, 170))
+    ad.text((40, 222), "가상 티켓팅 게임 · 실제 공연 아님", font=_font("Medium", 26), fill=(150, 150, 170))
     ad.rounded_rectangle([40, 290, sw - 40, 292], radius=1, fill=(40, 40, 60))
     ad.text((40, 320), "오픈까지", font=_font("SemiBold", 30), fill=(160, 160, 180))
 

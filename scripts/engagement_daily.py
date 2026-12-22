@@ -1328,7 +1328,7 @@ def run_ticketing(date, dry):
             song_line = f"\n🎧 {group} 최신곡 '{sg['title']}' 들으면서 재도전!"
     except Exception:
         pass
-    caption = (f"🎫 20:00:00 정각, {group} 콘서트 티켓팅 — 딱! 멈춰봐\n"
+    caption = (f"🎫 20:00:00 정각, {group} 가상 티켓팅 게임 — 딱! 멈춰봐\n(실제 공연·예매 일정이 아닌 타이밍 게임이에요)\n"
                "정확히 0ms에 멈추면 VIP 1열. 8번의 기회, 갈수록 빨라지고 0ms 는 딱 한 프레임뿐!\n"
                "내 기록(-33ms · 0ms · +33ms?) 댓글로 남기기 · 티켓팅 메이트 태그 👥"
                f"{song_line}\n\n"
@@ -1340,6 +1340,37 @@ def run_ticketing(date, dry):
                       topic_id, f"멈춰서 티켓팅 {group}", "eng_ticketing", dry,
                       yt_title=f"20:00:00 정각에 딱! 멈춰봐 — {group} 티켓팅 0ms 도전 #shorts",
                       meta={"group": group}, cover=cov)
+
+
+# ───────────────────────────────────────── 블록 아이돌 타이밍 5부작(복셀 3D) ──
+VOXEL_GAMES = {  # key: (커버 한 줄, 캡션 첫 줄, 전용 태그) — 영상은 tools/voxel 로 미리 렌더해 커밋
+    "hat": ("산타 모자가 머리에 닿는 순간", "🎅 산타 모자가 머리에 닿는 순간, 딱! 멈춰봐", "#크리스마스 #산타"),
+    "mic": ("날아온 마이크를 잡는 순간", "🎤 날아온 마이크를 잡는 순간, 딱! 멈춰봐", "#마이크 #무대"),
+    "five": ("둘의 하이파이브가 닿는 순간", "🙌 둘의 하이파이브가 닿는 순간, 딱! 멈춰봐", "#하이파이브 #친구태그"),
+    "star": ("점프해서 별을 콩! 닿는 순간", "⭐ 점프해서 별을 콩! 닿는 순간, 딱! 멈춰봐", "#점프 #별"),
+    "heart": ("하트 반쪽이 합쳐지는 순간", "💗 하트 반쪽이 합쳐지는 순간, 딱! 멈춰봐", "#하트 #하트챌린지"),
+}
+
+
+def run_voxel(date, dry):
+    """미게시분 중 다음 1편을 게시 (topic_id=eng_voxel_<key> 멱등). 창작 캐릭터라 실존 인물 없음."""
+    key = next((k for k in VOXEL_GAMES if not _already_posted(f"eng_voxel_{k}")), None)
+    if key is None:
+        print("✅ 블록 아이돌 5부작 모두 게시됨 — skip")
+        return 0
+    name, head, tags = VOXEL_GAMES[key]
+    no = list(VOXEL_GAMES).index(key) + 1
+    base = ROOT / "assets" / "voxel"
+    caption = (f"{head}\n"
+               "기회는 8번, 0ms 는 딱 한 프레임뿐!\n\n"
+               "0ms 센터 확정 · ±33ms 데뷔조 · ±133ms 연습생\n"
+               "💬 내 기록 댓글로 남기고 👥 친구랑 대결하기\n\n"
+               f"블록 아이돌 타이밍 게임 {no}/{len(VOXEL_GAMES)}편\n\n"
+               f"#타이밍게임 #멈춰챌린지 #멈춰봐 #반응속도테스트 #복셀아트 #픽셀아트 #아이돌 {tags}")
+    return _post_reel(base / f"{key}.mp4", caption, "몇 ms 나왔어요? 기록 댓글로! ⏱️",
+                      f"eng_voxel_{key}", f"블록 아이돌 타이밍 — {name}", "eng_voxel", dry,
+                      yt_title=f"{name} 딱! 멈춰봐 #타이밍게임 #shorts",
+                      meta={"game": key}, cover=base / f"{key}.jpg")
 
 
 # ─────────────────────────────────────────── 2027 생일별 운세 랭킹(캐러셀) ──
@@ -1372,7 +1403,7 @@ FORMATS = {
     "chemi": run_chemi, "chemi_result": run_chemi_result, "brandrep": run_brandrep,
     "quiz": run_quiz, "calendar": run_calendar, "rookie": run_rookie,
     "emoji_quiz": run_emoji_quiz, "friday": run_friday, "bingo": run_bingo,
-    "pick3": run_pick3, "vs": run_vs, "stopball": run_stopball, "ticketing": run_ticketing, "birthday_rank": run_birthday_rank,
+    "pick3": run_pick3, "vs": run_vs, "stopball": run_stopball, "ticketing": run_ticketing, "birthday_rank": run_birthday_rank, "voxel": run_voxel,
 }
 # 2026-09 편성 축소 — 조회수 붕괴(계정 전체 20~30 조회) 대응.
 # 인사이트 누적(8/22~9/2): pause 27·7·22·0 조회, unit/balance/chemi 캐러셀 좋아요 0~1,
