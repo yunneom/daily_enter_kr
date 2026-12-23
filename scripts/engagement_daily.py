@@ -1373,6 +1373,43 @@ def run_voxel(date, dry):
                       meta={"game": key}, cover=base / f"{key}.jpg")
 
 
+# ─────────────────────────────── 크리스마스 솔로탈출 타이밍 게임(클레이 3D) ──
+CLAY_SKILL = ("멈춘 화면에 솔로탈출 확률이 떠요. 100%는 딱 0.03초!\n\n"
+              "💬 몇 % 나왔는지 댓글로 · 👥 솔로 친구한테 보내서 같이 확인하기")
+CLAY_DRAW = ("영상을 아무 데서나 멈추면 결과가 나와요. 첫 번째 결과만 인정!\n\n"
+             "💬 뭐 나왔는지 댓글로 · 👥 솔로 친구한테 보내서 같이 뽑기")
+CLAY_GAMES = {  # key: (제목, 캡션 첫 줄, 본문)
+    "heart": ("두 하트가 만날 때 멈춰봐", "💕 크리스마스 1일 애인 구합니다. 진지합니다.\n두 하트가 딱 만날 때 멈추면 생긴대요", CLAY_SKILL),
+    "type": ("멈추면 나오는 크리스마스 내 애인", "🎁 크리스마스에 생길 내 애인은 어떤 스타일?", CLAY_DRAW),
+    "arrow": ("큐피드 화살이 꽂히는 순간", "💘 큐피드 화살이 하트에 꽂히는 순간 멈춰봐", CLAY_SKILL),
+    "hands": ("두 사람 손끝이 스치는 순간", "🧤 눈 오는 날, 손끝이 스치는 순간 멈춰봐", CLAY_SKILL),
+    "thread": ("인연의 빨간 실이 이어지는 순간", "🎀 인연의 빨간 실이 이어지는 순간 멈춰봐", CLAY_SKILL),
+    "star": ("별이 트리 꼭대기에 꽂히는 순간", "⭐ 크리스마스이브! 별이 트리에 꽂히는 순간 멈추면 소원 성취", CLAY_SKILL),
+    "when": ("멈추면 나오는 내 솔로 탈출 날짜", "📅 나 솔로 언제 탈출해? 멈추면 날짜가 나와요", CLAY_DRAW),
+    "bubble": ("내 고백 톡이 도착하는 순간", "💌 내 고백 톡이 도착하는 순간 멈춰봐 (읽씹 주의)", CLAY_SKILL),
+    "mug": ("핫초코 두 잔이 짠 하는 순간", "☕ 핫초코 두 잔이 짠! 하는 순간 멈춰봐", CLAY_SKILL),
+    "snowman": ("눈사람 머리가 얹히는 순간", "⛄ 눈사람 머리가 쏙 얹히는 순간 멈춰봐", CLAY_SKILL),
+}
+
+
+def run_clay(date, dry):
+    """CLAY_KEY 1편 게시(clay_scheduler.py 가 시각 관리). 창작 캐릭터 — 실존 인물 없음."""
+    key = os.environ.get("CLAY_KEY", "")
+    if key not in CLAY_GAMES:
+        print(f"❌ CLAY_KEY 필요: {', '.join(CLAY_GAMES)}")
+        return 1
+    if not dry and _already_posted(f"eng_clay_{key}"):
+        print(f"✅ {key} 이미 게시 — skip")
+        return 0
+    title, head, body = CLAY_GAMES[key]
+    base = ROOT / "assets" / "clay"
+    caption = (f"{head}\n\n{body}\n\n※ 재미로 보는 게임이에요\n\n"
+               "#크리스마스 #솔로탈출 #솔크 #멈춰챌린지 #타이밍게임 #pausechallenge #크리스마스이브")
+    return _post_reel(base / f"{key}.mp4", caption, "첫 판에 뭐 나왔어요? 솔직하게 댓글로 🎄",
+                      f"eng_clay_{key}", f"솔로탈출 게임 — {title}", "eng_clay", dry,
+                      yt_title=f"{title} 🎄 솔로탈출 확률은? #shorts", meta={"game": key}, cover=base / f"{key}.jpg")
+
+
 # ─────────────────────────────────────────── 2027 생일별 운세 랭킹(캐러셀) ──
 def run_birthday_rank(date, dry):
     """레퍼런스 '2027 생일별 운세 랭킹'(공유 2.6만·저장 2,238) — 자체 수비학 공식 순위 +
@@ -1403,7 +1440,7 @@ FORMATS = {
     "chemi": run_chemi, "chemi_result": run_chemi_result, "brandrep": run_brandrep,
     "quiz": run_quiz, "calendar": run_calendar, "rookie": run_rookie,
     "emoji_quiz": run_emoji_quiz, "friday": run_friday, "bingo": run_bingo,
-    "pick3": run_pick3, "vs": run_vs, "stopball": run_stopball, "ticketing": run_ticketing, "birthday_rank": run_birthday_rank, "voxel": run_voxel,
+    "pick3": run_pick3, "vs": run_vs, "stopball": run_stopball, "ticketing": run_ticketing, "birthday_rank": run_birthday_rank, "voxel": run_voxel, "clay": run_clay,
 }
 # 2026-09 편성 축소 — 조회수 붕괴(계정 전체 20~30 조회) 대응.
 # 인사이트 누적(8/22~9/2): pause 27·7·22·0 조회, unit/balance/chemi 캐러셀 좋아요 0~1,
