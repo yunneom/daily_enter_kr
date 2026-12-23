@@ -2,17 +2,6 @@
   "version": 1,
   "entries": [
     {
-      "posted_at": "2026-08-25T18:33:43.060315+09:00",
-      "topic_id": "girlgroup_4gen_tier2_10k",
-      "title": "만원으로 4세대 걸그룹 2티어편",
-      "style": "emblem",
-      "seed": 2625,
-      "ig_media_id": "18180899656421569",
-      "youtube_id": "NbewAv6w_HA",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
       "posted_at": "2026-08-26T10:45:49.877680+09:00",
       "topic_id": "girlgroup_allstar_photo_10k",
       "title": "만원으로 걸그룹 올스타 만들기",
@@ -1383,6 +1372,20 @@
       "bgm": null,
       "meta": {
         "game": "type"
+      }
+    },
+    {
+      "posted_at": "2026-12-23T19:00:46.617115+09:00",
+      "topic_id": "eng_clay_arrow",
+      "title": "클레이 타이밍 게임 — 큐피드 화살이 꽂히는 순간",
+      "style": "eng_clay",
+      "seed": null,
+      "ig_media_id": "18094118426276302",
+      "youtube_id": "BuI8GDHwg0Y",
+      "threads_id": null,
+      "bgm": null,
+      "meta": {
+        "game": "arrow"
       }
     }
   ]
