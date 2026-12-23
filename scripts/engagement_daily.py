@@ -1389,6 +1389,15 @@ CLAY_GAMES = {  # key: (제목, 캡션 첫 줄, 본문)
     "bubble": ("내 고백 톡이 도착하는 순간", "💌 내 고백 톡이 도착하는 순간 멈춰봐 (읽씹 주의)", CLAY_SKILL),
     "mug": ("핫초코 두 잔이 짠 하는 순간", "☕ 핫초코 두 잔이 짠! 하는 순간 멈춰봐", CLAY_SKILL),
     "snowman": ("눈사람 머리가 얹히는 순간", "⛄ 눈사람 머리가 쏙 얹히는 순간 멈춰봐", CLAY_SKILL),
+    # 후속편(2026-12-23) — '친구에게 보내는 것 자체가 놀이'가 되는 소재. 4번째 값 = 해시태그
+    "cookie": ("친구랑 나, 쿠키 반쪽이 맞는 순간", "🍪 이거 친구한테 보내고 같이 멈춰봐. 우리 케미 몇 %?",
+               "각자 한 번씩만! 더 낮게 나온 사람이 쿠키 사기 🍪\n\n💬 둘 다 몇 % 나왔는지 댓글로", "#크리스마스 #친구태그 #찐친 #케미테스트"),
+    "friend": ("멈추면 나오는 이거 보낸 친구의 정체", "📩 나한테 이 영상 보낸 사람의 정체는?",
+               "멈추면 결과가 나와요. 첫 번째 결과만 인정!\n\n👥 친구한테 보내고 뭐 나왔는지 캡처로 답장받기", "#크리스마스 #찐친 #친구테스트 #친구태그"),
+    "coin": ("복주머니에 동전이 쏙 들어가는 순간", "🧧 2027년 내 재물운은 몇 %? 동전이 쏙! 들어갈 때 멈춰봐",
+             "100%는 딱 0.03초!\n\n💬 몇 % 나왔는지 댓글로 · 👥 새해 복 보내고 싶은 사람한테 공유하기", "#2027 #새해운세 #재물운 #새해복많이받으세요"),
+    "bell": ("제야의 종이 울리는 순간", "🔔 올해의 마지막 날! 소원 빌고 제야의 종이 울리는 순간 멈춰봐",
+             "100%는 딱 0.03초!\n\n💬 새해 소원이랑 몇 % 나왔는지 댓글로 · 👥 같이 새해 맞을 친구한테 보내기", "#제야의종 #새해소원 #2027 #새해복많이받으세요"),
 }
 
 
@@ -1401,13 +1410,14 @@ def run_clay(date, dry):
     if not dry and _already_posted(f"eng_clay_{key}"):
         print(f"✅ {key} 이미 게시 — skip")
         return 0
-    title, head, body = CLAY_GAMES[key]
+    title, head, body, *extra = CLAY_GAMES[key]
+    tags = extra[0] if extra else "#크리스마스 #솔로탈출 #솔크 #크리스마스이브"
     base = ROOT / "assets" / "clay"
     caption = (f"{head}\n\n{body}\n\n※ 재미로 보는 게임이에요\n\n"
-               "#크리스마스 #솔로탈출 #솔크 #멈춰챌린지 #타이밍게임 #pausechallenge #크리스마스이브")
-    return _post_reel(base / f"{key}.mp4", caption, "첫 판에 뭐 나왔어요? 솔직하게 댓글로 🎄",
-                      f"eng_clay_{key}", f"솔로탈출 게임 — {title}", "eng_clay", dry,
-                      yt_title=f"{title} 🎄 솔로탈출 확률은? #shorts", meta={"game": key}, cover=base / f"{key}.jpg")
+               f"{tags} #멈춰챌린지 #타이밍게임 #pausechallenge")
+    return _post_reel(base / f"{key}.mp4", caption, "첫 판에 뭐 나왔어요? 솔직하게 댓글로 👇",
+                      f"eng_clay_{key}", f"클레이 타이밍 게임 — {title}", "eng_clay", dry,
+                      yt_title=f"{title}, 멈춰봐! #멈춰챌린지 #shorts", meta={"game": key}, cover=base / f"{key}.jpg")
 
 
 # ─────────────────────────────────────────── 2027 생일별 운세 랭킹(캐러셀) ──

@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent.parent
 KST = timezone(timedelta(hours=9))
 BUDGET = float(os.environ.get("BUDGET_SEC", 5 * 3600))
+MAX_IDLE = 20 * 3600
 MIN_GAP = timedelta(minutes=45)   # 늦게 시작해도 몰아서 올리지 않는다
 BRANCH = os.environ.get("GITHUB_REF_NAME", "main")
 
@@ -46,6 +47,9 @@ def main() -> int:
         wait = (at - datetime.now(KST)).total_seconds()
         left = end - time.monotonic()
         print(f"⏱ 다음: {key} @ {at:%m-%d %H:%M} KST ({max(0, wait) / 60:.0f}분 뒤)", flush=True)
+        if wait > MAX_IDLE:       # 며칠 뒤 슬롯을 기다리며 러너를 붙잡지 않는다 — 매일 새벽 cron 이 이어받음
+            print("💤 다음 슬롯이 멀어 종료 (매일 cron 이 다시 확인)")
+            return 0
         if wait > left:
             time.sleep(max(0, left))
             print("🔁 시간 예산 종료 — 다음 실행으로 이어감")

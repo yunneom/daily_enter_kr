@@ -7,7 +7,7 @@ on:
     branches: [main]
     paths: ['.github/workflows/clay_schedule.yml']
   schedule:
-    - cron: '30 20 23 12 *'   # 이어달리기가 끊겼을 때 대비 (12/24 새벽)
+    - cron: '30 20 * * *'   # 매일 05:30 KST(지연 포함 정오 전 시작) — 20시간 안에 슬롯이 없으면 바로 종료
   workflow_dispatch:
 
 permissions:

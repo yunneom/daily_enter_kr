@@ -1,7 +1,7 @@
 // node render.js <game> <out.mp4> [--probe]  (three@0.160.0, galmuri, playwright 필요)
 const {chromium}=require('playwright'),{spawn}=require('child_process'),fs=require('fs'),path=require('path');
 const [,,game,out,probe]=process.argv,N=6;let s=[...game].reduce((a,c)=>a*31+c.charCodeAt(0)|0,2027)>>>0;const rnd=()=>(s=(s*1664525+1013904223)>>>0)/2**32,ri=(a,b)=>a+Math.floor(rnd()*(b-a+1));
-const F=[],hits=[];const D={type:10,when:10}[game];if(D){for(let i=0;i<70;i++){F.push([Math.floor(i%2?0:0)||(i*7%D),1,1]);F.push(F[F.length-1])}hits.push(0)}else for(let n=1;n<=N;n++){const pre=Math.max(9,14-n);for(let i=ri(6,13);i--;)F.push([null,pre,n]);for(let r=-pre;r<=6;r++){if(r===0)hits.push(F.length/30);F.push([r,pre,n])}}
+const F=[],hits=[];const D={type:10,when:10,friend:10}[game];if(D){for(let i=0;i<70;i++){F.push([Math.floor(i%2?0:0)||(i*7%D),1,1]);F.push(F[F.length-1])}hits.push(0)}else for(let n=1;n<=N;n++){const pre=Math.max(9,14-n);for(let i=ri(6,13);i--;)F.push([null,pre,n]);for(let r=-pre;r<=6;r++){if(r===0)hits.push(F.length/30);F.push([r,pre,n])}}
 (async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--allow-file-access-from-files']}),p=await b.newPage({viewport:{width:1080,height:1920}});
 p.on('pageerror',e=>{console.error(e);process.exit(1)});await p.goto('file://'+path.resolve('scene.html'));await p.evaluate(g=>{init(g);return document.fonts.load('40px P','가')},game);await p.evaluate(()=>document.fonts.ready);
 const shot=async i=>{await p.evaluate(a=>draw(...a),[i,...F[i],N]);return p.screenshot({type:'jpeg',quality:95})};
