@@ -2,28 +2,6 @@
   "version": 1,
   "entries": [
     {
-      "posted_at": "2026-08-24T18:42:56.667230+09:00",
-      "topic_id": "girlgroup_4gen_tier3_10k",
-      "title": "만원으로 4세대 걸그룹 3티어편",
-      "style": "emblem",
-      "seed": 2614,
-      "ig_media_id": "18107888822034890",
-      "youtube_id": "AJPf8NRpXmE",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
-      "posted_at": "2026-08-25T10:40:46.283201+09:00",
-      "topic_id": "girlgroup_5gen_tier1_10k",
-      "title": "만원으로 5세대 걸그룹 1티어편",
-      "style": "emblem",
-      "seed": 2617,
-      "ig_media_id": "18135913135621701",
-      "youtube_id": "oFZ7RFPaiQw",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
       "posted_at": "2026-08-25T12:26:05.075851+09:00",
       "topic_id": "eng_balance_2026-08-25",
       "title": "밸런스게임 2026-08-25",
@@ -1385,6 +1363,26 @@
       "bgm": null,
       "meta": {
         "game": "heart"
+      }
+    },
+    {
+      "posted_at": "2026-12-23T12:01:31.287764+09:00",
+      "topic_id": "eng_vs_2026-12-23",
+      "title": "크리스마스 VS 06",
+      "style": "eng_vs",
+      "seed": null,
+      "ig_media_id": "18226100053343948",
+      "youtube_id": "t7yB94HZIWk",
+      "threads_id": null,
+      "bgm": null,
+      "meta": {
+        "q": "트리 꾸미기, 누구랑 같이 할래?",
+        "members": [
+          "안유진",
+          "지원"
+        ],
+        "season": "xmas2026",
+        "n": 6
       }
     }
   ]
