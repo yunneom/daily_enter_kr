@@ -2,34 +2,6 @@
   "version": 1,
   "entries": [
     {
-      "posted_at": "2026-08-25T12:26:05.075851+09:00",
-      "topic_id": "eng_balance_2026-08-25",
-      "title": "밸런스게임 2026-08-25",
-      "style": "eng_balance",
-      "seed": null,
-      "ig_media_id": "17918421153223393",
-      "youtube_id": null,
-      "threads_id": null,
-      "bgm": null,
-      "meta": {
-        "q_idx": [
-          13,
-          39
-        ]
-      }
-    },
-    {
-      "posted_at": "2026-08-25T13:33:33.930838+09:00",
-      "topic_id": "girlgroup_4gen_tier3_10k",
-      "title": "만원으로 4세대 걸그룹 3티어편",
-      "style": "emblem",
-      "seed": 2620,
-      "ig_media_id": "18097056605369848",
-      "youtube_id": "kYHDBdYrgnc",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
       "posted_at": "2026-08-25T18:33:43.060315+09:00",
       "topic_id": "girlgroup_4gen_tier2_10k",
       "title": "만원으로 4세대 걸그룹 2티어편",
@@ -1383,6 +1355,20 @@
         ],
         "season": "xmas2026",
         "n": 6
+      }
+    },
+    {
+      "posted_at": "2026-12-23T15:01:24.030484+09:00",
+      "topic_id": "eng_clay_heart",
+      "title": "솔로탈출 게임 — 두 하트가 만날 때 멈춰봐",
+      "style": "eng_clay",
+      "seed": null,
+      "ig_media_id": "17952805221393905",
+      "youtube_id": "ve8bIWnQpjI",
+      "threads_id": null,
+      "bgm": null,
+      "meta": {
+        "game": "heart"
       }
     }
   ]
