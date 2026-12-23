@@ -1,9 +1,9 @@
 {
   "_comment": "크리스마스 솔로탈출 타이밍 게임 10편 예약(KST). clay_scheduler.py 가 시각 순으로 게시. key=assets/clay/<key>.mp4. 게시 여부는 post_ledger(eng_clay_<key>)로 판단 — 시각만 바꾸거나 줄을 지우면 반영된다.",
   "slots": [
-    {"at": "2026-12-23T16:30", "key": "heart"},
-    {"at": "2026-12-23T18:00", "key": "type"},
-    {"at": "2026-12-23T19:30", "key": "arrow"},
+    {"at": "2026-12-23T15:00", "key": "heart"},
+    {"at": "2026-12-23T17:00", "key": "type"},
+    {"at": "2026-12-23T19:00", "key": "arrow"},
     {"at": "2026-12-23T21:00", "key": "hands"},
     {"at": "2026-12-23T22:30", "key": "thread"},
     {"at": "2026-12-24T10:00", "key": "star"},

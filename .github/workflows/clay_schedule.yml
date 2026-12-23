@@ -1,0 +1,52 @@
+name: 🎄 크리스마스 솔로탈출 게임 예약 게시
+
+# data/clay_schedule.json 시각대로 게시. 6시간 잡 제한 때문에 5시간마다 스스로 이어 달린다.
+# 중단: 이 워크플로를 Disable 하거나 실행 중인 run 을 Cancel.
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/clay_schedule.yml']
+  schedule:
+    - cron: '30 20 23 12 *'   # 이어달리기가 끊겼을 때 대비 (12/24 새벽)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: clay-schedule
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install requests pillow
+      - name: Wait & post
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_UPLOAD_PRESET: ${{ secrets.CLOUDINARY_UPLOAD_PRESET }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rc=0; python scripts/clay_scheduler.py || rc=$?
+          if [ "$rc" = 10 ]; then gh workflow run clay_schedule.yml --ref "$GITHUB_REF_NAME"; exit 0; fi
+          exit $rc
+      - name: Alert on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue create --repo "${{ github.repository }}" --title "🚨 예약 게시 실패: 크리스마스 솔로탈출 게임" --body "[실행 로그](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}) 확인 후 재실행하면 남은 편부터 이어집니다." || true
