@@ -1370,6 +1370,20 @@
       "meta": {
         "game": "heart"
       }
+    },
+    {
+      "posted_at": "2026-12-23T17:00:48.694641+09:00",
+      "topic_id": "eng_clay_type",
+      "title": "클레이 타이밍 게임 — 멈추면 나오는 크리스마스 내 애인",
+      "style": "eng_clay",
+      "seed": null,
+      "ig_media_id": "17976383694192844",
+      "youtube_id": "O4UHHgI2FOk",
+      "threads_id": null,
+      "bgm": null,
+      "meta": {
+        "game": "type"
+      }
     }
   ]
 }
