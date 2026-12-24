@@ -1401,6 +1401,20 @@
       "meta": {
         "game": "hands"
       }
+    },
+    {
+      "posted_at": "2026-12-24T10:21:01.358744+09:00",
+      "topic_id": "eng_clay_thread",
+      "title": "클레이 타이밍 게임 — 인연의 빨간 실이 이어지는 순간",
+      "style": "eng_clay",
+      "seed": null,
+      "ig_media_id": "18659686993063587",
+      "youtube_id": "QhlQZ-lwFSQ",
+      "threads_id": null,
+      "bgm": null,
+      "meta": {
+        "game": "thread"
+      }
     }
   ]
 }
