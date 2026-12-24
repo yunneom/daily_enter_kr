@@ -1387,6 +1387,20 @@
       "meta": {
         "game": "arrow"
       }
+    },
+    {
+      "posted_at": "2026-12-24T09:34:19.725680+09:00",
+      "topic_id": "eng_clay_hands",
+      "title": "클레이 타이밍 게임 — 두 사람 손끝이 스치는 순간",
+      "style": "eng_clay",
+      "seed": null,
+      "ig_media_id": "18161274925479346",
+      "youtube_id": "aRQkfjqJkrI",
+      "threads_id": null,
+      "bgm": null,
+      "meta": {
+        "game": "hands"
+      }
     }
   ]
 }
