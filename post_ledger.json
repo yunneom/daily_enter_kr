@@ -1447,6 +1447,20 @@
       "meta": {
         "game": "mug"
       }
+    },
+    {
+      "posted_at": "2026-12-24T22:00:45.678044+09:00",
+      "topic_id": "eng_clay_snowman",
+      "title": "클레이 타이밍 게임 — 눈사람 머리가 얹히는 순간",
+      "style": "eng_clay",
+      "seed": null,
+      "ig_media_id": "18485223859142045",
+      "youtube_id": "ftvpi8xI-UY",
+      "threads_id": null,
+      "bgm": null,
+      "meta": {
+        "game": "snowman"
+      }
     }
   ]
 }
