@@ -1418,6 +1418,26 @@
       "meta": {
         "game": "star"
       }
+    },
+    {
+      "posted_at": "2026-12-24T12:01:07.366992+09:00",
+      "topic_id": "eng_pick3_2026-12-24",
+      "title": "딱 한 명 3지선다 2026-12-24",
+      "style": "eng_pick3",
+      "seed": null,
+      "ig_media_id": "18175806739483833",
+      "youtube_id": "zMkbZbdgalk",
+      "threads_id": null,
+      "bgm": null,
+      "meta": {
+        "q": "방탈출 카페에 딱 한 명만 데려갈 수 있다면?",
+        "members": [
+          "수인",
+          "문수아",
+          "선미"
+        ],
+        "style": "scene"
+      }
     }
   ]
 }
