@@ -47,7 +47,7 @@ import requests
 
 GRAPH_API_VERSION = "v22.0"
 GRAPH_BASE = f"https://graph.instagram.com/{GRAPH_API_VERSION}"
-MEDIA_FETCH_LIMIT = 14         # 최근 N개 게시물 조회
+MEDIA_FETCH_LIMIT = 30         # 최근 N개 게시물 조회
 SNAPSHOT_RETENTION_DAYS = 90
 CAPTION_EXCERPT_CHARS = 80
 
@@ -106,6 +106,9 @@ def fetch_recent_media(ig_user_id: str, token: str, limit: int = MEDIA_FETCH_LIM
 # v22 마이그레이션(2026-07): 'plays' 폐기 → 'views'. 옛 이름이 하나라도 끼면
 # 호출 "전체"가 실패해 saved/shares 까지 통째로 유실됐다 (전 게시물 0으로 보인 원인).
 REELS_INSIGHT_METRICS = ["views", "reach", "saved", "shares", "total_interactions"]
+# 실측 시청 지표(2026-12-24) — 가상 관객 시뮬레이션 대신 이 값으로 첫 화면·길이를 판단한다.
+REELS_WATCH_METRICS = ["ig_reels_avg_watch_time", "reels_skip_rate"]
+_WARNED = set()
 
 
 # ─── 계정 단위 인사이트 (abc 송 퍼널 프록시) ───
@@ -211,6 +214,14 @@ def fetch_reels_insights(media_id: str, token: str) -> dict:
                     out.update(single)
                 elif e2:
                     print(f"     ✗ {metric}: {e2[:120]}")
+        # 시청 지표는 따로 호출 — 하나라도 미지원이면 위 기본 지표까지 유실되지 않게.
+        for metric in REELS_WATCH_METRICS:
+            single, e2 = _call([metric])
+            if single:
+                out.update(single)
+            elif e2 and metric not in _WARNED:
+                _WARNED.add(metric)
+                print(f"  ⚠️ {metric} 미수집: {e2[:160]}")
         # 하위 호환 별칭 — 기존 분석/다이제스트 코드는 'plays' 키를 읽는다.
         if "views" in out and "plays" not in out:
             out["plays"] = out["views"]
