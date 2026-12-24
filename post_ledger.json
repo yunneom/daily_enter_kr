@@ -2,17 +2,6 @@
   "version": 1,
   "entries": [
     {
-      "posted_at": "2026-08-26T18:37:23.098053+09:00",
-      "topic_id": "girlgroup_4gen_tier1_10k",
-      "title": "만원으로 4세대 걸그룹 1티어편",
-      "style": "emblem",
-      "seed": 2636,
-      "ig_media_id": "18154423399496232",
-      "youtube_id": "0Ecl4fBTq2I",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
       "posted_at": "2026-08-27T17:45:27.011348+09:00",
       "topic_id": "girlgroup_allstar_photo_10k",
       "title": "만원으로 걸그룹 올스타 만들기",
@@ -1443,6 +1432,20 @@
       "bgm": null,
       "meta": {
         "game": "bubble"
+      }
+    },
+    {
+      "posted_at": "2026-12-24T20:00:42.796871+09:00",
+      "topic_id": "eng_clay_mug",
+      "title": "클레이 타이밍 게임 — 핫초코 두 잔이 짠 하는 순간",
+      "style": "eng_clay",
+      "seed": null,
+      "ig_media_id": "18125583847974771",
+      "youtube_id": "K3aBwosBc2k",
+      "threads_id": null,
+      "bgm": null,
+      "meta": {
+        "game": "mug"
       }
     }
   ]
