@@ -1430,6 +1430,20 @@
       "meta": {
         "game": "when"
       }
+    },
+    {
+      "posted_at": "2026-12-24T16:00:57.150381+09:00",
+      "topic_id": "eng_clay_bubble",
+      "title": "클레이 타이밍 게임 — 내 고백 톡이 도착하는 순간",
+      "style": "eng_clay",
+      "seed": null,
+      "ig_media_id": "17888183595533997",
+      "youtube_id": "3mRbTdd0hFE",
+      "threads_id": null,
+      "bgm": null,
+      "meta": {
+        "game": "bubble"
+      }
     }
   ]
 }
