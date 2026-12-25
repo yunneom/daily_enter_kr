@@ -2,17 +2,6 @@
   "version": 1,
   "entries": [
     {
-      "posted_at": "2026-08-27T17:45:27.011348+09:00",
-      "topic_id": "girlgroup_allstar_photo_10k",
-      "title": "만원으로 걸그룹 올스타 만들기",
-      "style": "emblem",
-      "seed": 2646,
-      "ig_media_id": "17949694725253064",
-      "youtube_id": "lDOsrvSApRg",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
       "posted_at": "2026-08-27T22:00:34.818829+09:00",
       "topic_id": "eng_chemi_w202635",
       "title": "케미 듀오 투표 2026-W35",
@@ -1496,6 +1485,20 @@
       "bgm": null,
       "meta": {
         "game": "cookie"
+      }
+    },
+    {
+      "posted_at": "2026-12-25T20:00:46.227474+09:00",
+      "topic_id": "eng_clay_friend",
+      "title": "클레이 타이밍 게임 — 멈추면 나오는 이거 보낸 친구의 정체",
+      "style": "eng_clay",
+      "seed": null,
+      "ig_media_id": "18123289256037598",
+      "youtube_id": "JRj4Kgqnh-k",
+      "threads_id": null,
+      "bgm": null,
+      "meta": {
+        "game": "friend"
       }
     }
   ]
