@@ -2,47 +2,6 @@
   "version": 1,
   "entries": [
     {
-      "posted_at": "2026-08-27T22:00:34.818829+09:00",
-      "topic_id": "eng_chemi_w202635",
-      "title": "케미 듀오 투표 2026-W35",
-      "style": "eng_chemi",
-      "seed": null,
-      "ig_media_id": "18129060505670250",
-      "youtube_id": null,
-      "threads_id": null,
-      "bgm": null,
-      "meta": {
-        "duos": [
-          "1. 아이브 리즈·레이",
-          "2. 우주소녀 연정·여름",
-          "3. 르세라핌 카즈하·김채원",
-          "4. 에스파 윈터·닝닝"
-        ]
-      }
-    },
-    {
-      "posted_at": "2026-08-27T23:57:24.952289+09:00",
-      "topic_id": "girlgroup_allstar_photo_10k",
-      "title": "만원으로 걸그룹 올스타 만들기",
-      "style": "emblem",
-      "seed": 2652,
-      "ig_media_id": "17965381212160748",
-      "youtube_id": "tCMyOi1qStk",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
-      "posted_at": "2026-08-28T04:26:10.760841+09:00",
-      "topic_id": "girlgroup_4gen_tier3_10k",
-      "title": "만원으로 4세대 걸그룹 3티어편",
-      "style": "emblem",
-      "seed": 2644,
-      "ig_media_id": "18030500819668993",
-      "youtube_id": "EugaIlp7pK4",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
       "posted_at": "2026-08-28T19:57:40.463179+09:00",
       "topic_id": "girlgroup_5gen_tier1_10k",
       "title": "만원으로 5세대 걸그룹 1티어편",
@@ -1499,6 +1458,26 @@
       "bgm": null,
       "meta": {
         "game": "friend"
+      }
+    },
+    {
+      "posted_at": "2026-12-26T12:01:22.558699+09:00",
+      "topic_id": "eng_vs_2026-12-26",
+      "title": "크리스마스 VS 07",
+      "style": "eng_vs",
+      "seed": null,
+      "ig_media_id": "18082429802751100",
+      "youtube_id": "oeeoesGezwI",
+      "threads_id": null,
+      "bgm": null,
+      "meta": {
+        "q": "연말 시상식 MC, 누가 더 잘할까?",
+        "members": [
+          "제니",
+          "아이린"
+        ],
+        "season": "xmas2026",
+        "n": 7
       }
     }
   ]
