@@ -2,61 +2,6 @@
   "version": 1,
   "entries": [
     {
-      "posted_at": "2026-08-28T19:57:40.463179+09:00",
-      "topic_id": "girlgroup_5gen_tier1_10k",
-      "title": "만원으로 5세대 걸그룹 1티어편",
-      "style": "emblem",
-      "seed": 2659,
-      "ig_media_id": "17994360815821953",
-      "youtube_id": "RNa9_lxMpD4",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
-      "posted_at": "2026-08-28T23:29:24.900744+09:00",
-      "topic_id": "eng_quiz_2026-08-28",
-      "title": "상식 등급전 2026-08-28",
-      "style": "eng_quiz",
-      "seed": null,
-      "ig_media_id": "17982975726069076",
-      "youtube_id": "suaqcMdK92g",
-      "threads_id": null,
-      "bgm": null
-    },
-    {
-      "posted_at": "2026-08-29T00:51:19.979354+09:00",
-      "topic_id": "slot_girlgroup_5x3",
-      "title": "🎰 슬롯머신 걸그룹 조합",
-      "style": "slot_machine",
-      "seed": 2651,
-      "ig_media_id": "18099202337014647",
-      "youtube_id": "fkNP6ewMGAU",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
-      "posted_at": "2026-08-29T05:40:02.961064+09:00",
-      "topic_id": "girlgroup_4gen_tier3_10k",
-      "title": "만원으로 4세대 걸그룹 3티어편",
-      "style": "emblem",
-      "seed": 2656,
-      "ig_media_id": "18083956004659106",
-      "youtube_id": "PKuEjhAvTiU",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
-      "posted_at": "2026-08-29T15:44:08.507558+09:00",
-      "topic_id": "girlgroup_4gen_tier1_10k",
-      "title": "만원으로 4세대 걸그룹 1티어편",
-      "style": "emblem",
-      "seed": 2666,
-      "ig_media_id": "17869396716649866",
-      "youtube_id": "K-UHVa11s-c",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
       "posted_at": "2026-08-29T18:15:35.095042+09:00",
       "topic_id": "eng_pause_2026-08-29",
       "title": "퍼즈 챌린지 2026-08-29",
@@ -1478,6 +1423,20 @@
         ],
         "season": "xmas2026",
         "n": 7
+      }
+    },
+    {
+      "posted_at": "2026-12-27T18:01:01.785868+09:00",
+      "topic_id": "eng_clay_coin",
+      "title": "클레이 타이밍 게임 — 복주머니에 동전이 쏙 들어가는 순간",
+      "style": "eng_clay",
+      "seed": null,
+      "ig_media_id": "18122232850834701",
+      "youtube_id": "EHpuDe-_EDU",
+      "threads_id": null,
+      "bgm": null,
+      "meta": {
+        "game": "coin"
       }
     }
   ]
