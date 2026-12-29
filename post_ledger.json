@@ -2,39 +2,6 @@
   "version": 1,
   "entries": [
     {
-      "posted_at": "2026-08-30T13:56:50.874436+09:00",
-      "topic_id": "slot_girlgroup_5x3",
-      "title": "🎰 슬롯머신 걸그룹 조합",
-      "style": "slot_machine",
-      "seed": 2675,
-      "ig_media_id": "18109799897010969",
-      "youtube_id": "H0jmjLxR-Io",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
-      "posted_at": "2026-08-30T18:39:14.622827+09:00",
-      "topic_id": "girlgroup_4gen_tier3_10k",
-      "title": "만원으로 4세대 걸그룹 3티어편",
-      "style": "emblem",
-      "seed": 2680,
-      "ig_media_id": "18170407267445528",
-      "youtube_id": "3O3dPsrx6rk",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
-      "posted_at": "2026-08-30T23:16:18.190017+09:00",
-      "topic_id": "girlgroup_4gen_tier2_10k",
-      "title": "만원으로 4세대 걸그룹 2티어편",
-      "style": "emblem",
-      "seed": 2685,
-      "ig_media_id": "17942128572338977",
-      "youtube_id": "vG7Q1TrBU1o",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
       "posted_at": "2026-08-31T14:00:57.431946+09:00",
       "topic_id": "girlgroup_4gen_tier3_10k",
       "title": "만원으로 4세대 걸그룹 3티어편",
@@ -1418,6 +1385,26 @@
       "bgm": null,
       "meta": {
         "group": "아르테미스"
+      }
+    },
+    {
+      "posted_at": "2026-12-29T13:11:00.447199+09:00",
+      "topic_id": "eng_pick3_2026-12-29",
+      "title": "딱 한 명 3지선다 2026-12-29",
+      "style": "eng_pick3",
+      "seed": null,
+      "ig_media_id": "18003103221104933",
+      "youtube_id": "OYTWbIj9yLQ",
+      "threads_id": null,
+      "bgm": null,
+      "meta": {
+        "q": "캠핑 요리 담당, 딱 한 명을 정한다면?",
+        "members": [
+          "허윤진",
+          "조이",
+          "가을"
+        ],
+        "style": "photo"
       }
     }
   ]
