@@ -2,50 +2,6 @@
   "version": 1,
   "entries": [
     {
-      "posted_at": "2026-08-31T14:00:57.431946+09:00",
-      "topic_id": "girlgroup_4gen_tier3_10k",
-      "title": "만원으로 4세대 걸그룹 3티어편",
-      "style": "emblem",
-      "seed": 2686,
-      "ig_media_id": "18163054864487729",
-      "youtube_id": "k1y9YMa9hH4",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
-      "posted_at": "2026-08-31T17:48:05.935295+09:00",
-      "topic_id": "eng_unit_2026-08-31",
-      "title": "드림 유닛 빌더 2026-08-31",
-      "style": "eng_unit",
-      "seed": null,
-      "ig_media_id": "17987050428044936",
-      "youtube_id": null,
-      "threads_id": null,
-      "bgm": null
-    },
-    {
-      "posted_at": "2026-08-31T19:21:22.833131+09:00",
-      "topic_id": "girlgroup_4gen_tier3_10k",
-      "title": "만원으로 4세대 걸그룹 3티어편",
-      "style": "emblem",
-      "seed": 2692,
-      "ig_media_id": "18091662044535759",
-      "youtube_id": "qsWAncLDU-M",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
-      "posted_at": "2026-09-01T01:42:36.671706+09:00",
-      "topic_id": "girlgroup_4gen_tier2_10k",
-      "title": "만원으로 4세대 걸그룹 2티어편",
-      "style": "emblem",
-      "seed": 2685,
-      "ig_media_id": "18102111812262215",
-      "youtube_id": "jRdAKPCOlp8",
-      "threads_id": null,
-      "bgm": "daily_enter_theme_a.mp3"
-    },
-    {
       "posted_at": "2026-09-01T13:40:57.159238+09:00",
       "topic_id": "girlgroup_4gen_tier2_10k",
       "title": "만원으로 4세대 걸그룹 2티어편",
@@ -1405,6 +1361,26 @@
           "가을"
         ],
         "style": "photo"
+      }
+    },
+    {
+      "posted_at": "2026-12-30T12:01:19.019663+09:00",
+      "topic_id": "eng_vs_2026-12-30",
+      "title": "크리스마스 VS 08",
+      "style": "eng_vs",
+      "seed": null,
+      "ig_media_id": "18604316530066004",
+      "youtube_id": "eOkAeQ_9_7M",
+      "threads_id": null,
+      "bgm": null,
+      "meta": {
+        "q": "케이크 만들기 대결, 누구 편 할래?",
+        "members": [
+          "리즈",
+          "지효"
+        ],
+        "season": "xmas2026",
+        "n": 8
       }
     }
   ]
